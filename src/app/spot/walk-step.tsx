@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, Armchair, Camera, Check, ChevronRight, Loader2, Plus, RotateCcw, ScanLine, Trash2, Tv, UtensilsCrossed, Wand2, AppWindow } from "lucide-react";
+import { AlertTriangle, Armchair, Camera, Check, ChevronRight, Loader2, Plus, RotateCcw, RotateCw, ScanLine, Smartphone, Trash2, Tv, UtensilsCrossed, Wand2, AppWindow } from "lucide-react";
 import { angleDiff, compassWord } from "@/lib/spotfinder/geo";
 import { predictSpot } from "@/lib/spotfinder/predict";
 import { answerWindow, sampleRoom, suggestSpots, type RoomModel, type Suggestion, type SuggestionKind } from "@/lib/spotfinder/suggest";
@@ -9,7 +9,7 @@ import type { Scenario, SectorLink, SpotInput } from "@/lib/spotfinder/types";
 import { useRoomScan } from "./room-scan";
 import type { useCompass } from "./sensors";
 import { useCamera } from "./sensors";
-import { BottomBar, ClassChip, confidenceLabel, FlowHeader, PrimaryButton, turnHint } from "./ui";
+import { BottomBar, ClassChip, confidenceLabel, FlowHeader, PrimaryButton } from "./ui";
 
 type Between = "window" | "tinted" | "wall" | "walls";
 
@@ -61,7 +61,6 @@ function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onB
 
   const canScanForReal = !demo && camera === "live" && compassStatus === "active";
   const scanning = scan.state === "scanning" || scan.state === "loading" || sample !== null;
-  const relative = heading === null ? null : angleDiff(best.bearingDeg, heading);
 
   // Finish automatically once (almost) all the way round
   useEffect(() => {
@@ -92,42 +91,42 @@ function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onB
   const coverage = sample ? sample.progress : scan.coverage;
   const visited = sample ? Array.from({ length: 24 }, (_, k) => k / 24 < sample.progress) : scan.visited;
   const found = sample ? sample.found : scan.found;
-  // Where the tower sits on the ring: relative to where you face (real) or fixed at the top (sample)
-  const towerOnRing = sample || relative === null ? 0 : relative;
+  // Where the phone is facing: the real compass, or a simulated full turn for the sample scan
+  const facing = sample ? sample.progress * 360 : heading;
+  const gap = sample ? "right" : nextGap(visited, heading);
+  const degreesLeft = Math.max(0, Math.round(((1 - coverage) * 360) / 5) * 5);
 
   return (
     <div className="pb-48">
       <FlowHeader
         step={{ n: 3, of: 4 }}
         title="Scan your room"
-        subtitle="Stand in the middle of the room and turn slowly all the way round. We'll spot windows and furniture and suggest where to put the router."
+        subtitle="Stand in the middle of the room and turn on the spot, all the way round, like filming a 360° video. Any direction is fine to start."
         onBack={onBack}
       />
 
       <div className="relative mx-4 aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-brand-900">
         <video ref={videoRef} playsInline muted className={`absolute inset-0 size-full object-cover ${camera === "live" ? "" : "hidden"}`} />
-        {camera !== "live" && (
-          <div className="bg-brand-gradient absolute inset-0 opacity-80" />
-        )}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-black/10 via-transparent to-black/50">
-          <CoverageRing visited={visited} towerDeg={towerOnRing} coverage={coverage} active={scanning} />
-          <p className="max-w-[85%] rounded-full bg-black/55 px-3 py-1.5 text-center text-sm font-semibold text-white backdrop-blur">
-            {scanning
-              ? coverage < 0.95
-                ? "Keep turning slowly…"
-                : "Almost done"
-              : canScanForReal
-                ? relative !== null && Math.abs(relative) < 15
-                  ? "Facing the tower. Ready to scan"
-                  : turnHint(relative ?? 0)
-                : demo
-                  ? "Demo: tap Start scan for a sample room"
-                  : camera === "unavailable"
-                    ? "Camera not available"
-                    : compassStatus !== "active"
-                      ? "Turn on the compass to scan"
-                      : "Starting camera…"}
-          </p>
+        {camera !== "live" && <div className="bg-brand-gradient absolute inset-0 opacity-80" />}
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-black/10 via-transparent to-black/50">
+          {scanning && (
+            <p className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-base font-extrabold text-brand-700 shadow-lg">
+              {gap === "left" ? <RotateCcw size={20} className="animate-[spin_2.5s_linear_infinite_reverse]" /> : <RotateCw size={20} className="animate-[spin_2.5s_linear_infinite]" />}
+              {coverage >= 0.95 ? "Almost done" : `Keep turning ${gap} · ${degreesLeft}° to go`}
+            </p>
+          )}
+          <CoverageRing visited={visited} facingDeg={facing} coverage={coverage} active={scanning} turn={gap} />
+          {!scanning && (
+            <p className="max-w-[88%] rounded-2xl bg-black/55 px-3 py-2 text-center text-sm font-semibold text-white backdrop-blur">
+              {demo || canScanForReal
+                ? "Hold your phone upright at chest height, tap Start scan, then turn slowly all the way round"
+                : camera === "unavailable"
+                  ? "Camera not available"
+                  : compassStatus !== "active"
+                    ? "Turn on the compass so we know which way you're facing"
+                    : "Starting camera…"}
+            </p>
+          )}
           {found.length > 0 && (
             <div className="flex max-w-[90%] flex-wrap justify-center gap-1.5">
               {found.map((f) => (
@@ -144,6 +143,26 @@ function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onB
           </span>
         )}
       </div>
+
+      {!scanning && (
+        <ol className="mx-4 mt-4 grid grid-cols-3 gap-2 text-center text-xs font-semibold text-muted">
+          {[
+            [Smartphone, "Hold upright"],
+            [ScanLine, "Tap Start scan"],
+            [RotateCw, "Turn a full circle"],
+          ].map(([Icon, label], i) => {
+            const I = Icon as typeof Camera;
+            return (
+              <li key={i} className="flex flex-col items-center gap-1 rounded-2xl bg-surface-muted px-2 py-3">
+                <I size={20} className="text-brand-ink" />
+                <span>
+                  {i + 1}. {label as string}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
       <div className="mx-4 mt-4 space-y-2 text-center text-sm">
         {!scanning && !demo && compassStatus !== "active" && compassStatus !== "unsupported" && compassStatus !== "denied" && (
@@ -187,33 +206,55 @@ function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onB
   );
 }
 
-/** 24 segments that fill in as each 15° slice is scanned; the tower is marked on the ring. */
-function CoverageRing({ visited, towerDeg, coverage, active }: { visited: boolean[]; towerDeg: number; coverage: number; active: boolean }) {
-  const size = 200, r = 84, c = size / 2;
+/** Which way to turn to reach the nearest part of the room not scanned yet. */
+function nextGap(visited: boolean[], heading: number | null): "left" | "right" {
+  if (heading === null) return "right";
+  let best: number | null = null;
+  visited.forEach((v, i) => {
+    if (v) return;
+    const d = angleDiff((i + 0.5) * 15, heading);
+    if (best === null || Math.abs(d) < Math.abs(best)) best = d;
+  });
+  return best !== null && best < 0 ? "left" : "right";
+}
+
+/**
+ * A map of the room around you, seen from above. The arrow at the top is where the phone is pointing;
+ * the ring turns as you turn, and each 15° slice goes green once it's been scanned.
+ */
+function CoverageRing({ visited, facingDeg, coverage, active, turn }: { visited: boolean[]; facingDeg: number | null; coverage: number; active: boolean; turn: "left" | "right" }) {
+  const size = 220, r = 88, c = size / 2;
+  const spin = facingDeg ?? 0;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-label={`${Math.round(coverage * 100)}% scanned`}>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-label={`${Math.round(coverage * 100)}% of the room scanned`}>
+      {/* Slices, placed by compass direction, turned so the top is where you're facing */}
       {visited.map((v, i) => {
-        const a0 = ((i * 15 - 90 + 1.5) * Math.PI) / 180, a1 = (((i + 1) * 15 - 90 - 1.5) * Math.PI) / 180;
+        const a0 = ((i * 15 - spin - 90 + 0.75) * Math.PI) / 180, a1 = (((i + 1) * 15 - spin - 90 - 0.75) * Math.PI) / 180;
         return (
           <path
             key={i}
             d={`M ${c + r * Math.cos(a0)} ${c + r * Math.sin(a0)} A ${r} ${r} 0 0 1 ${c + r * Math.cos(a1)} ${c + r * Math.sin(a1)}`}
             stroke={v ? "#12a46b" : "rgb(255 255 255 / 0.35)"}
-            strokeWidth={12}
-            strokeLinecap="round"
+            strokeWidth={14}
+            strokeLinecap="butt"
             fill="none"
           />
         );
       })}
-      {/* Tower marker on the ring */}
-      <g transform={`rotate(${towerDeg} ${c} ${c})`}>
-        <circle cx={c} cy={c - r} r={14} fill="#6a1b9a" stroke="#fff" strokeWidth={3} />
-        <text x={c} y={c - r + 5} textAnchor="middle" fontSize={13} fontWeight={700} fill="#fff">
-          ⏶
-        </text>
-      </g>
-      <text x={c} y={c + 6} textAnchor="middle" fontSize={active ? 34 : 15} fontWeight={800} fill="#fff">
-        {active ? `${Math.round(coverage * 100)}%` : "Tower ⏶ is marked"}
+      {/* Turn direction hint: a curved arrow just inside the ring */}
+      {!active || coverage < 0.95 ? (
+        <g opacity={0.9} transform={turn === "left" ? `scale(-1 1) translate(${-size} 0)` : undefined}>
+          <path d={`M ${c + 20} ${c - 62} A 64 64 0 0 1 ${c + 62} ${c - 18}`} stroke="#fff" strokeWidth={5} strokeLinecap="round" fill="none" />
+          <path d={`M ${c + 52} ${c - 24} L ${c + 63} ${c - 10} L ${c + 70} ${c - 28}`} stroke="#fff" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </g>
+      ) : null}
+      {/* You: the phone points to the top */}
+      <path d={`M ${c} ${c - r - 22} L ${c - 11} ${c - r - 6} L ${c + 11} ${c - r - 6} Z`} fill="#fff" />
+      <text x={c} y={c + (active ? 4 : -2)} textAnchor="middle" fontSize={active ? 38 : 30} fontWeight={800} fill="#fff">
+        {active ? `${Math.round(coverage * 100)}%` : "360°"}
+      </text>
+      <text x={c} y={c + 24} textAnchor="middle" fontSize={12} fontWeight={700} fill="rgb(255 255 255 / 0.85)">
+        {active ? "of the room scanned" : "turn all the way round"}
       </text>
     </svg>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Loader2, RotateCcw } from "lucide-react";
+import { CheckCircle2, Loader2, RotateCcw, ScanLine } from "lucide-react";
 import { CLASS_LABEL } from "@/lib/spotfinder/predict";
 import { classRank, signalClass } from "@/lib/spotfinder/rf";
 import type { SpotPrediction } from "@/lib/spotfinder/types";
@@ -17,11 +17,17 @@ export function InstallStep({
   ranked,
   onBack,
   onTry,
+  onScanAgain,
+  onStartOver,
 }: {
   chosen: SpotPrediction;
   ranked: SpotPrediction[];
   onBack: () => void;
   onTry: (p: SpotPrediction) => void;
+  /** Same home and tower, new room scan */
+  onScanAgain: () => void;
+  /** Back to the start, e.g. for another home or scenario */
+  onStartOver: () => void;
 }) {
   const [progress, setProgress] = useState(0);
   const [measured, setMeasured] = useState<{ rsrp: number; sinr: number } | null>(null);
@@ -108,6 +114,21 @@ export function InstallStep({
                   {o.label}
                 </button>
               ))}
+            </div>
+          </section>
+        )}
+
+        {measured && (
+          <section className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+            <p className="text-sm font-semibold">Check again</p>
+            <p className="mt-0.5 text-xs text-muted">Try another room, or start over for a different home.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button type="button" onClick={onScanAgain} className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-surface-muted text-sm font-semibold">
+                <ScanLine size={16} /> Scan another room
+              </button>
+              <button type="button" onClick={onStartOver} className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-surface-muted text-sm font-semibold">
+                <RotateCcw size={16} /> Start over
+              </button>
             </div>
           </section>
         )}

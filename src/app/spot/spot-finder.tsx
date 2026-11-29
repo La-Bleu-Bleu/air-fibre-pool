@@ -45,6 +45,14 @@ export function SpotFinder() {
     window.scrollTo({ top: 0 });
   };
 
+  /** Clear the scan and results, keeping the home and tower, e.g. to check another room. */
+  const clearScan = () => {
+    setRoom(null);
+    setManualSpots([]);
+    setSpots([]);
+    setChosen(null);
+  };
+
   if (step === "intro")
     return (
       <Intro
@@ -159,7 +167,24 @@ export function SpotFinder() {
     );
 
   if (step === "install" && chosen)
-    return <InstallStep key={chosen.spot.id} chosen={chosen} ranked={ranked.top} onBack={() => go("results")} onTry={(p) => setChosen(p)} />;
+    return (
+      <InstallStep
+        key={chosen.spot.id}
+        chosen={chosen}
+        ranked={ranked.top}
+        onBack={() => go("results")}
+        onTry={(p) => setChosen(p)}
+        onScanAgain={() => {
+          clearScan();
+          go("walk");
+        }}
+        onStartOver={() => {
+          clearScan();
+          setFloor(0);
+          go("intro");
+        }}
+      />
+    );
 
   return null;
 }

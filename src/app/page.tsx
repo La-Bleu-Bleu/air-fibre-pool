@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bell, HandHeart, Plus, SlidersHorizontal, Sparkles, Zap } from "lucide-react";
+import { Bell, ChevronRight, HandHeart, Plus, Radio, SlidersHorizontal, Sparkles, Zap } from "lucide-react";
 import { Badge } from "@/components/badge";
 import { DemoResetButton } from "@/components/demo-reset-button";
 import { MemberAvatar } from "@/components/member-avatar";
@@ -112,6 +112,21 @@ export default async function HomePage() {
           </span>
         </Link>
       )}
+
+      {/* SpotFinder entry (PRD: "Find the best spot") */}
+      <Link
+        href="/spot"
+        className="mx-4 mt-4 flex items-center gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-4 transition hover:border-brand-500"
+      >
+        <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-2xl text-white">
+          <Radio size={20} />
+        </span>
+        <span className="flex-1">
+          <span className="block font-semibold">Find the best spot for your router</span>
+          <span className="text-sm text-muted">Check signal around your home before you plug in</span>
+        </span>
+        <ChevronRight size={18} className="text-muted" />
+      </Link>
 
       {/* Members */}
       <section className="px-4 pt-6">

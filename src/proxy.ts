@@ -28,9 +28,12 @@ export async function proxy(request: NextRequest) {
   // Refreshes the token if expired. Do not put code between createServerClient and this call.
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims?.sub);
-  const onLogin = request.nextUrl.pathname === "/login";
+  const path = request.nextUrl.pathname;
+  const onLogin = path === "/login";
+  // SpotFinder and the pre-sale check work before sign-in (e.g. from the QR code on the box)
+  const isPublic = path.startsWith("/spot") || path.startsWith("/check");
 
-  if (!signedIn && !onLogin) return redirectKeepingCookies(request, response, "/login");
+  if (!signedIn && !onLogin && !isPublic) return redirectKeepingCookies(request, response, "/login");
   if (signedIn && onLogin) return redirectKeepingCookies(request, response, "/");
   return response;
 }

@@ -41,6 +41,30 @@ The **Ask Dia** tab is a chat with Dia, Dialog's digital assistant. It runs diff
 
 Either way, Dia never changes anything itself: it prepares a **confirm card** (allocations, plan change, request decision, data request), validated against the household by `src/lib/dia/tools.ts`, and the change only happens when the user taps Confirm, through the normal server actions and permission checks. Off-topic requests get `OUT_OF_SCOPE_REPLY` from `src/lib/dia/prompt.ts`.
 
+## SpotFinder (router placement)
+
+A working prototype of the *AirFiber SpotFinder* PRD: find the best place for the Air Fibre router **before** plugging it in.
+Open it from the Home card **Find the best spot for your router**, or go to `/spot`. It works without signing in, as it would from a QR code on the box.
+
+**The flow:**
+1. **Confirm your home.** Live map (OpenStreetMap) with the phone's GPS, a draggable pin and a floor picker.
+2. **Your best tower.** Ranks nearby towers by *predicted* signal, not distance, and says so when the best isn't the nearest. Shows a live compass arrow to the antenna and its elevation angle.
+3. **Walk your rooms.** Live rear camera with the tower arrow on top. At each candidate spot you answer one-tap questions (window or walls, grille, height, socket). This is the PRD's Tier C manual-marking mode, since browsers have no LiDAR or depth API. Each spot shows its predicted class straight away.
+4. **Your best spots.** The top 2–3, ranked with the PRD's scoring, each with class (Excellent / Good / Marginal / Not viable), confidence %, plain reasons and a trade-off. If nothing reaches Good, it says so and lists alternatives.
+5. **Install check.** A simulated live signal reading (no real router), a "weaker than predicted → try spot #2" path, and placement feedback.
+
+**Pre-sale check** (`/check`, linked from sign-in): drop a pin and get Likely / Possible / Unlikely with a reason.
+
+**What's real:**
+- GPS, compass (DeviceOrientation) and camera, all needing HTTPS. iPhone asks for motion permission when you tap "Turn on compass".
+- The signal engine in `src/lib/spotfinder/`: Vincenty geodesics, free-space path loss, Fresnel clearance with earth bulge (k = 4/3), Deygout multiple knife-edge diffraction (ITU-R P.526), foliage loss (ITU-R P.833 style, worse in monsoon months), building-entry loss, sector antenna pattern, interference-based SINR, and confidence = P(Good or better).
+- `npm test` checks the engine against the PRD's worked numbers (Fresnel 4.63 / 6.55 / 10.35 m, FSPL 109.34 dB, bulge 0.37 m, RSRP −59.5 dBm) and the standard Vincenty reference.
+
+**What's demo data:**
+- Towers and the obstacles between home and tower are generated per scenario in `scenarios.ts`, shaped like the PRD's tower fields, so a real site list can replace them.
+- Scenarios: *My location* (generated around your GPS), plus fixed places for the PRD edge cases: Nugegoda suburban (best ≠ nearest), Colombo 03 high-rise, Ratnapura monsoon trees, Kandy hill country, and a remote valley with no good spot.
+- The ML residual model, the label pipeline and real router readings aren't built. The install step is simulated.
+
 ## Branding
 
 Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and the sign-in screen uses it automatically. Use the brand team's file rather than a redrawn one.
@@ -49,7 +73,7 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 
 ```
 src/
-  app/                 Routes: / (home), /build (Pool tab), /dia, /allocate, /household, /notifications, /login, /welcome
+  app/                 Routes: / (home), /build (Pool tab), /dia, /allocate, /household, /notifications, /spot, /check, /login, /welcome
   components/          UI pieces (bottom nav, pool ring, headers)
   lib/
     data.ts            Data access layer: picks the demo or Supabase repo
@@ -122,6 +146,7 @@ Every push to `main` then deploys automatically.
 - [x] Welcome screen: accept an invite, or choose between joining a family's household and starting one
 - [x] Notifications (bell): requests, low data, unallocated GB, invites, request outcomes, renewal
 - [x] Ask Dia: scripted in demo mode; Claude-powered version ready but off until an API key is added
+- [x] SpotFinder: guided router placement with live GPS, compass and camera, PRD signal engine, ranking, install check; plus a pre-sale address check
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
 - [ ] Real phone OTP (SMS provider or Dialog SMS gateway) instead of the fixed 123456 code
 - [ ] Real usage feed from the network (currently simulated)

@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { redirect } from "next/navigation";
-import { PlayCircle, Wifi } from "lucide-react";
+import Link from "next/link";
+import { MapPinned, PlayCircle, Wifi } from "lucide-react";
 import { enterDemo } from "@/app/actions";
 import { DemoResetButton } from "@/components/demo-reset-button";
 import { demoForced } from "@/lib/mode";
@@ -60,6 +61,10 @@ export default function LoginPage() {
           </DemoResetButton>
         </form>
         <p className="mt-2 text-center text-xs text-muted">A sample family of five. No sign-in needed.</p>
+
+        <Link href="/check" className="mt-6 flex items-center justify-center gap-1.5 text-sm font-semibold text-brand-ink">
+          <MapPinned size={16} /> Will Air Fibre work at my address?
+        </Link>
       </div>
     </div>
   );

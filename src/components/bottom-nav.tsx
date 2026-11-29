@@ -22,8 +22,8 @@ export function BottomNav({ isOwner }: { isOwner: boolean }) {
   // URL as soon as the navigation completes (the pathname changes), so no cleanup is needed.
   const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null);
 
-  // Sign-in and onboarding are full-screen flows.
-  if (pathname === "/login" || pathname === "/welcome") return null;
+  // Sign-in, onboarding, SpotFinder and the pre-sale check are full-screen flows.
+  if (["/login", "/welcome"].includes(pathname) || pathname.startsWith("/spot") || pathname.startsWith("/check")) return null;
 
   const tabs = allTabs.filter((t) => isOwner || !t.ownerOnly);
   const activeHref =

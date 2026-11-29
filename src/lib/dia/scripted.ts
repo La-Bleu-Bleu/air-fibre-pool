@@ -12,7 +12,7 @@ import type { DiaEvent } from "./types";
  */
 
 const ON_TOPIC =
-  /\b(data|gb|pool|plan|allocat\w*|household|home|router|wi-?fi|fib(re|er)|broadband|internet|request\w*|renew\w*|price|cost|lkr|line|member|invite\w*|left|usage|used|owner|approve|decline|dialog|kid|partner|amma|low|more|give|top ?up|upgrade|package|family|couple|solo|speed|5g)\b/i;
+  /\b(data|gb|pool|plan|allocat\w*|household|home|router|placement|spot|signal|wi-?fi|fib(re|er)|broadband|internet|request\w*|renew\w*|price|cost|lkr|line|member|invite\w*|left|usage|used|owner|approve|decline|dialog|kid|partner|amma|low|more|give|top ?up|upgrade|package|family|couple|solo|speed|5g)\b/i;
 
 export function scriptedReply(message: string, h: HouseholdSummary, catalogue: Catalogue): DiaEvent[] {
   const text = message.trim().toLowerCase();
@@ -44,6 +44,14 @@ export function scriptedReply(message: string, h: HouseholdSummary, catalogue: C
 
   if (!ON_TOPIC.test(text)) {
     say(OUT_OF_SCOPE_REPLY);
+    return events;
+  }
+
+  // Router placement → SpotFinder
+  if (/\b(router|placement|place it|put it|where (should|do) i (put|place)|best spot|weak signal|signal (is )?(bad|weak|poor))\b/.test(text)) {
+    say(
+      "The best spot is usually near a window facing the tower, at table height, with a power socket nearby. For your home exactly, tap \u201cFind the best spot for your router\u201d on Home: I'll point you at the tower and rank the spots you try.",
+    );
     return events;
   }
 

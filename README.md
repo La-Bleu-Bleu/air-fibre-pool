@@ -49,7 +49,12 @@ Open it from the Home card **Find the best spot for your router**, or go to `/sp
 **The flow:**
 1. **Confirm your home.** Live map (OpenStreetMap) with the phone's GPS, a draggable pin and a floor picker.
 2. **Your best tower.** Ranks nearby towers by *predicted* signal, not distance, and says so when the best isn't the nearest. Shows a live compass arrow to the antenna and its elevation angle.
-3. **Walk your rooms.** Live rear camera with the tower arrow on top. At each candidate spot you answer one-tap questions (window or walls, grille, height, socket). This is the PRD's Tier C manual-marking mode, since browsers have no LiDAR or depth API. Each spot shows its predicted class straight away.
+3. **Scan your room.** Stand in the middle and turn slowly all the way round with the camera on. A ring fills in as you turn, with the tower marked on it. Everything is processed on the phone (`src/app/spot/room-scan.ts`):
+   - **compass heading + brightness** of each direction finds bright openings (windows and doorways in daylight)
+   - **on-device object recognition** (TensorFlow.js COCO-SSD; the ~5 MB model downloads from Google's TF model storage on first use, and no images are uploaded) finds TVs, sofas and tables, where sockets are likely, and fridges and ovens, which are metal and block signal
+   - `src/lib/spotfinder/suggest.ts` turns that into **up to 3 suggested spots**, in this order: windows facing the tower, then socket-friendly spots, then other windows. It also produces cautions ("Keep the router away from the fridge", "too dark", "only part of the room scanned"). Each card has one-tap checks ("Is this a window?", "Socket within reach?") and shows its predicted class.
+   - **Add a spot yourself** keeps the manual mode (PRD Tier C) as a fallback.
+   - Demo scenarios, and phones without a compass or camera, get a **sample scan**: a scripted sweep with a typical living room laid out around the tower.
 4. **Your best spots.** The top 2–3, ranked with the PRD's scoring, each with class (Excellent / Good / Marginal / Not viable), confidence %, plain reasons and a trade-off. If nothing reaches Good, it says so and lists alternatives.
 5. **Install check.** A simulated live signal reading (no real router), a "weaker than predicted → try spot #2" path, and placement feedback.
 
@@ -147,6 +152,7 @@ Every push to `main` then deploys automatically.
 - [x] Notifications (bell): requests, low data, unallocated GB, invites, request outcomes, renewal
 - [x] Ask Dia: scripted in demo mode; Claude-powered version ready but off until an API key is added
 - [x] SpotFinder: guided router placement with live GPS, compass and camera, PRD signal engine, ranking, install check; plus a pre-sale address check
+- [x] SpotFinder room scan: on-device brightness + object recognition suggests spots automatically, with one-tap checks
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
 - [ ] Real phone OTP (SMS provider or Dialog SMS gateway) instead of the fixed 123456 code
 - [ ] Real usage feed from the network (currently simulated)

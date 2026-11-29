@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { Camera, Check, ChevronRight, Plus, Trash2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AlertTriangle, Armchair, Camera, Check, ChevronRight, Loader2, Plus, RotateCcw, ScanLine, Trash2, Tv, UtensilsCrossed, Wand2, AppWindow } from "lucide-react";
 import { angleDiff, compassWord } from "@/lib/spotfinder/geo";
 import { predictSpot } from "@/lib/spotfinder/predict";
+import { answerWindow, sampleRoom, suggestSpots, type RoomModel, type Suggestion, type SuggestionKind } from "@/lib/spotfinder/suggest";
 import type { Scenario, SectorLink, SpotInput } from "@/lib/spotfinder/types";
+import { useRoomScan } from "./room-scan";
 import type { useCompass } from "./sensors";
 import { useCamera } from "./sensors";
-import { BottomBar, ClassChip, FlowHeader, PrimaryButton, TowerArrow, turnHint } from "./ui";
+import { BottomBar, ClassChip, confidenceLabel, FlowHeader, PrimaryButton, turnHint } from "./ui";
 
 type Between = "window" | "tinted" | "wall" | "walls";
 
@@ -21,86 +23,292 @@ const BETWEEN: { id: Between; label: string }[] = [
 const toSpot = (between: Between): Pick<SpotInput, "walls" | "window"> =>
   between === "window" ? { walls: 0, window: "clear" } : between === "tinted" ? { walls: 0, window: "tinted" } : between === "wall" ? { walls: 1, window: "none" } : { walls: 2, window: "none" };
 
-/** Room walk (PRD F-04 Tier C manual marking + F-05 arrow + F-06 live feedback per spot). */
-export function WalkStep({
-  scenario,
-  best,
-  floor,
-  spots,
-  onSpots,
-  heading,
-  compassStatus,
-  onEnableCompass,
-  onBack,
-  onDone,
-}: {
+type CompassStatus = ReturnType<typeof useCompass>["status"];
+
+interface Props {
   scenario: Scenario;
   best: SectorLink;
   floor: number;
-  spots: SpotInput[];
-  onSpots: (s: SpotInput[]) => void;
+  demo: boolean; // demo scenarios use the sample scan
+  room: RoomModel | null;
+  onRoom: (r: RoomModel | null) => void;
+  manualSpots: SpotInput[];
+  onManualSpots: (s: SpotInput[]) => void;
   heading: number | null;
-  compassStatus: ReturnType<typeof useCompass>["status"];
+  compassStatus: CompassStatus;
   onEnableCompass: () => void;
   onBack: () => void;
-  onDone: () => void;
-}) {
-  const [adding, setAdding] = useState(false);
+  onDone: (spots: SpotInput[]) => void;
+}
+
+/**
+ * Step 3: scan the room, get suggested spots (PRD 3.1 step 6), confirm them with a tap, add your own.
+ * Real scan: camera + compass + on-device detection (room-scan.ts). Demo scenarios and devices without a
+ * compass or camera use a scripted sample scan with the same review screen.
+ */
+export function WalkStep(props: Props) {
+  return props.room ? <Review {...props} room={props.room} key={JSON.stringify(props.room)} /> : <Scan {...props} />;
+}
+
+// ─── Scan ───────────────────────────────────────────────────────────────────
+
+function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onBack }: Props) {
   const { videoRef, state: camera } = useCamera(true);
+  const scan = useRoomScan(videoRef, heading);
+  const [sample, setSample] = useState<{ progress: number; found: string[] } | null>(null);
+  const sampleTimer = useRef<number | null>(null);
+  useEffect(() => () => void (sampleTimer.current && clearInterval(sampleTimer.current)), []);
+
+  const canScanForReal = !demo && camera === "live" && compassStatus === "active";
+  const scanning = scan.state === "scanning" || scan.state === "loading" || sample !== null;
   const relative = heading === null ? null : angleDiff(best.bearingDeg, heading);
-  const facing = relative !== null && Math.abs(relative) < 15;
+
+  // Finish automatically once (almost) all the way round
+  useEffect(() => {
+    if (scan.state === "scanning" && scan.coverage >= 0.95) onRoom(scan.finish());
+  }, [scan, onRoom]);
+
+  function runSample() {
+    const steps = 45; // ~4.5 s
+    let i = 0;
+    const script: [number, string][] = [
+      [0.15, "Bright opening"],
+      [0.4, "TV"],
+      [0.55, "Sofa"],
+      [0.8, "Fridge"],
+    ];
+    setSample({ progress: 0, found: [] });
+    sampleTimer.current = window.setInterval(() => {
+      i++;
+      const progress = i / steps;
+      setSample({ progress, found: script.filter(([at]) => progress >= at).map(([, f]) => f) });
+      if (i >= steps) {
+        clearInterval(sampleTimer.current!);
+        onRoom(sampleRoom(best.bearingDeg));
+      }
+    }, 100);
+  }
+
+  const coverage = sample ? sample.progress : scan.coverage;
+  const visited = sample ? Array.from({ length: 24 }, (_, k) => k / 24 < sample.progress) : scan.visited;
+  const found = sample ? sample.found : scan.found;
+  // Where the tower sits on the ring: relative to where you face (real) or fixed at the top (sample)
+  const towerOnRing = sample || relative === null ? 0 : relative;
+
+  return (
+    <div className="pb-48">
+      <FlowHeader
+        step={{ n: 3, of: 4 }}
+        title="Scan your room"
+        subtitle="Stand in the middle of the room and turn slowly all the way round. We'll spot windows and furniture and suggest where to put the router."
+        onBack={onBack}
+      />
+
+      <div className="relative mx-4 aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-brand-900">
+        <video ref={videoRef} playsInline muted className={`absolute inset-0 size-full object-cover ${camera === "live" ? "" : "hidden"}`} />
+        {camera !== "live" && (
+          <div className="bg-brand-gradient absolute inset-0 opacity-80" />
+        )}
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-black/10 via-transparent to-black/50">
+          <CoverageRing visited={visited} towerDeg={towerOnRing} coverage={coverage} active={scanning} />
+          <p className="max-w-[85%] rounded-full bg-black/55 px-3 py-1.5 text-center text-sm font-semibold text-white backdrop-blur">
+            {scanning
+              ? coverage < 0.95
+                ? "Keep turning slowly…"
+                : "Almost done"
+              : canScanForReal
+                ? relative !== null && Math.abs(relative) < 15
+                  ? "Facing the tower. Ready to scan"
+                  : turnHint(relative ?? 0)
+                : demo
+                  ? "Demo: tap Start scan for a sample room"
+                  : camera === "unavailable"
+                    ? "Camera not available"
+                    : compassStatus !== "active"
+                      ? "Turn on the compass to scan"
+                      : "Starting camera…"}
+          </p>
+          {found.length > 0 && (
+            <div className="flex max-w-[90%] flex-wrap justify-center gap-1.5">
+              {found.map((f) => (
+                <span key={f} className="flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-brand-700">
+                  <Check size={12} /> {f}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+        {!scanning && (
+          <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
+            <Camera size={12} /> Processed on your phone. Nothing is uploaded
+          </span>
+        )}
+      </div>
+
+      <div className="mx-4 mt-4 space-y-2 text-center text-sm">
+        {!scanning && !demo && compassStatus !== "active" && compassStatus !== "unsupported" && compassStatus !== "denied" && (
+          <button type="button" onClick={onEnableCompass} className="rounded-full bg-brand-600 px-4 py-2 text-sm font-bold text-white">
+            Turn on compass
+          </button>
+        )}
+        {!scanning && !demo && (compassStatus === "unsupported" || compassStatus === "denied" || camera === "unavailable") && (
+          <p className="text-muted">This device can&apos;t scan ({camera === "unavailable" ? "no camera" : "no compass"}). Use a sample scan or add spots yourself.</p>
+        )}
+        {!scanning && (
+          <div className="flex justify-center gap-4 pt-1">
+            {!demo && (
+              <button type="button" onClick={runSample} className="font-semibold text-brand-ink">
+                Use a sample scan
+              </button>
+            )}
+            <button type="button" onClick={() => onRoom({ openings: [], objects: [], coverage: 1, tooDark: false, source: "sample" })} className="font-semibold text-muted">
+              Skip, I&apos;ll add spots myself
+            </button>
+          </div>
+        )}
+      </div>
+
+      <BottomBar>
+        {scan.state === "scanning" || scan.state === "loading" ? (
+          <PrimaryButton onClick={() => onRoom(scan.finish())} disabled={scan.coverage < 0.4}>
+            {scan.coverage < 0.4 ? `Keep turning · ${Math.round(scan.coverage * 100)}%` : `Finish scan · ${Math.round(scan.coverage * 100)}%`}
+          </PrimaryButton>
+        ) : sample ? (
+          <PrimaryButton onClick={() => {}} disabled>
+            <Loader2 size={18} className="animate-spin" /> Scanning…
+          </PrimaryButton>
+        ) : (
+          <PrimaryButton onClick={() => (demo || !canScanForReal ? runSample() : void scan.start())} disabled={!demo && !canScanForReal && camera !== "unavailable" && compassStatus !== "unsupported" && compassStatus !== "denied"}>
+            <ScanLine size={18} /> {demo || canScanForReal ? "Start scan" : "Use a sample scan"}
+          </PrimaryButton>
+        )}
+      </BottomBar>
+    </div>
+  );
+}
+
+/** 24 segments that fill in as each 15° slice is scanned; the tower is marked on the ring. */
+function CoverageRing({ visited, towerDeg, coverage, active }: { visited: boolean[]; towerDeg: number; coverage: number; active: boolean }) {
+  const size = 200, r = 84, c = size / 2;
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-label={`${Math.round(coverage * 100)}% scanned`}>
+      {visited.map((v, i) => {
+        const a0 = ((i * 15 - 90 + 1.5) * Math.PI) / 180, a1 = (((i + 1) * 15 - 90 - 1.5) * Math.PI) / 180;
+        return (
+          <path
+            key={i}
+            d={`M ${c + r * Math.cos(a0)} ${c + r * Math.sin(a0)} A ${r} ${r} 0 0 1 ${c + r * Math.cos(a1)} ${c + r * Math.sin(a1)}`}
+            stroke={v ? "#12a46b" : "rgb(255 255 255 / 0.35)"}
+            strokeWidth={12}
+            strokeLinecap="round"
+            fill="none"
+          />
+        );
+      })}
+      {/* Tower marker on the ring */}
+      <g transform={`rotate(${towerDeg} ${c} ${c})`}>
+        <circle cx={c} cy={c - r} r={14} fill="#6a1b9a" stroke="#fff" strokeWidth={3} />
+        <text x={c} y={c - r + 5} textAnchor="middle" fontSize={13} fontWeight={700} fill="#fff">
+          ⏶
+        </text>
+      </g>
+      <text x={c} y={c + 6} textAnchor="middle" fontSize={active ? 34 : 15} fontWeight={800} fill="#fff">
+        {active ? `${Math.round(coverage * 100)}%` : "Tower ⏶ is marked"}
+      </text>
+    </svg>
+  );
+}
+
+// ─── Review ─────────────────────────────────────────────────────────────────
+
+const KIND_ICON: Record<SuggestionKind, typeof Tv> = { window: AppWindow, tv: Tv, sofa: Armchair, table: UtensilsCrossed };
+
+interface Editable {
+  s: Suggestion;
+  include: boolean;
+  answered: boolean;
+}
+
+function Review({ scenario, best, floor, room, onRoom, manualSpots, onManualSpots, onBack, onDone }: Props & { room: RoomModel }) {
+  const initial = suggestSpots(room, best.bearingDeg, floor);
+  const [items, setItems] = useState<Editable[]>(() => initial.suggestions.map((s) => ({ s, include: true, answered: false })));
+  const [adding, setAdding] = useState(false);
+  const update = (id: string, fn: (e: Editable) => Editable) => setItems((all) => all.map((e) => (e.s.id === id ? fn(e) : e)));
+
+  const chosen = [...items.filter((e) => e.include).map((e) => e.s.spot), ...manualSpots];
 
   return (
     <div className="pb-44">
       <FlowHeader
         step={{ n: 3, of: 4 }}
-        title="Walk your rooms"
-        subtitle="Stand where you might put the router, face the tower, and add the spot. Try 2 or 3 places."
+        title={items.length ? "Suggested spots" : "Add your spots"}
+        subtitle={
+          items.length
+            ? `From your scan, with the tower to the ${compassWord(best.bearingDeg)}. Check each one with a tap.`
+            : "We couldn't suggest spots from the scan. Add the places you're considering."
+        }
         onBack={onBack}
       />
-
-      {/* Camera with the tower direction on top */}
-      <div className="relative mx-4 aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-brand-900">
-        <video ref={videoRef} playsInline muted className={`absolute inset-0 size-full object-cover ${camera === "live" ? "" : "hidden"}`} />
-        {camera !== "live" && (
-          <div className="bg-brand-gradient absolute inset-0 grid place-items-center opacity-80">
-            <span className="flex items-center gap-2 text-sm text-white/80">
-              <Camera size={16} /> {camera === "unavailable" ? "Camera not available, use the arrow" : "Starting camera…"}
-            </span>
-          </div>
-        )}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-black/10 via-transparent to-black/40">
-          <TowerArrow relativeDeg={relative ?? best.bearingDeg} size={110} facing={facing} />
-          <p className="rounded-full bg-black/50 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur">
-            {compassStatus === "active"
-              ? facing
-                ? "Facing the tower"
-                : turnHint(relative!)
-              : `Tower is ${compassWord(best.bearingDeg)} (north is up)`}
+      <div className="space-y-3 px-4">
+        {room.source === "sample" && items.length > 0 && (
+          <p className="flex items-center gap-1.5 px-1 text-xs text-muted">
+            <Wand2 size={13} /> Sample scan: a typical living room laid out around your tower
           </p>
-          {compassStatus !== "active" && compassStatus !== "unsupported" && (
-            <button type="button" onClick={onEnableCompass} className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand-700">
-              Turn on compass
-            </button>
-          )}
-        </div>
-        <span className="absolute top-3 left-3 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
-          {best.sector.siteName} · {Math.abs(best.elevationDeg).toFixed(1)}° {best.elevationDeg >= 0 ? "up" : "down"}
-        </span>
-      </div>
+        )}
+        {initial.cautions.map((c) => (
+          <p key={c} className="flex gap-2 rounded-2xl bg-warning/15 px-4 py-3 text-sm text-[#7a5200]">
+            <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden /> {c}
+          </p>
+        ))}
 
-      {/* Marked spots with their predicted class */}
-      <section className="mx-4 mt-4 space-y-2">
-        {spots.map((s) => {
+        {items.map(({ s, include, answered }) => {
+          const p = predictSpot(scenario, s.spot);
+          const Icon = KIND_ICON[s.kind];
+          return (
+            <article key={s.id} className={`rounded-[var(--radius-card)] border bg-surface p-4 transition ${include ? "border-brand-500/50" : "border-border opacity-60"}`}>
+              <div className="flex items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-ink">
+                  <Icon size={18} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold">{s.title}</p>
+                  <p className="text-xs text-muted">{s.detail}</p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                    <ClassChip cls={p.cls} size="sm" />
+                    <span className="text-xs text-muted">
+                      {confidenceLabel(p.confidence)} · {Math.round(p.confidence * 100)}%
+                    </span>
+                  </div>
+                </div>
+                <label className="flex shrink-0 items-center gap-1.5 text-xs font-semibold">
+                  <input type="checkbox" checked={include} onChange={(e) => update(s.id, (x) => ({ ...x, include: e.target.checked }))} className="size-4 accent-[var(--brand-600)]" />
+                  Include
+                </label>
+              </div>
+
+              {s.question && !answered && (
+                <OneTap label={s.question} onYes={() => update(s.id, (x) => ({ ...x, answered: true }))} onNo={() => update(s.id, (x) => ({ ...x, s: answerWindow(x.s, false, best.bearingDeg), answered: true }))} />
+              )}
+              <OneTap
+                label="Power socket within reach?"
+                value={s.spot.socketNearby}
+                onYes={() => update(s.id, (x) => ({ ...x, s: { ...x.s, spot: { ...x.s.spot, socketNearby: true } } }))}
+                onNo={() => update(s.id, (x) => ({ ...x, s: { ...x.s, spot: { ...x.s.spot, socketNearby: false } } }))}
+              />
+            </article>
+          );
+        })}
+
+        {manualSpots.map((s) => {
           const p = predictSpot(scenario, s);
           return (
             <div key={s.id} className="flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{s.name}</p>
-                <p className="truncate text-xs text-muted">{p.reasons.slice(0, 2).join(" · ")}</p>
+                <p className="truncate text-xs text-muted">Added by you · {p.reasons.slice(0, 1).join("")}</p>
               </div>
               <ClassChip cls={p.cls} size="sm" />
-              <button type="button" aria-label={`Remove ${s.name}`} onClick={() => onSpots(spots.filter((x) => x.id !== s.id))} className="text-muted hover:text-danger">
+              <button type="button" aria-label={`Remove ${s.name}`} onClick={() => onManualSpots(manualSpots.filter((x) => x.id !== s.id))} className="text-muted hover:text-danger">
                 <Trash2 size={16} />
               </button>
             </div>
@@ -109,12 +317,12 @@ export function WalkStep({
 
         {adding ? (
           <SpotForm
-            index={spots.length + 1}
+            index={manualSpots.length + 1}
             floor={floor}
             maxFloor={scenario.maxFloor}
             onCancel={() => setAdding(false)}
             onSave={(s) => {
-              onSpots([...spots, s]);
+              onManualSpots([...manualSpots, s]);
               setAdding(false);
             }}
           />
@@ -122,21 +330,44 @@ export function WalkStep({
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-brand-500/40 py-4 font-bold text-brand-ink transition hover:bg-brand-100"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-brand-500/40 py-3.5 font-bold text-brand-ink transition hover:bg-brand-100"
           >
-            <Plus size={18} /> Add a spot here
+            <Plus size={18} /> Add a spot yourself
           </button>
         )}
-      </section>
+
+        <button type="button" onClick={() => onRoom(null)} className="flex w-full items-center justify-center gap-1.5 py-1 text-sm font-semibold text-muted">
+          <RotateCcw size={14} /> Scan again
+        </button>
+      </div>
 
       <BottomBar>
-        <PrimaryButton onClick={onDone} disabled={spots.length === 0}>
+        <PrimaryButton onClick={() => onDone(chosen)} disabled={chosen.length === 0}>
           See my best spots <ChevronRight size={18} />
         </PrimaryButton>
       </BottomBar>
     </div>
   );
 }
+
+function OneTap({ label, value, onYes, onNo }: { label: string; value?: boolean; onYes: () => void; onNo: () => void }) {
+  const chip = (active: boolean) => `h-8 rounded-lg px-3 text-xs font-semibold transition ${active ? "bg-brand-600 text-white" : "bg-surface-muted"}`;
+  return (
+    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
+      <span className="text-sm">{label}</span>
+      <div className="flex gap-1.5">
+        <button type="button" onClick={onYes} aria-pressed={value === true} className={chip(value === true)}>
+          Yes
+        </button>
+        <button type="button" onClick={onNo} aria-pressed={value === false} className={chip(value === false)}>
+          No
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ─── Manual spot (PRD Tier C) ───────────────────────────────────────────────
 
 function SpotForm({
   index,

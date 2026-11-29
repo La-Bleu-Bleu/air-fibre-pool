@@ -6,6 +6,7 @@ import { Compass, Crosshair, Footprints, Info, Loader2, MapPin, Radio, Sparkles 
 import { angleDiff, compassWord, type LatLng } from "@/lib/spotfinder/geo";
 import { nearestSector, predictSpot, rankSectors, rankSpots, rxHeight } from "@/lib/spotfinder/predict";
 import { buildScenario, DEMO_HOME, SCENARIOS, scenarioHome } from "@/lib/spotfinder/scenarios";
+import type { RoomModel } from "@/lib/spotfinder/suggest";
 import type { ScenarioId, SectorLink, SpotInput, SpotPrediction } from "@/lib/spotfinder/types";
 import { InstallStep } from "./install-step";
 import { ResultsStep } from "./results-step";
@@ -26,7 +27,9 @@ export function SpotFinder() {
   const [scenarioId, setScenarioId] = useState<ScenarioId>("auto");
   const [home, setHome] = useState<LatLng>(DEMO_HOME);
   const [floor, setFloor] = useState(0);
-  const [spots, setSpots] = useState<SpotInput[]>([]);
+  const [manualSpots, setManualSpots] = useState<SpotInput[]>([]); // added by hand
+  const [spots, setSpots] = useState<SpotInput[]>([]); // what gets ranked (suggestions kept + manual)
+  const [room, setRoom] = useState<RoomModel | null>(null); // result of the room scan
   const [chosen, setChosen] = useState<SpotPrediction | null>(null);
   const compass = useCompass();
   const geo = useGeolocation();
@@ -126,13 +129,19 @@ export function SpotFinder() {
         scenario={scenario}
         best={best}
         floor={floor}
-        spots={spots}
-        onSpots={setSpots}
+        demo={scenarioId !== "auto"}
+        room={room}
+        onRoom={setRoom}
+        manualSpots={manualSpots}
+        onManualSpots={setManualSpots}
         heading={compass.heading}
         compassStatus={compass.status}
         onEnableCompass={compass.start}
         onBack={() => go("tower")}
-        onDone={() => go("results")}
+        onDone={(all) => {
+          setSpots(all);
+          go("results");
+        }}
       />
     );
 
@@ -173,7 +182,7 @@ function Intro({ scenarioId, onScenario, onStart }: { scenarioId: ScenarioId; on
         {[
           { icon: MapPin, title: "Confirm your home", body: "Pin your building and floor" },
           { icon: Compass, title: "Find your tower", body: "We pick the best one, not just the nearest" },
-          { icon: Footprints, title: "Walk your rooms", body: "Point your phone and mark possible spots" },
+          { icon: Footprints, title: "Scan your room", body: "Turn around once and we suggest the best spots" },
           { icon: Sparkles, title: "Get your best spots", body: "Ranked, with reasons you can understand" },
         ].map(({ icon: Icon, title, body }, i) => (
           <li key={title} className="flex items-center gap-3 rounded-2xl bg-surface p-3.5">
@@ -323,7 +332,7 @@ function TowerStep({
       </div>
       <BottomBar>
         <PrimaryButton onClick={onNext}>
-          <Footprints size={18} /> Walk your rooms
+          <Footprints size={18} /> Scan your room
         </PrimaryButton>
       </BottomBar>
     </div>

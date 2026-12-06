@@ -1254,6 +1254,7 @@ html.real .status{display:none}
 .pw-sched .hd small{display:block;font-size:12px;color:var(--muted)}.pw-sched .hd b{font-size:18px}
 .pw-sched .hd>span{font-size:12px;font-weight:600;color:var(--good)}
 .pw-tl{margin:14px 0 2px}
+.pay-tl .pw-tl{margin:4px 0 6px}
 .pw-tl>div{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0}
 .pw-tl>div+div::before{content:"";position:absolute;left:11px;top:-13px;height:26px;width:2px;background:var(--line)}
 .pw-tl>div.paid+div::before{background:var(--good)}
@@ -1279,6 +1280,16 @@ html.real .status{display:none}
 .pw-tx>div{flex:1;min-width:0}.pw-tx>div b{display:block;font-size:14px}.pw-tx small{font-size:12px;color:var(--muted)}
 .pw-tx .amt{font-size:14px}
 .pw-empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;background:var(--card,#fff);border-radius:14px}
+/* Buy Now Pay Later · one style across the flow */
+#v-payact .pw-card{margin-top:8px}
+#v-payact .pay-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#v-payact .pay-perks>div{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 6px;font-size:12px;font-weight:600;text-align:center;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:6px}
+#v-payact .pay-perks svg{width:20px;height:20px;color:var(--crimson)}
+#v-payscan .pay-cam{position:absolute;inset:0}
+.pw-scanchip{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pw-grow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:16px 18px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#3b0f35,#8f2a7d 55%,#e1195b);animation:payPop .5s cubic-bezier(.2,1.6,.4,1)}
+.pw-grow small{display:block;font-size:12px;opacity:.8}.pw-grow b{font-size:22px}
+.pw-grow span{font-size:12px;opacity:.8;text-decoration:line-through}
 /* Buy Now Pay Later · polish */
 .pay-limhero{margin-top:8px;padding:20px 18px 16px;border-radius:20px;color:#fff;text-align:center;background:var(--tri) right -20px bottom -40px/150px no-repeat,linear-gradient(140deg,#4a1240,#8f2a7d 55%,#e1195b);box-shadow:0 14px 28px -16px #8f2a7d}
 .pay-limhero small{font-size:12.5px;opacity:.85}
@@ -1632,8 +1643,9 @@ html.real .status{display:none}
       <!-- DIALOG PAY: Pay in 3 with Dialog Finance (hook → consent → quick scan → split & auth → habit) -->
       <section class="view" id="v-pay"><div id="payHome"></div></section>
       <section class="view" id="v-payact">
-        <div class="pay-limhero"><small>Your limit</small><b id="payActLim">Rs. 25,000</b><span>by Dialog Finance PLC</span>
-          <div class="pay-perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>0% interest</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>3 payments</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No documents</div></div></div>
+        <div class="pw-card off"><div class="pw-top"><span class="pw-brand">dialog <i>Pay Later</i></span><span class="pw-chip"></span></div>
+          <small>Your limit</small><h2 id="payActLim">Rs. 25,000</h2><div class="pw-bot"><span>•••• 2041</span><span>by Dialog Finance PLC</span></div></div>
+        <div class="pay-perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>0% interest</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>3 payments</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No documents</div></div>
         <div class="pay-lbl">Repay by</div>
         <div id="payRepay">
           <button class="pay-opt on" data-repay="auto"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span>JustPay auto-debit<small>From your bank</small></span><i></i></button>
@@ -1647,26 +1659,16 @@ html.real .status{display:none}
           <div class="hint">Scan the shop’s QR</div>
           <div class="pay-frame" id="payFrame"><svg class="qr" viewBox="0 0 29 29" aria-hidden="true"><path fill="#1c1a22" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM22 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 22h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM9 0h2v2H9zm4 0h1v3h-1zm3 1h2v2h-2zm-6 3h3v1h-3zm5 1h2v2h-2zm4 1h1v3h-1zM9 7h1v2H9zm3 1h3v1h-3zM0 9h2v1H0zm3 0h3v2H3zm5 1h2v3H8zm4 0h2v2h-2zm4 0h3v1h-3zm5 0h2v2h-2zm4-1h3v2h-3zM1 12h2v2H1zm9 1h4v1h-4zm6 0h1v4h-1zm3 0h3v1h-3zm5 0h2v3h-2zM4 14h3v1H4zm8 1h3v2h-3zm7 1h2v2h-2zm3 1h1v3h-1zM0 16h2v2H0zm5 1h2v3H5zm4 1h2v2H9zm6 1h3v1h-3zm8 0h4v2h-4zM9 22h2v3H9zm3 1h3v1h-3zm5-1h2v2h-2zm4 1h3v2h-3zm5 1h3v1h-3zM12 26h2v3h-2zm4 0h3v1h-3zm4 1h2v2h-2zm4-1h1v3h-1zm2 2h3v1h-3z"/></svg><div class="laser"></div></div>
           <div class="tag" id="payTag">Scanning…</div>
+          <span class="pay-chip pw-scanchip" id="payScanChip">✦ Pay later available</span>
         </div>
-        <div class="pay-scanfoot"><span class="pay-chip" id="payScanChip">✦ Pay later available</span></div>
       </section>
       <section class="view" id="v-paysplit">
-        <div class="pay-merch"><div class="ic">🛒</div><div><b>Nimal Stores</b><small>Partner store</small></div></div>
         <div class="pay-amt">Rs. 12,000</div>
         <div class="pay-seg" id="paySeg"><button data-mode="full">Pay in full</button><button data-mode="p3" class="on">Pay in 3</button></div>
         <div id="paySplitBody"></div>
         <div class="pay-cta"><button class="btn" id="payAuth">Pay with Face ID</button></div>
       </section>
       <section class="view" id="v-payok"><div id="payOkBody"></div></section>
-      <section class="view" id="v-paydone">
-        <div class="pay-ok">
-          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h2>All paid ✓</h2><div class="sub">3 of 3 · Nimal Stores</div>
-        </div>
-        <div class="pay-got"><b>Rs. 4,000 received</b><small id="payGotHow">Cash at a Dialog shop</small></div>
-        <div class="pay-grow"><div class="t">Limit increased 🎉</div><div class="bar" id="payGrowBar"><i></i></div><div class="r"><span>Rs. 25,000</span><b>→ Rs. 40,000</b></div></div>
-        <div class="pay-cta"><button class="btn" id="payShopAgain">Shop now</button></div>
-      </section>
       <!-- STAR POINTS: redeem catalogue -->
       <section class="view" id="v-redeem"><div id="rdBody"></div></section>
       <!-- AIR FIBRE mini programs (Household pool, SpotFinder): the Next.js app on this same site, in demo mode -->
@@ -2722,6 +2724,10 @@ html.real .status{display:none}
   let P=Object.assign({},PAY0);try{Object.assign(P,JSON.parse(localStorage.getItem(PAYK)||'{}'))}catch(_){}
   const paySave=()=>{try{localStorage.setItem(PAYK,JSON.stringify(P))}catch(_){}};
   const rs=n=>'Rs. '+fmt(n);
+  const PAY_MON=['December','January','February'];
+  function payTL(paid,each){return `<div class="pw-tl">${[0,1,2].map(i=>{const st=i<paid?'paid':i===paid?'next':'';
+    return `<div class="${st}"><i>${st==='paid'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>
+      <div><b>${PAY_MON[i]}</b><small>${st==='paid'?'Paid':st==='next'?(i?'Due '+PAY_DUE[i]:'Pay today'):PAY_DUE[i]}</small></div><em>${rs(each)}</em></div>`}).join('')}</div>`}
   const PAY_DUE=['Today','5 Jan','4 Feb'],PAY_DAY=['Today','Day 30','Day 60'];
   function payStep(n){if(n>P.step){P.step=n;paySave()}document.querySelectorAll('#payPitch .step').forEach((s,i)=>s.classList.toggle('done',i<P.step))}
   function payUsed(){return P.plan?P.plan.total-P.plan.paid*P.plan.each:0}
@@ -2740,24 +2746,22 @@ html.real .status{display:none}
     const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
     const acts=`<div class="pw-acts">
       <button data-pay="${P.on?'scan':'act'}"><span>${sv('scan')}</span>Scan &amp; pay</button>
-      <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
+      <button data-pay="${p?'next':P.on?'norepay':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
     let due='';
-    if(p){const mon=['December','January','February'],left=p.total-p.paid*p.each;
-      due=`<div class="pw-sched"><div class="hd"><div><small>${p.store} · Pay in 3</small><b>${rs(left)} left</b></div><span>${p.paid} of 3 paid</span></div>
-      <div class="pw-tl">${[0,1,2].map(i=>{const st=i<p.paid?'paid':i===p.paid?'next':'';
-        return `<div class="${st}"><i>${st==='paid'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>
-          <div><b>${mon[i]}</b><small>${st==='paid'?'Paid':st==='next'?'Due '+PAY_DUE[i]:PAY_DUE[i]}</small></div><em>${rs(p.each)}</em></div>`}).join('')}</div>
+    if(p){const left=p.total-p.paid*p.each;
+      due=`<div class="pw-sched"><div class="hd"><div><small>Pay in 3</small><b>${rs(left)} left</b></div><span>${p.paid} of 3 paid</span></div>
+      ${payTL(p.paid,p.each)}
       <button class="pw-paybtn" data-pay="next">Pay ${rs(p.each)} now</button></div>`}
     const rows=[];
     if(p){for(let i=p.paid-1;i>=0;i--)rows.push(['✓',`Payment ${i+1} of 3`,PAY_DUE[i]==='Today'?'Today':PAY_DUE[i],'−'+rs(p.each),'ok']);
-      rows.push(['🛒',p.store,'Pay in 3 · Today',rs(p.total),'']);}
-    if(P.grown)rows.push(['↑','Limit raised','Paid on time',rs(P.limit),'ok']);
+      rows.push(['🛒','Purchase','Pay in 3 · Today',rs(p.total),'']);}
+    if(P.grown){rows.push(['↑','Limit raised','Paid on time',rs(P.limit),'ok']);rows.push(['✓','Purchase','Pay in 3 · paid off',rs(12000),'ok'])}
     const act=`<div class="sec-h"><b>Activity</b></div>`+(rows.length
       ?`<div class="pw-list">${rows.map(r=>`<div class="pw-tx"><span class="ic ${r[4]}">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><b class="amt">${r[3]}</b></div>`).join('')}</div>`
       :`<div class="pw-empty">No purchases yet</div>`);
     h.innerHTML=card+acts+due+act;
   }
-  Object.assign(TITLES,{pay:'Buy Now Pay Later',payact:'Buy Now Pay Later',payscan:'Scan & pay',paysplit:'Pay',payok:'Buy Now Pay Later',paydone:'Buy Now Pay Later'});
+  Object.assign(TITLES,{pay:'Buy Now Pay Later',payact:'Buy Now Pay Later',payscan:'Buy Now Pay Later',paysplit:'Buy Now Pay Later',payok:'Buy Now Pay Later'});
   function openPay(start){payPushHide();renderPay();openMini(start||'pay',false,'pay');if(start==='payscan')payScan()}
   $('#hPay').onclick=()=>{payPushHide();openPay()};
   // 1 · the hook: a push like the phone's lock screen, and a tag on the Dialog Pay tile until it's activated
@@ -2780,7 +2784,7 @@ html.real .status{display:none}
   let payScanT;
   function payScan(){const f=$('#payFrame'),t=$('#payTag');f.classList.remove('found');t.classList.remove('found');t.textContent='Scanning…';
     $('#payScanChip').textContent=P.on?`✦ ${rs(P.limit-payUsed())} available`:'✦ Pay later available';
-    clearTimeout(payScanT);payScanT=setTimeout(()=>{if(S.view!=='payscan')return;f.classList.add('found');t.classList.add('found');t.textContent='✓ Nimal Stores · LankaQR';payStep(3);
+    clearTimeout(payScanT);payScanT=setTimeout(()=>{if(S.view!=='payscan')return;f.classList.add('found');t.classList.add('found');t.textContent='✓ LankaQR found';payStep(3);
       payScanT=setTimeout(()=>{if(S.view==='payscan'){S.payMode=P.on&&P.limit-payUsed()>=12000?'p3':S.payMode||'p3';renderSplit();go('paysplit')}},800)},1600)}
   // 4 · split preview & Face ID
   S.payMode='p3';
@@ -2788,48 +2792,51 @@ html.real .status{display:none}
     const m=S.payMode,room=P.limit-payUsed();
     document.querySelectorAll('#paySeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
     let body,btn='Pay with Face ID';
-    if(m==='full')body=`<div class="pay-tl"><div class="hd"><b>1 payment</b></div><div class="st now"><i></i><span>Today</span><b>${rs(12000)}</b></div></div>`;
+    if(m==='full')body=`<div class="pay-tl"><div class="hd"><b>1 payment</b></div><div class="pw-tl"><div class="next"><i></i><div><b>December</b><small>Pay today</small></div><em>${rs(12000)}</em></div></div></div>`;
     else{body=`<div class="pay-tl"><div class="hd"><b>3 payments</b><span class="pay-chip ok">0% interest</span></div>
-      ${[0,1,2].map(i=>`<div class="st${i?'':' now'}"><i></i><span>${i?PAY_DUE[i]:'Today'}</span><b>${rs(4000)}</b></div>`).join('')}</div>`;
+      ${payTL(0,4000)}</div>`;
       if(!P.on){body+=`<div class="pay-lock">🔓 <span>Turn on Buy Now Pay Later first.</span></div>`;btn='Turn on'}
       else if(room<12000){body+=`<div class="pay-lock">⚠️ <span>Only ${rs(room)} left on your limit.</span></div>`;btn=null}}
     $('#paySplitBody').innerHTML=body;
     const b=$('#payAuth');b.hidden=!btn;if(btn)b.textContent=btn;
   }
   $('#paySeg').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.payMode=b.dataset.mode;renderSplit()};
-  $('#payAuth').onclick=()=>{
-    if(S.payMode==='p3'&&!P.on){payAct();return}
-    const fx=$('#payFace');fx.classList.remove('ok');fx.querySelector('p').textContent='Face ID';fx.classList.add('show');
+  function payFaceId(then){const fx=$('#payFace');fx.classList.remove('ok');fx.querySelector('p').textContent='Face ID';fx.classList.add('show');
     setTimeout(()=>{fx.classList.add('ok');fx.querySelector('p').textContent='Approved';
-      setTimeout(()=>{fx.classList.remove('show');payDone()},550)},1100)};
-  function payDone(){
-    const full=S.payMode==='full';
-    if(full){earn(120,'Dialog Pay · Nimal Stores')}
-    else{P.plan={store:'Nimal Stores',total:12000,each:4000,paid:1};earn(40,'Buy Now Pay Later · 1 of 3');payStep(4)}
-    paySave();renderPay();
-    $('#payOkBody').innerHTML=`<div class="pay-ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>Paid ${rs(full?12000:4000)}</h2><div class="sub">Nimal Stores</div></div>
-      <div class="sh-rows" style="margin-top:18px">${full?`<div><span>Paid with</span><b>Dialog Pay</b></div>`:`<div><span>Next</span><b>${rs(4000)} · 5 Jan</b></div><div><span>Last</span><b>${rs(4000)} · 4 Feb</b></div>`}
-      <div><span>Star Points</span><b>+${full?120:40}</b></div></div>
+      setTimeout(()=>{fx.classList.remove('show');then()},550)},1100)}
+  $('#payAuth').onclick=()=>{if(S.payMode==='p3'&&!P.on){payAct();return}payFaceId(payDone)};
+  const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  // one receipt for every payment: the purchase, each instalment, and the last one (limit grows)
+  function payReceipt(amt,paid,pts){
+    const full=paid===null,all=paid===3,how=full?'Dialog Pay':P.repay==='auto'?'JustPay auto-debit':'Cash at a Dialog shop';
+    $('#payOkBody').innerHTML=`<div class="pay-ok"><div class="tick">${TICK}</div>
+      <h2>${all?'All paid':'Paid '+rs(amt)}</h2>${all?`<div class="sub">${rs(amt)} · last payment</div>`:''}</div>
+      ${full?'':`<div class="pay-tl"><div class="hd"><b>Your plan</b><span class="pay-chip ok">${paid} of 3 paid</span></div>${payTL(paid,4000)}</div>`}
+      ${all?`<div class="pw-grow"><div><small>New limit</small><b>${rs(P.limit)}</b></div><span>was ${rs(25000)}</span></div>`:''}
+      <div class="sh-rows" style="margin-top:14px"><div><span>Paid with</span><b>${how}</b></div><div><span>Star Points</span><b>+${pts}</b></div></div>
       <div class="pay-cta"><button class="btn" data-pay="home">Done</button></div>`;
     go('payok');S.stack=['pay','payok'];
   }
+  function payDone(){
+    const full=S.payMode==='full';
+    if(full)earn(120,'Dialog Pay');
+    else{P.plan={total:12000,each:4000,paid:1};earn(40,'Buy Now Pay Later · 1 of 3');payStep(4)}
+    paySave();renderPay();payReceipt(full?12000:4000,full?null:1,full?120:40);
+  }
   // 5 · habit: instalments paid on time grow the limit
-  function payNext(){const p=P.plan;if(!p)return;p.paid++;earn(40,`Buy Now Pay Later · ${p.paid} of 3`);
-    if(p.paid<3){paySave();renderPay();toast(`✅ ${p.paid} of 3 paid`);return}
-    P.plan=null;P.limit=40000;P.grown=true;paySave();payStep(5);
-    $('#payGotHow').textContent=P.repay==='auto'?'JustPay auto-debit':'Cash at a Dialog shop';
-    const bar=$('#payGrowBar');bar.classList.remove('grown');go('paydone');S.stack=['pay','paydone'];renderPay();setTimeout(()=>bar.classList.add('grown'),100)}
-  $('#payShopAgain').onclick=()=>{go('pay','reset');renderPay();go('payscan');payScan()};
+  function payNext(){const p=P.plan;if(!p)return;
+    payFaceId(()=>{p.paid++;earn(40,`Buy Now Pay Later · ${p.paid} of 3`);const n=p.paid;
+      if(n===3){P.plan=null;P.limit=40000;P.grown=true;payStep(5)}
+      paySave();renderPay();payReceipt(p.each,n,40)})}
   document.addEventListener('click',e=>{const x=e.target.closest('#mini [data-hx]');if(x){hxNote(x.dataset.hx);return}const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
-    if(a==='act')payAct();else if(a==='scan'){go('payscan');payScan()}else if(a==='next')payNext();else if(a==='home'){renderPay();go('pay','pop')}});
+    if(a==='act')payAct();else if(a==='scan'){go('payscan');payScan()}else if(a==='next')payNext();else if(a==='norepay')toast('Nothing to repay');else if(a==='home'){renderPay();go('pay','pop')}});
   // side panel: each step jumps to its touchpoint
   $('#payPitch').onclick=e=>{const s=e.target.closest('[data-pstep]');if(!s)return;const n=+s.dataset.pstep;
     if(n===1){if(mini.classList.contains('on'))closeMini();setTimeout(payPush,mini.classList.contains('on')?0:50);return}
     if(n===2){if(P.on){toast('Already on · Reset demo to try again');openPay();return}openPay();setTimeout(payAct,380);return}
     if(n===3){openPay();setTimeout(()=>{go('payscan');payScan()},380);return}
     if(n===4){openPay();S.payMode='p3';setTimeout(()=>{renderSplit();go('paysplit')},380);return}
-    if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={store:'Nimal Stores',total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
+    if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
       openPay();setTimeout(payNext,380)}};
   payTile();payStep(P.step);
   // 5G Mobile steps: open 5G Boosters at that step's screen and start its action

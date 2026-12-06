@@ -12,7 +12,7 @@ import type { DiaEvent } from "./types";
  */
 
 const ON_TOPIC =
-  /\b(data|gb|pool|plan|allocat\w*|household|home|router|placement|spot|signal|wi-?fi|fib(re|er)|broadband|internet|request\w*|renew\w*|price|cost|lkr|line|member|invite\w*|left|usage|used|owner|approve|decline|dialog|kid|partner|amma|low|more|give|top ?up|upgrade|package|family|couple|solo|speed|5g)\b/i;
+  /\b(data|gb|pool|plan|allocat\w*|household|home|router|placement|spot|signal|wi-?fi|fib(re|er)|broadband|internet|request\w*|renew\w*|price|cost|lkr|line|member|invite\w*|left|usage|used|owner|approve|decline|dialog|kid|partner|amma|thaththa|malli|nangi|low|more|give|top ?up|upgrade|package|family|couple|solo|speed|5g)\b/i;
 
 export function scriptedReply(message: string, h: HouseholdSummary, catalogue: Catalogue): DiaEvent[] {
   const text = message.trim().toLowerCase();
@@ -76,7 +76,7 @@ export function scriptedReply(message: string, h: HouseholdSummary, catalogue: C
   // Owner: give someone more data
   if (isOwner && /\b(give|add|more|top ?up|increase)\b/.test(text) && !/\bline\b/.test(text)) {
     if (!named || named.kind === "home") {
-      say("Who should get more data? For example: “Give Kid 1 10 GB more”.");
+      say("Who should get more data? For example: “Give Malli 10 GB more”.");
       return events;
     }
     const gb = Number.isFinite(gbAsked) ? gbAsked : 10;
@@ -165,7 +165,7 @@ export function scriptedReply(message: string, h: HouseholdSummary, catalogue: C
 
   say(
     `This is a demo, so I only understand a few things. Try:\n${(isOwner
-      ? ["Who's running low on data?", "Give Kid 1 10 GB more", "What would 500 GB cost?", "Approve the request"]
+      ? ["Who's running low on data?", "Give Malli 10 GB more", "What would 500 GB cost?", "Approve the request"]
       : ["How much data do I have left?", "Ask for 10 GB more", "When does the pool renew?"]
     )
       .map((s) => `- ${s}`)

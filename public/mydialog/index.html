@@ -1048,6 +1048,7 @@ h2{font-weight:600;letter-spacing:0}
       <div><b>Puzzles</b><button data-pz="live" class="on">Live</button><button data-pz="0">To do</button><button data-pz="3">Done</button></div>
       <div><b>Points</b><button data-sp="normal" class="on">Default</button><button data-sp="low">Below 100</button><button data-sp="near">Near cap</button><button data-sp="cap">Cap hit</button></div>
       <div><b>Phone</b><button data-ph="5g" class="on">5G phone</button><button data-ph="4g">4G phone</button></div>
+      <div><b>Air Fibre</b><button data-av="me" class="on" title="View Air Fibre as the owner">Nadeesha</button><button data-av="partner">Amma</button><button data-av="kid1">Malli</button><button data-av="kid2">Thaththa</button><button data-av="kid3">Nangi</button></div>
       <div><b>Games</b><button data-ps="classic" class="on">Classic</button><button data-ps="sponsored">Sponsored</button></div>
       <div><b>Reward</b><button data-sd="random" class="on">Random</button><button data-sd="Lucky">Lucky</button><button data-sd="Jackpot">Jackpot</button><button data-sd="streak">Streak day 6</button></div>
     </div>
@@ -1353,7 +1354,7 @@ h2{font-weight:600;letter-spacing:0}
   const P_SUM=CFG.dailyRewardTable.reduce((t,x)=>t+x.probability,0);
   if(Math.abs(P_SUM-1)>1e-9)console.error(`Star Points config: dailyRewardTable probabilities sum to ${P_SUM}, not 1.0`);
   // the customer's Star Points account is linked to their NIC, so the monthly cap is per NIC, not per number
-  const ME={nic:'DEMO-NIC-0001',msisdn:'0771231904'};
+  const ME={nic:'DEMO-NIC-0001',msisdn:'0771234567'}; // same customer as the Air Fibre demo household's owner
   const SP_BASE=168; // demo balance before anything is earned in this browser
   const spRs=n=>`Rs ${fmt(n*CFG.starPointValueLkr)}`;
   const spTxt=n=>`+${fmt(n)} Star Point${n===1?'':'s'} (${spRs(n)})`;
@@ -1596,7 +1597,7 @@ h2{font-weight:600;letter-spacing:0}
     const t=S.bt,b=BT[t],T=TIERS[tier],coin=!T.price;
     const rows=coin
       ?`<div><span>Price</span><b>${T.coin} Star Points (${spRs(T.coin)})</b></div><div><span>Your balance</span><b>${redeemable()>=T.coin?`${fmt(S.bal)} → ${fmt(S.bal-T.coin)}`:`${fmt(S.bal)} · need ${T.coin-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
-      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 1904</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
+      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 4567</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
     sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">${T.data} of 5G priority on ${b.apps.map(x=>x[0]).join(', ')}.</p>${S.has5G?'':'<p class=\"n5-warn\">📵 Needs a 5G phone to switch on. Your phone is 4G only.</p>'}<div class="sh-rows">${rows}</div>`,
       [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat(S.has5G?[['Buy and activate now',()=>doBuy(tier,true),'ghost']]:[]),t);
   }
@@ -1612,7 +1613,7 @@ h2{font-weight:600;letter-spacing:0}
 
   // ---- share a booster
   // contacts on Dialog (demo data): name, colour, masked number, a hint about what they use
-  const PPL=[['Amma','#e11d48','077 ••• 4521','Family · streams a lot'],['Thaththa','#0891b2','071 ••• 8830','Family'],['Malli','#7c3aed','076 ••• 1290','Family · gamer'],['Kasun','#ca8a04','077 ••• 6614','Gamer · 5G phone'],
+  const PPL=[['Amma','#e11d48','077 ••• 4521','Family · streams a lot'],['Thaththa','#0891b2','071 ••• 8830','Family'],['Malli','#7c3aed','076 ••• 1290','Family · gamer'],['Nangi','#c026d3','070 ••• 5105','Family'],['Kasun','#ca8a04','077 ••• 6614','Gamer · 5G phone'],
     ['Amaya','#0e7490','070 ••• 3318','5G phone'],['Shanika','#db2777','077 ••• 9042','Streams a lot'],['Dinuk','#2563eb','075 ••• 2287','Gamer'],['Ravi','#ea580c','078 ••• 5530',''],['Nimesha','#16a34a','076 ••• 7714','5G phone'],['Sahan','#475569','071 ••• 6402','']];
   // gift history before this session: [who, type, tier, days ago]
   const SENT0=[['Amma','binge','h1',3],['Kasun','clutch','m30',6],['Amma','binge','m30',11],['Malli','scroll','m30',14]];
@@ -1823,7 +1824,7 @@ h2{font-weight:600;letter-spacing:0}
     if(m==='on'){joinMatch();return}
     if(m==='use'){const g=soonest('binge');if(g&&activate(g.id,true)!==false)joinMatch();return}
     S.bt='binge';
-    sheet(`${banner('binge')}<h3>Join the match with a Binge Booster</h3><p class="sub" style="margin-top:2px">3 hours + 3 GB of 5G on YouTube, Netflix, Dialog Play and Twitch. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 1904</b></div><div><span>Match bonus</span><b>+1 GB when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
+    sheet(`${banner('binge')}<h3>Join the match with a Binge Booster</h3><p class="sub" style="margin-top:2px">3 hours + 3 GB of 5G on YouTube, Netflix, Dialog Play and Twitch. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 4567</b></div><div><span>Match bonus</span><b>+1 GB when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
       [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;joinMatch();setTimeout(()=>earn(spForLkr(149),'Binge Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
   };
   function joinMatch(){
@@ -2109,6 +2110,12 @@ h2{font-weight:600;letter-spacing:0}
     }catch(_){}
     closeMini();
   }
+  // Air Fibre says which page is showing; the top bar carries its title
+  addEventListener('message',e=>{
+    if(e.origin!==location.origin||e.source!==afFrame.contentWindow)return;
+    const m=e.data;if(!m||m.source!=='airfibre')return;
+    if(m.event==='page'&&AF_APPS[S.app])$('#mpTitle').textContent=m.title||AF_APPS[S.app].title;
+  });
   $('#hAirFibre').onclick=()=>{startClock();openAF('airfibre')};
   $('#hSpot').onclick=()=>{startClock();openAF('spot')};
   $('#hGames').onclick=openGames;
@@ -2148,6 +2155,10 @@ h2{font-weight:600;letter-spacing:0}
     if(b.dataset.ph){S.has5G=b.dataset.ph==='5g';if(!S.has5G){S.act={};setNet(false)}$('#no5gNote').hidden=S.has5G;renderAll();renderNotes();toast(S.has5G?'📱 Now on a 5G phone':'📵 Now on a 4G-only phone')}
     if(b.dataset.ps){S.sponsor=b.dataset.ps==='sponsored';reloadPlay();toast(S.sponsor?'🛍️ Sponsored puzzles on':'Classic puzzles on')}
     if(b.dataset.sd)pvDraw(b.dataset.sd);
+    // Air Fibre: who the demo household is seen as (the owner sees every tab, members see their own allowance)
+    if(b.dataset.av)fetch('/demo/viewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:b.dataset.av})})
+      .then(r=>{if(!r.ok)throw 0;toast(`👀 Air Fibre: viewing as ${b.textContent}`);if(AF_APPS[S.app]&&mini.classList.contains('on'))afFrame.contentWindow.location.reload()})
+      .catch(()=>toast('Couldn’t switch: open Air Fibre once first'));
   };
 
   // side panel: Star Points states for reviews

@@ -3,6 +3,8 @@ import type { Catalogue, DataRequest, HouseholdSummary, Member } from "./types";
 /**
  * Demo data used until Supabase is connected (and for presenting).
  * Mirrors the "Family of five" example from the deck (slide 6): 500 GB pool.
+ * The people are Nadeesha's family from the MyDialog / 5G Boosters demo (Amma, Thaththa, Malli, Nangi),
+ * with the same numbers, so both halves of the demo tell one story. Ids stay as in the deck.
  * Prices are placeholders, matching supabase/seed.sql.
  */
 export const demoCatalogue: Catalogue = {
@@ -26,10 +28,10 @@ export const demoCatalogue: Catalogue = {
 export const demoMembers: Member[] = [
   { id: "home", label: "Home", kind: "home", role: "member", status: "active", msisdn: null, allocatedGb: 300 },
   { id: "me", label: "Me", kind: "line", role: "owner", status: "active", msisdn: "94771234567", allocatedGb: 60 },
-  { id: "partner", label: "Partner", kind: "line", role: "member", status: "active", msisdn: "94772345678", allocatedGb: 50 },
-  { id: "kid1", label: "Kid 1", kind: "line", role: "member", status: "active", msisdn: "94763456789", allocatedGb: 30 },
-  { id: "kid2", label: "Kid 2", kind: "line", role: "member", status: "active", msisdn: "94764567890", allocatedGb: 30 },
-  { id: "kid3", label: "Kid 3", kind: "line", role: "member", status: "active", msisdn: "94765678901", allocatedGb: 30 },
+  { id: "partner", label: "Amma", kind: "line", role: "member", status: "active", msisdn: "94772224521", allocatedGb: 50 },
+  { id: "kid1", label: "Malli", kind: "line", role: "member", status: "active", msisdn: "94763331290", allocatedGb: 30 },
+  { id: "kid2", label: "Thaththa", kind: "line", role: "member", status: "active", msisdn: "94713338830", allocatedGb: 30 },
+  { id: "kid3", label: "Nangi", kind: "line", role: "member", status: "active", msisdn: "94704445105", allocatedGb: 30 },
 ];
 
 /** Simulated usage so far this cycle, by member id. New lines start at 0. */

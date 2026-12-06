@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Sinhala, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Sans_Sinhala, Noto_Sans_Tamil, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { Suspense } from "react";
 import { ViewerBar, ViewerNav } from "@/components/app-chrome";
+import { EmbedBridge } from "@/components/embed-bridge";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 const sinhala = Noto_Sans_Sinhala({ variable: "--font-sinhala", subsets: ["sinhala"], preload: false });
 const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], preload: false });
+// MyDialog's typeface, used when this app runs inside the MyDialog host (see globals.css)
+const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], preload: false });
 
 export const metadata: Metadata = {
   title: "Air Fibre Household",
@@ -25,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${sinhala.variable} ${tamil.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${poppins.variable} ${sinhala.variable} ${tamil.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -39,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <ViewerBar />
           </Suspense>
           <main className="flex-1 pb-28">{children}</main>
+          <EmbedBridge />
           <Suspense fallback={null}>
             <ViewerNav />
           </Suspense>

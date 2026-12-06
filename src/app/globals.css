@@ -137,3 +137,27 @@ body {
 html[data-embed] [data-demo-bar] {
   display: none;
 }
+
+/*
+ * Inside the MyDialog host app, take on MyDialog's look (plum and crimson, Poppins) so the mini program
+ * matches the app around it. Opened on its own, the app keeps its own purple look.
+ */
+html[data-embed] {
+  --brand-900: #3a0d33;
+  --brand-700: #561650;
+  --brand-600: #6d1b5f;
+  --brand-500: #8f2a7d;
+  --brand-100: #f7e8f2;
+  --brand-ink: #6d1b5f;
+  --magenta-500: #e1195b;
+  --accent-500: #f37021;
+  --background: #f4f1f5;
+  --surface-muted: #f1ebf1;
+  --border: #ebe3ea;
+  --member-home: #6d1b5f;
+  --member-1: #e1195b;
+  --member-2: #f37021;
+}
+html[data-embed] body {
+  font-family: var(--font-poppins), var(--font-sinhala), var(--font-tamil), system-ui, sans-serif;
+}

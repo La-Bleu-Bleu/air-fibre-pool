@@ -47,7 +47,10 @@ The static part came from the `dialog-prototype` repo and is described in [docs/
 
 How Air Fibre fits in:
 - **Demo mode:** the tiles open `/demo?to=/` or `/demo?to=/spot`, which switches on demo mode (keeping any demo household in progress) and goes to that page, so it works without signing in even where Supabase is set up. A visitor who opened it stays in demo mode on this device until they exit the demo.
-- **Embedded look:** inside the frame, the "Viewing as" bar is hidden (`html[data-embed]`), because MyDialog's own bar sits on top. Air Fibre keeps its tab bar.
+- **Embedded look:** inside the frame (`html[data-embed]`), Air Fibre takes on MyDialog's plum and crimson and Poppins, and hides its "Viewing as" bar. Opened on its own it keeps its own purple look. It keeps its tab bar either way.
+- **Titles:** Air Fibre tells MyDialog which page is showing (`src/components/embed-bridge.tsx`, a `postMessage` to the same site), and MyDialog's top bar shows that page's title.
+- **View as:** the side panel's **Air Fibre** row (Nadeesha, Amma, Malli, Thaththa, Nangi) switches who the demo household is seen as (`POST /demo/viewer`) and reloads the open page.
+- **One persona:** the demo household is Nadeesha's family from 5G Boosters (Amma, Thaththa, Malli, Nangi) with the same numbers, and Nadeesha is 077 123 4567 in both. Member ids still follow the deck (`partner`, `kid1`…). The screenshots in `presentation/` still show the old "Partner / Kid" labels.
 - **Back:** MyDialog's back button goes back a page inside Air Fibre and closes it from the first page. Closing unloads it, so SpotFinder's camera and compass switch off.
 - **Reset demo** in the side panel also resets the Air Fibre demo household (`POST /demo/reset`).
 - **Deep links:** `/mydialog/index.html?open=airfibre` or `?open=spot` (also `boosters` and `games`).
@@ -100,7 +103,7 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 ```
 src/
   app/                 Routes: / (home), /build (Pool tab), /dia, /allocate, /household, /notifications, /spot, /check, /login, /welcome,
-                       /demo (open in demo mode, used by MyDialog) and /demo/reset
+                       /demo (open in demo mode, used by MyDialog), /demo/reset and /demo/viewer
   components/          UI pieces (bottom nav, pool ring, headers)
   lib/
     data.ts            Data access layer: picks the demo or Supabase repo

@@ -1224,14 +1224,76 @@ html.real .status{display:none}
 .pay-push small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
 .pay-push span{display:block;font-size:13px;line-height:1.4;color:var(--ink);margin-top:2px}
 .pay-push span b{color:var(--crimson)}
+
+/* Buy Now Pay Later · wallet */
+.pw-card{position:relative;overflow:hidden;border-radius:20px;padding:18px 20px 16px;color:#fff;aspect-ratio:1.62;display:flex;flex-direction:column;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(135deg,#3b0f35,#8f2a7d 55%,#e1195b);box-shadow:0 18px 30px -18px #8f2a7d,inset 0 1px 0 rgba(255,255,255,.25)}
+.pw-card::after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(255,255,255,.07)}
+.pw-card.off{filter:saturate(.75)}
+.pw-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.pw-brand{font-weight:800;font-size:15px;letter-spacing:-.01em}.pw-brand i{font-style:normal;font-weight:500;opacity:.85}
+.pw-chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#f6d77a,#c79a2c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.pw-card small{font-size:12px;opacity:.8}
+.pw-card h2{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pw-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}
+.pw-bar i{display:block;height:100%;border-radius:inherit;background:#fff;transition:width .8s cubic-bezier(.3,.8,.2,1)}
+.pw-bot{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:10px;letter-spacing:.04em}
+.pw-on{position:absolute;right:16px;top:50%;transform:translateY(-10%);padding:10px 16px;border-radius:10px;background:#fff;color:var(--crimson);font-weight:700;font-size:14px;z-index:1}
+.pw-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 4px}
+.pw-acts button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink)}
+.pw-acts button span{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--card,#fff);color:var(--crimson);box-shadow:0 1px 0 var(--line,#eee),0 6px 14px -10px rgba(0,0,0,.3)}
+.pw-acts button span svg{width:22px;height:22px}
+.pw-acts button.dim{opacity:.55}
+.pw-due{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 0 var(--line,#eee)}
+.pw-due>div:first-child{flex:1}.pw-due small{display:block;font-size:12px;color:var(--muted)}.pw-due b{font-size:17px}
+.pw-dots{display:flex;gap:4px}.pw-dots i{width:8px;height:8px;border-radius:50%;background:var(--line,#ddd)}.pw-dots i.paid{background:var(--good)}.pw-dots i.next{background:var(--crimson)}
+.pw-due button{padding:8px 14px;border-radius:10px;background:var(--crimson);color:#fff;font-weight:700;font-size:13px}
+.pw-list{background:var(--card,#fff);border-radius:14px;box-shadow:0 1px 0 var(--line,#eee);overflow:hidden}
+.pw-tx{display:flex;align-items:center;gap:12px;padding:12px 14px}.pw-tx+.pw-tx{border-top:1px solid var(--line,#eee)}
+.pw-tx .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--screen,#f3f3f3);font-size:15px;font-weight:700}
+.pw-tx .ic.ok{background:var(--good-soft);color:var(--good)}
+.pw-tx>div{flex:1;min-width:0}.pw-tx>div b{display:block;font-size:14px}.pw-tx small{font-size:12px;color:var(--muted)}
+.pw-tx .amt{font-size:14px}
+.pw-empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;background:var(--card,#fff);border-radius:14px}
+/* Buy Now Pay Later · polish */
+.pay-limhero{margin-top:8px;padding:20px 18px 16px;border-radius:20px;color:#fff;text-align:center;background:var(--tri) right -20px bottom -40px/150px no-repeat,linear-gradient(140deg,#4a1240,#8f2a7d 55%,#e1195b);box-shadow:0 14px 28px -16px #8f2a7d}
+.pay-limhero small{font-size:12.5px;opacity:.85}
+.pay-limhero b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.pay-limhero>span{font-size:12px;opacity:.8}
+.pay-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+.pay-perks div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.14);font-size:11.5px;font-weight:600}
+.pay-perks svg{width:20px;height:20px}
+.pay-opt{align-items:center;padding:12px 14px}
+.pay-opt .oi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--plum);flex:none}
+.pay-opt .oi svg{width:20px;height:20px}
+.pay-opt>span:not(.oi){flex:1;font-weight:600}
+.pay-opt small{font-weight:400}
+.pay-opt i{margin-top:0}
+.pay-agree{padding:12px 14px;background:#fff;border-radius:12px;box-shadow:var(--shadow);color:var(--ink);font-size:13px;align-items:center}
+.pay-stores{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pay-store{flex-direction:column;align-items:flex-start;gap:2px;padding:12px;position:relative}
+.pay-store .ic{width:38px;height:38px;font-size:18px;margin-bottom:6px}
+.pay-store b{font-size:13.5px}
+.pay-store small{font-size:12px}
+.pay-tl{background:var(--card);border-radius:16px;padding:14px 16px 6px;margin-top:14px;box-shadow:var(--shadow)}
+.pay-tl .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pay-tl .hd b{font-size:14px}
+.pay-tl .st{position:relative;display:flex;align-items:center;gap:12px;padding:11px 0 11px 2px;font-size:14px}
+.pay-tl .st i{width:12px;height:12px;border-radius:50%;border:2px solid #cfc6d4;background:#fff;flex:none;position:relative;z-index:1}
+.pay-tl .st+.st::before{content:"";position:absolute;left:7px;top:-11px;height:22px;width:2px;background:#e6dfe9}
+.pay-tl .st span{flex:1;color:var(--muted)}
+.pay-tl .st.now i{border-color:var(--crimson);background:var(--crimson);box-shadow:0 0 0 4px rgba(225,25,91,.15)}
+.pay-tl .st.now span{color:var(--ink);font-weight:600}
+.pay-merch .ic{background:var(--gold-soft)}
+.pay-push span{font-weight:600}
 .pitch .steps.pay .step{cursor:pointer}
 .pitch .steps.pay .step:hover{border-color:var(--crimson)}
 /* ================= STAR POINTS: redeem catalogue ================= */
 .rd-card{margin-top:4px}
 .rd-card .wl-split b{font-size:20px}
-.rd-chips{display:flex;gap:8px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 2px;scrollbar-width:none}
+.rd-chips{display:flex;gap:6px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 2px;scrollbar-width:none}
 .rd-chips::-webkit-scrollbar{display:none}
-.rd-chips button{flex:none;padding:8px 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.rd-chips button{flex:none;padding:8px 11px;border-radius:99px;background:#fff;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
 .rd-chips button.on{background:var(--plum);color:#fff}
 .rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .rd-it{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow);min-height:168px}
@@ -1301,11 +1363,11 @@ html.real .status{display:none}
     </div>
     <div class="pitch" data-pitch="pay" role="tabpanel" hidden>
     <div class="steps pay" id="payPitch">
-      <div class="step" data-pstep="1"><div class="n">1</div><div><b>Proactive credit hook</b><span>A push: Nadeesha’s loyalty unlocked a Rs. 25,000 Pay in 3 limit</span></div></div>
-      <div class="step" data-pstep="2"><div class="n">2</div><div><b>One-tap master consent</b><span>Choose how to repay, agree once, done</span></div></div>
-      <div class="step" data-pstep="3"><div class="n">3</div><div><b>1-tap Quick Scan</b><span>Scan Nimal Stores’ LankaQR</span></div></div>
-      <div class="step" data-pstep="4"><div class="n">4</div><div><b>Split preview &amp; auth</b><span>Rs. 12,000 as 3 × Rs. 4,000 at 0%, approved with Face ID</span></div></div>
-      <div class="step" data-pstep="5"><div class="n">5</div><div><b>Habit &amp; limit upgrade</b><span>Pay on time and the limit grows to Rs. 40,000</span></div></div>
+      <div class="step" data-pstep="1"><div class="n">1</div><div><b>Proactive credit hook</b><span>Rs. 25,000 limit unlocked</span></div></div>
+      <div class="step" data-pstep="2"><div class="n">2</div><div><b>One-tap master consent</b><span>Agree once</span></div></div>
+      <div class="step" data-pstep="3"><div class="n">3</div><div><b>1-tap Quick Scan</b><span>Scan the shop’s QR</span></div></div>
+      <div class="step" data-pstep="4"><div class="n">4</div><div><b>Split preview &amp; auth</b><span>3 × Rs. 4,000 at 0%, Face ID</span></div></div>
+      <div class="step" data-pstep="5"><div class="n">5</div><div><b>Habit &amp; limit upgrade</b><span>Pay on time, limit grows</span></div></div>
     </div>
     </div>
     <button class="reset" id="resetBtn">↺ Reset demo</button>
@@ -1326,7 +1388,7 @@ html.real .status{display:none}
     <div class="status"><span>9:41</span><span class="net"><span class="badge" id="netBadge">4G</span>▮▮▮▯ 82%</span></div>
     <div class="toast" id="toast"></div>
     <button class="pay-push" id="bstPush" aria-label="Extend your 5G Booster"><span class="ic">⚡</span><span><small>5G BOOSTERS · NOW</small><span id="bstPushTxt"></span></span></button>
-    <button class="pay-push" id="payPush" aria-label="Open Dialog Pay offer"><span class="ic">Pay</span><span><small>MYDIALOG · NOW</small><span>Nadeesha, your 7-year loyalty unlocked a <b>Rs. 25,000 Pay-in-3 limit!</b></span></span></button>
+    <button class="pay-push" id="payPush" aria-label="Open Dialog Pay offer"><span class="ic">Pay</span><span><small>MYDIALOG · NOW</small><span><b>Rs. 25,000</b> Buy Now Pay Later unlocked</span></span></button>
     <div class="pay-face" id="payFace" aria-live="polite"><div><svg class="scan" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M17 18v3M31 18v3M24 19v8h-2M18 32c3.5 3 8.5 3 12 0" style="stroke-dasharray:none;animation:none"/></svg><p>Face ID</p></div></div>
     <div class="celebrate" id="celebrate" hidden><div class="confetti" id="confetti"></div><div class="cel-emoji" id="celEmoji">🏏</div><div class="cel-title" id="celTitle"></div><div class="cel-sub" id="celSub"></div><div class="cel-note" id="celNote" hidden></div><button class="btn" id="celOk">Brilliant</button><button class="btn ghost cel-alt" id="celAlt" hidden>Spend Star Points on a 5G booster</button></div>
     <!-- daily chest: tap to open, a Star Point pops out, then the streak (Duolingo style) -->
@@ -1365,7 +1427,7 @@ html.real .status{display:none}
         <div class="h-tiles">
           <button class="h-tile" data-hx="Reload / bill"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 15V8M9 11l3-3 3 3"/></svg></span>Reload/bill</button>
           <button class="h-tile" data-hx="Buy connection"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy connection</button>
-          <button class="h-tile pay3" id="hPay" aria-label="Open Dialog Pay"><em class="h-earn" id="hPayTag">✦ Pay in 3</em><span class="h-ic h-pay">Pay</span>Dialog Pay</button>
+          <button class="h-tile pay3" id="hPay" aria-label="Open Dialog Pay"><em class="h-earn" id="hPayTag">✦ Pay later</em><span class="h-ic h-pay">Pay</span>Dialog Pay</button>
           <button class="h-tile" data-hx="MyOffers"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/><circle cx="9.7" cy="9.7" r=".9" fill="currentColor"/><circle cx="14.3" cy="14.3" r=".9" fill="currentColor"/></svg></span>MyOffers</button>
           <button class="h-tile boost" id="hBoost" aria-label="Open 5G Boosters"><span class="h-new" id="hBoostTag">New</span><span class="h-ic"><svg viewBox="0 0 24 24" fill="#ffc93c"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>5G Boosters</button>
           <button class="h-tile boost" id="hAirFibre" aria-label="Open Air Fibre"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.2 14.2a4 4 0 0 1 5.6 0M10.8 16.3a1.6 1.6 0 0 1 2.4 0"/></svg></span>Air Fibre</button>
@@ -1516,43 +1578,40 @@ html.real .status{display:none}
       <!-- DIALOG PAY: Pay in 3 with Dialog Finance (hook → consent → quick scan → split & auth → habit) -->
       <section class="view" id="v-pay"><div id="payHome"></div></section>
       <section class="view" id="v-payact">
-        <div class="pay-ttl">Activate Pay in 3</div>
-        <div class="sub">Dialog Finance PLC · you only do this once</div>
-        <div class="pay-lim"><span>Revolving limit</span><b id="payActLim">Rs. 25,000</b><span>Unlocked by your 7 years with Dialog. No documents needed.</span></div>
-        <div class="pay-lbl">Repay instalments by</div>
+        <div class="pay-limhero"><small>Your limit</small><b id="payActLim">Rs. 25,000</b><span>by Dialog Finance PLC</span>
+          <div class="pay-perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>0% interest</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>3 payments</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No documents</div></div></div>
+        <div class="pay-lbl">Repay by</div>
         <div id="payRepay">
-          <button class="pay-opt on" data-repay="auto"><i></i><span>JustPay auto-debit (bank)<small>Paid on the due date, nothing to remember</small></span></button>
-          <button class="pay-opt" data-repay="cash"><i></i><span>Cash at any Dialog reload shop<small>Pay at the counter, get an SMS receipt</small></span></button>
+          <button class="pay-opt on" data-repay="auto"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span>JustPay auto-debit<small>From your bank</small></span><i></i></button>
+          <button class="pay-opt" data-repay="cash"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><span>Cash at a Dialog shop<small>Pay at the counter</small></span><i></i></button>
         </div>
-        <label class="pay-agree"><input type="checkbox" id="payAgree"><span>I agree to the Dialog Finance credit agreement and to sharing my Dialog Pay activity for my limit.</span></label>
-        <div class="pay-cta"><button class="btn" id="payActivate" disabled>Agree &amp; activate</button>
-          <p class="pay-fine">0% at partner stores. Dialog and Dialog Finance keep their data apart; this consent lets your limit grow.</p></div>
+        <label class="pay-agree"><input type="checkbox" id="payAgree"><span>I agree to the Dialog Finance terms.</span></label>
+        <div class="pay-cta"><button class="btn" id="payActivate" disabled>Turn on</button></div>
       </section>
       <section class="view" id="v-payscan">
         <div class="pay-cam">
-          <div class="hint">Point at the shop's LankaQR</div>
+          <div class="hint">Scan the shop’s QR</div>
           <div class="pay-frame" id="payFrame"><svg class="qr" viewBox="0 0 29 29" aria-hidden="true"><path fill="#1c1a22" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM22 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 22h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM9 0h2v2H9zm4 0h1v3h-1zm3 1h2v2h-2zm-6 3h3v1h-3zm5 1h2v2h-2zm4 1h1v3h-1zM9 7h1v2H9zm3 1h3v1h-3zM0 9h2v1H0zm3 0h3v2H3zm5 1h2v3H8zm4 0h2v2h-2zm4 0h3v1h-3zm5 0h2v2h-2zm4-1h3v2h-3zM1 12h2v2H1zm9 1h4v1h-4zm6 0h1v4h-1zm3 0h3v1h-3zm5 0h2v3h-2zM4 14h3v1H4zm8 1h3v2h-3zm7 1h2v2h-2zm3 1h1v3h-1zM0 16h2v2H0zm5 1h2v3H5zm4 1h2v2H9zm6 1h3v1h-3zm8 0h4v2h-4zM9 22h2v3H9zm3 1h3v1h-3zm5-1h2v2h-2zm4 1h3v2h-3zm5 1h3v1h-3zM12 26h2v3h-2zm4 0h3v1h-3zm4 1h2v2h-2zm4-1h1v3h-1zm2 2h3v1h-3z"/></svg><div class="laser"></div></div>
-          <div class="tag" id="payTag">Looking for a QR code…</div>
+          <div class="tag" id="payTag">Scanning…</div>
         </div>
-        <div class="pay-scanfoot"><span class="pay-chip" id="payScanChip">✦ Pay in 3 available</span><div class="sub">Online? Tap “Pay in 3” at IPG checkout.</div></div>
+        <div class="pay-scanfoot"><span class="pay-chip" id="payScanChip">✦ Pay later available</span></div>
       </section>
       <section class="view" id="v-paysplit">
-        <div class="pay-merch"><div class="ic">🛒</div><div><b>Nimal Stores</b><small>Groceries &amp; electronics · Kurunegala · Partner store</small></div></div>
-        <div class="pay-amt">Rs. 12,000<small>Rice cooker and monthly groceries</small></div>
+        <div class="pay-merch"><div class="ic">🛒</div><div><b>Nimal Stores</b><small>Partner store</small></div></div>
+        <div class="pay-amt">Rs. 12,000</div>
         <div class="pay-seg" id="paySeg"><button data-mode="full">Pay in full</button><button data-mode="p3" class="on">Pay in 3</button></div>
         <div id="paySplitBody"></div>
-        <div class="pay-cta"><button class="btn" id="payAuth">Face ID · under 3 s</button></div>
+        <div class="pay-cta"><button class="btn" id="payAuth">Pay with Face ID</button></div>
       </section>
       <section class="view" id="v-payok"><div id="payOkBody"></div></section>
       <section class="view" id="v-paydone">
         <div class="pay-ok">
           <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h2>Paid on time ✓</h2><div class="sub">Instalment 3 of 3 · Nimal Stores</div>
+          <h2>All paid ✓</h2><div class="sub">3 of 3 · Nimal Stores</div>
         </div>
-        <div class="pay-got"><b>Rs. 4,000 received</b><small id="payGotHow">Cash at Dialog reload shop, Kurunegala · SMS receipt sent</small></div>
-        <div class="pay-grow"><div class="t">Your limit just grew 🎉</div><div class="bar" id="payGrowBar"><i></i></div><div class="r"><span>Rs. 25,000</span><b>→ Rs. 40,000</b></div>
-          <div class="sub" style="margin-top:8px">Three on-time payments. Keep it up and it can grow again.</div></div>
-        <div class="pay-cta"><button class="btn" id="payShopAgain">Shop with Pay in 3</button></div>
+        <div class="pay-got"><b>Rs. 4,000 received</b><small id="payGotHow">Cash at a Dialog shop</small></div>
+        <div class="pay-grow"><div class="t">Limit increased 🎉</div><div class="bar" id="payGrowBar"><i></i></div><div class="r"><span>Rs. 25,000</span><b>→ Rs. 40,000</b></div></div>
+        <div class="pay-cta"><button class="btn" id="payShopAgain">Shop now</button></div>
       </section>
       <!-- STAR POINTS: redeem catalogue -->
       <section class="view" id="v-redeem"><div id="rdBody"></div></section>
@@ -1703,7 +1762,7 @@ html.real .status{display:none}
         ${need>0?`<p class="wl-lock">🔒 ${fmt(need)} more to start redeeming</p>`
           :`<div class="wl-split"><div><small>Ready to redeem</small><b>${fmt(r)}</b></div><div><small>Always kept</small><b>${fmt(keep)}</b></div></div>`}
       </div>
-      <button class="wl-redeem" data-redeem><span class="ic"><span style="background:#e1195b">📶</span><span style="background:#f37021">💳</span><span style="background:#f5a800">☕</span></span><span><b>Redeem your points</b><small>Data, reload, bill discounts, Dialog Pay and treats</small></span><em>›</em></button>
+      <button class="wl-redeem" data-redeem><span class="ic"><span style="background:#e1195b">📶</span><span style="background:#f37021">💳</span><span style="background:#f5a800">☕</span></span><span><b>Redeem your points</b></span><em>›</em></button>
       <div class="wl-h">Earn 1 point per Rs ${CFG.earnPerLkr}</div>
       <div class="wl-earn">
         <div>${wlIco('reload')}Reloads<br>and bills</div>
@@ -2592,39 +2651,38 @@ html.real .status{display:none}
   const paySave=()=>{try{localStorage.setItem(PAYK,JSON.stringify(P))}catch(_){}};
   const rs=n=>'Rs. '+fmt(n);
   const PAY_DUE=['Today','5 Jan','4 Feb'],PAY_DAY=['Today','Day 30','Day 60'];
-  const PAY_STORES=[['🛒','Nimal Stores','Groceries & electronics · Kurunegala'],['📱','Lanka Mobile Hub','Phones & accessories · Colombo 04'],['💊','City Pharmacy','Pharmacy · Kandy'],['🛋️','Home Plus','Furniture · Nugegoda']];
   function payStep(n){if(n>P.step){P.step=n;paySave()}document.querySelectorAll('#payPitch .step').forEach((s,i)=>s.classList.toggle('done',i<P.step))}
   function payUsed(){return P.plan?P.plan.total-P.plan.paid*P.plan.each:0}
   function renderPay(){
     const h=$('#payHome');if(!h)return;
-    const used=payUsed(),avail=P.limit-used;
-    const hero=!P.on
-      ?`<div class="pay-hero"><div class="k">Pay in 3 · Dialog Finance</div><h2>${rs(P.limit)} limit unlocked</h2>
-         <p>Your 7 years with Dialog unlocked it. Split any shop bill into 3, at 0% in partner stores.</p>
-         <button class="pbtn" data-pay="act">Activate in one tap ›</button></div>`
-      :`<div class="pay-hero"><div class="row"><div class="k">Pay in 3 available</div><span class="pay-chip on">${P.repay==='auto'?'JustPay auto-debit':'Cash at reload shop'}</span></div>
-         <h2>${rs(avail)}</h2><div class="pbar"><i style="width:${avail/P.limit*100}%"></i></div>
-         <div class="prow"><span>${used?rs(used)+' in use':'Nothing owed'}</span><span>Limit ${rs(P.limit)}</span></div>
-         <button class="pbtn" data-pay="scan">Scan &amp; pay in 3 ›</button></div>`;
-    let plan='';
-    if(P.plan){const p=P.plan;
-      plan=`<div class="sec-h"><b>Your plan</b><span class="sub">${p.paid} of 3 paid</span></div>
-      <div class="card pay-plan"><div class="row"><b>${p.store}</b><b>${rs(p.total)}</b></div>
-        <div class="pay-inst">${[0,1,2].map(i=>`<div class="${i<p.paid?'paid':i===p.paid?'next':''}"><b>${rs(p.each)}</b>${i<p.paid?'Paid ✓':PAY_DUE[i]}</div>`).join('')}</div>
-        <button class="btn" data-pay="next">Pay instalment ${p.paid+1} · ${PAY_DAY[p.paid]}</button>
-        <p class="pay-fine">Demo: this jumps ahead to the due date.</p></div>`}
-    h.innerHTML=hero+`
-      <div class="qlinks" style="grid-template-columns:repeat(4,1fr)">
-        <button data-pay="scan"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg></span>Scan &amp; pay</button>
-        <button data-hx="Pay bills"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg></span>Pay bills</button>
-        <button data-hx="Send money"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>Send money</button>
-        <button data-hx="History"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>History</button>
-      </div>${plan}
-      <div class="sec-h"><b>Partner stores</b><span class="sub">0% with Pay in 3</span></div>
-      <div class="pay-stores">${PAY_STORES.map(s=>`<button class="pay-store" data-pay="scan"><span class="ic">${s[0]}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="pay-chip ok">0%</span></button>`).join('')}</div>
-      <p class="bs-note">Pay in 3 is credit from Dialog Finance PLC. 0% at partner stores; at a standard LankaQR shop a 4.5% facility fee is shown before you pay. You earn 1 Star Point per Rs 100 paid. Names, limits and fees are placeholders.</p>`;
+    const used=payUsed(),avail=P.limit-used,p=P.plan;
+    const card=`<div class="pw-card${P.on?'':' off'}">
+        <div class="pw-top"><span class="pw-brand">dialog <i>Pay Later</i></span><span class="pw-chip"></span></div>
+        <small>${P.on?'Available':'Your limit'}</small><h2>${rs(P.on?avail:P.limit)}</h2>
+        ${P.on?`<div class="pw-bar"><i style="width:${avail/P.limit*100}%"></i></div>`:''}
+        <div class="pw-bot"><span>•••• 2041</span><span>${P.on?'Limit '+rs(P.limit):'Not active'}</span></div>
+        ${P.on?'':`<button class="pw-on" data-pay="act">Turn on ›</button>`}</div>`;
+    const ic={scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',
+      pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
+      store:'<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5V20h16V9.5M9.5 20v-5h5v5"/>'};
+    const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+    const acts=`<div class="pw-acts">
+      <button data-pay="${P.on?'scan':'act'}"><span>${sv('scan')}</span>Scan &amp; pay</button>
+      <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
+    let due='';
+    if(p)due=`<div class="pw-due"><div><small>Next payment · ${PAY_DUE[p.paid]}</small><b>${rs(p.each)}</b></div>
+      <div class="pw-dots">${[0,1,2].map(i=>`<i class="${i<p.paid?'paid':i===p.paid?'next':''}"></i>`).join('')}</div>
+      <button data-pay="next">Pay</button></div>`;
+    const rows=[];
+    if(p){for(let i=p.paid-1;i>=0;i--)rows.push(['✓',`Payment ${i+1} of 3`,PAY_DUE[i]==='Today'?'Today':PAY_DUE[i],'−'+rs(p.each),'ok']);
+      rows.push(['🛒',p.store,'Pay in 3 · Today',rs(p.total),'']);}
+    if(P.grown)rows.push(['↑','Limit raised','Paid on time',rs(P.limit),'ok']);
+    const act=`<div class="sec-h"><b>Activity</b></div>`+(rows.length
+      ?`<div class="pw-list">${rows.map(r=>`<div class="pw-tx"><span class="ic ${r[4]}">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><b class="amt">${r[3]}</b></div>`).join('')}</div>`
+      :`<div class="pw-empty">No purchases yet</div>`);
+    h.innerHTML=card+acts+due+act;
   }
-  Object.assign(TITLES,{pay:'Dialog Pay',payact:'Pay in 3',payscan:'Quick Scan',paysplit:'Pay',payok:'Dialog Pay',paydone:'Pay in 3'});
+  Object.assign(TITLES,{pay:'Buy Now Pay Later',payact:'Buy Now Pay Later',payscan:'Scan & pay',paysplit:'Pay',payok:'Buy Now Pay Later',paydone:'Buy Now Pay Later'});
   function openPay(start){payPushHide();renderPay();openMini(start||'pay',false,'pay');if(start==='payscan')payScan()}
   $('#hPay').onclick=()=>{payPushHide();openPay()};
   // 1 · the hook: a push like the phone's lock screen, and a tag on the Dialog Pay tile until it's activated
@@ -2641,12 +2699,12 @@ html.real .status{display:none}
     document.querySelectorAll('#payRepay .pay-opt').forEach(x=>x.classList.toggle('on',x===b))};
   $('#payAgree').onchange=e=>{$('#payActivate').disabled=!e.target.checked};
   $('#payActivate').onclick=()=>{P.on=true;paySave();payStep(2);payTile();renderPay();
-    toast(`✅ Pay in 3 is on · ${rs(P.limit)} to spend`);
+    toast(`✅ Buy Now Pay Later is on`);
     if(P.after==='paysplit'){P.after=null;go('paysplit');renderSplit()}else go('pay','pop')};
   // 3 · quick scan: finds the shop's LankaQR by itself
   let payScanT;
-  function payScan(){const f=$('#payFrame'),t=$('#payTag');f.classList.remove('found');t.classList.remove('found');t.textContent='Looking for a QR code…';
-    $('#payScanChip').textContent=P.on?`✦ Pay in 3 available · ${rs(P.limit-payUsed())}`:'✦ Pay in 3 available';
+  function payScan(){const f=$('#payFrame'),t=$('#payTag');f.classList.remove('found');t.classList.remove('found');t.textContent='Scanning…';
+    $('#payScanChip').textContent=P.on?`✦ ${rs(P.limit-payUsed())} available`:'✦ Pay later available';
     clearTimeout(payScanT);payScanT=setTimeout(()=>{if(S.view!=='payscan')return;f.classList.add('found');t.classList.add('found');t.textContent='✓ Nimal Stores · LankaQR';payStep(3);
       payScanT=setTimeout(()=>{if(S.view==='payscan'){S.payMode=P.on&&P.limit-payUsed()>=12000?'p3':S.payMode||'p3';renderSplit();go('paysplit')}},800)},1600)}
   // 4 · split preview & Face ID
@@ -2654,13 +2712,12 @@ html.real .status{display:none}
   function renderSplit(){
     const m=S.payMode,room=P.limit-payUsed();
     document.querySelectorAll('#paySeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
-    let body,btn='Face ID · under 3 s';
-    if(m==='full')body=`<div class="pay-sched"><div><span>Pay now from Dialog Pay</span><b>${rs(12000)}</b></div><div><span>Star Points</span><b>+120</b></div></div>`;
-    else{body=`<div class="pay-sched">${[0,1,2].map(i=>`<div><span>${PAY_DAY[i]}${i?'':'<em>FIRST</em>'}</span><b>${rs(4000)}</b></div>`).join('')}</div>
-      <div style="margin-top:12px"><span class="pay-chip">0% · Partner store</span></div>
-      <p class="pay-note">At a standard LankaQR shop: 4.5% facility fee, shown before you pay. ${P.repay==='auto'?'Day 30 and 60 are auto-debited by JustPay.':'Pay day 30 and 60 in cash at any Dialog reload shop.'}</p>`;
-      if(!P.on){body+=`<div class="pay-lock">🔓 <span>Activate Pay in 3 once to split this bill. It takes one tap.</span></div>`;btn='Activate Pay in 3'}
-      else if(room<12000){body+=`<div class="pay-lock">⚠️ <span>Only ${rs(room)} of your limit is free. Finish your current plan first, or pay in full.</span></div>`;btn=null}}
+    let body,btn='Pay with Face ID';
+    if(m==='full')body=`<div class="pay-tl"><div class="hd"><b>1 payment</b></div><div class="st now"><i></i><span>Today</span><b>${rs(12000)}</b></div></div>`;
+    else{body=`<div class="pay-tl"><div class="hd"><b>3 payments</b><span class="pay-chip ok">0% interest</span></div>
+      ${[0,1,2].map(i=>`<div class="st${i?'':' now'}"><i></i><span>${i?PAY_DUE[i]:'Today'}</span><b>${rs(4000)}</b></div>`).join('')}</div>`;
+      if(!P.on){body+=`<div class="pay-lock">🔓 <span>Turn on Buy Now Pay Later first.</span></div>`;btn='Turn on'}
+      else if(room<12000){body+=`<div class="pay-lock">⚠️ <span>Only ${rs(room)} left on your limit.</span></div>`;btn=null}}
     $('#paySplitBody').innerHTML=body;
     const b=$('#payAuth');b.hidden=!btn;if(btn)b.textContent=btn;
   }
@@ -2673,20 +2730,20 @@ html.real .status{display:none}
   function payDone(){
     const full=S.payMode==='full';
     if(full){earn(120,'Dialog Pay · Nimal Stores')}
-    else{P.plan={store:'Nimal Stores',total:12000,each:4000,paid:1};earn(40,'Dialog Pay · Pay in 3, 1 of 3');payStep(4)}
+    else{P.plan={store:'Nimal Stores',total:12000,each:4000,paid:1};earn(40,'Buy Now Pay Later · 1 of 3');payStep(4)}
     paySave();renderPay();
     $('#payOkBody').innerHTML=`<div class="pay-ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>Paid ${rs(full?12000:4000)}</h2><div class="sub">to Nimal Stores · approved in 2.1 s</div></div>
-      <div class="sh-rows" style="margin-top:18px">${full?`<div><span>Paid with</span><b>Dialog Pay</b></div>`:`<div><span>Plan</span><b>Pay in 3 · 0%</b></div><div><span>Next</span><b>${rs(4000)} on 5 Jan</b></div><div><span>Then</span><b>${rs(4000)} on 4 Feb</b></div><div><span>Repay by</span><b>${P.repay==='auto'?'JustPay auto-debit':'Cash at reload shop'}</b></div>`}
+      <h2>Paid ${rs(full?12000:4000)}</h2><div class="sub">Nimal Stores</div></div>
+      <div class="sh-rows" style="margin-top:18px">${full?`<div><span>Paid with</span><b>Dialog Pay</b></div>`:`<div><span>Next</span><b>${rs(4000)} · 5 Jan</b></div><div><span>Last</span><b>${rs(4000)} · 4 Feb</b></div>`}
       <div><span>Star Points</span><b>+${full?120:40}</b></div></div>
       <div class="pay-cta"><button class="btn" data-pay="home">Done</button></div>`;
     go('payok');S.stack=['pay','payok'];
   }
   // 5 · habit: instalments paid on time grow the limit
-  function payNext(){const p=P.plan;if(!p)return;p.paid++;earn(40,`Dialog Pay · Pay in 3, ${p.paid} of 3`);
-    if(p.paid<3){paySave();renderPay();toast(`✅ Instalment ${p.paid} of 3 paid · ${p.paid===2?'one to go':''}`);return}
+  function payNext(){const p=P.plan;if(!p)return;p.paid++;earn(40,`Buy Now Pay Later · ${p.paid} of 3`);
+    if(p.paid<3){paySave();renderPay();toast(`✅ ${p.paid} of 3 paid`);return}
     P.plan=null;P.limit=40000;P.grown=true;paySave();payStep(5);
-    $('#payGotHow').textContent=P.repay==='auto'?'JustPay auto-debit from your bank · SMS receipt sent':'Cash at Dialog reload shop, Kurunegala · SMS receipt sent';
+    $('#payGotHow').textContent=P.repay==='auto'?'JustPay auto-debit':'Cash at a Dialog shop';
     const bar=$('#payGrowBar');bar.classList.remove('grown');go('paydone');S.stack=['pay','paydone'];renderPay();setTimeout(()=>bar.classList.add('grown'),100)}
   $('#payShopAgain').onclick=()=>{go('pay','reset');renderPay();go('payscan');payScan()};
   document.addEventListener('click',e=>{const x=e.target.closest('#mini [data-hx]');if(x){hxNote(x.dataset.hx);return}const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
@@ -2694,7 +2751,7 @@ html.real .status{display:none}
   // side panel: each step jumps to its touchpoint
   $('#payPitch').onclick=e=>{const s=e.target.closest('[data-pstep]');if(!s)return;const n=+s.dataset.pstep;
     if(n===1){if(mini.classList.contains('on'))closeMini();setTimeout(payPush,mini.classList.contains('on')?0:50);return}
-    if(n===2){if(P.on){toast('Pay in 3 is already on · Reset demo to try again');openPay();return}openPay();setTimeout(payAct,380);return}
+    if(n===2){if(P.on){toast('Already on · Reset demo to try again');openPay();return}openPay();setTimeout(payAct,380);return}
     if(n===3){openPay();setTimeout(()=>{go('payscan');payScan()},380);return}
     if(n===4){openPay();S.payMode='p3';setTimeout(()=>{renderSplit();go('paysplit')},380);return}
     if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={store:'Nimal Stores',total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
@@ -2706,19 +2763,19 @@ html.real .status{display:none}
   const G={plum:'linear-gradient(135deg,#4a1240,#8f2a7d 60%,#e1195b)',crim:'linear-gradient(135deg,#a3123f,#e1195b 60%,#f37021)',org:'linear-gradient(135deg,#d9480f,#f37021 60%,#fbb823)',gold:'linear-gradient(135deg,#b7791f,#f5a800 60%,#ffd45a)',teal:'linear-gradient(135deg,#0b6e66,#14995f 60%,#5fd39a)',ink:'linear-gradient(135deg,#24182a,#5b3a63)'};
   // k: what happens on redeem. boost = the existing 30-min booster flow; data/money/mins = added to the MyDialog balance card; voucher = a code
   const RD=[
-    {id:'boost30',cat:'data',g:G.plum,art:'⚡',t:'5G Booster · 30 min',s:'500 MB of 5G, any type',pts:50,k:'boost'},
-    {id:'data1',cat:'data',g:G.crim,art:'<b>1<small>GB</small></b>',t:'1 GB anytime data',s:'Valid 7 days',pts:60,k:'data',v:1,tag:'Popular'},
-    {id:'data3',cat:'data',g:G.crim,art:'<b>3<small>GB</small></b>',t:'3 GB anytime data',s:'Valid 30 days',pts:150,k:'data',v:3,tag:'Best value'},
-    {id:'rl50',cat:'bill',g:G.org,art:'<b>Rs 50</b>',t:'Rs 50 reload credit',s:'Added to your prepaid balance',pts:50,k:'money',v:50},
-    {id:'bill100',cat:'bill',g:G.org,art:'<b>Rs 100</b>',t:'Rs 100 off your bill',s:'On your next postpaid or Air Fibre bill',pts:100,k:'bill',v:100},
-    {id:'min60',cat:'bill',g:G.ink,art:'📞',t:'60 any-network minutes',s:'Valid 14 days',pts:40,k:'mins',v:60},
-    {id:'pay150',cat:'pay',g:G.plum,art:'<b>Rs 150</b>',t:'Rs 150 Dialog Pay cashback',s:'On your next partner store payment',pts:120,k:'voucher',tag:'Bonus Rs 30'},
-    {id:'pay3',cat:'pay',g:G.plum,art:'<b>Rs 200</b>',t:'Rs 200 off a Pay in 3 instalment',s:'Used on your next instalment',pts:200,k:'voucher'},
-    {id:'coffee',cat:'partner',g:G.gold,art:'☕',t:'Coffee and cake',s:'At partner cafés · 30 days',pts:250,k:'voucher'},
-    {id:'movie',cat:'partner',g:G.ink,art:'🎬',t:'2-for-1 movie ticket',s:'At partner cinemas · weekdays',pts:180,k:'voucher'},
-    {id:'ride',cat:'partner',g:G.org,art:'🛺',t:'Rs 200 off a tuk ride',s:'With a partner ride app',pts:160,k:'voucher'},
-    {id:'give',cat:'give',g:G.teal,art:'💚',t:'Donate 50 points',s:'Dialog matches it: Rs 100 to school meals',pts:50,k:'give'}];
-  const RD_CATS=[['all','All'],['data','Data'],['bill','Reload & bills'],['pay','Dialog Pay'],['partner','Treats'],['give','Give']];
+    {id:'boost30',cat:'data',g:G.plum,art:'⚡',t:'5G Booster',s:'30 min',pts:50,k:'boost'},
+    {id:'data1',cat:'data',g:G.crim,art:'<b>1<small>GB</small></b>',t:'1 GB data',s:'7 days',pts:60,k:'data',v:1,tag:'Popular'},
+    {id:'data3',cat:'data',g:G.crim,art:'<b>3<small>GB</small></b>',t:'3 GB data',s:'30 days',pts:150,k:'data',v:3,tag:'Best value'},
+    {id:'rl50',cat:'bill',g:G.org,art:'<b>Rs 50</b>',t:'Rs 50 reload',s:'To your balance',pts:50,k:'money',v:50},
+    {id:'bill100',cat:'bill',g:G.org,art:'<b>Rs 100</b>',t:'Rs 100 off your bill',s:'Next bill',pts:100,k:'bill',v:100},
+    {id:'min60',cat:'bill',g:G.ink,art:'📞',t:'60 minutes',s:'14 days',pts:40,k:'mins',v:60},
+    {id:'pay150',cat:'pay',g:G.plum,art:'<b>Rs 150</b>',t:'Rs 150 cashback',s:'Dialog Pay',pts:120,k:'voucher',tag:'+Rs 30'},
+    {id:'pay3',cat:'pay',g:G.plum,art:'<b>Rs 200</b>',t:'Rs 200 off Pay in 3',s:'Next instalment',pts:200,k:'voucher'},
+    {id:'coffee',cat:'partner',g:G.gold,art:'☕',t:'Coffee and cake',s:'Partner cafés',pts:250,k:'voucher'},
+    {id:'movie',cat:'partner',g:G.ink,art:'🎬',t:'2-for-1 movie',s:'Weekdays',pts:180,k:'voucher'},
+    {id:'ride',cat:'partner',g:G.org,art:'🛺',t:'Rs 200 off a ride',s:'Tuk rides',pts:160,k:'voucher'},
+    {id:'give',cat:'give',g:G.teal,art:'💚',t:'Donate 50 points',s:'Dialog matches it',pts:50,k:'give'}];
+  const RD_CATS=[['all','All'],['data','Data'],['bill','Bills'],['pay','Pay'],['partner','Treats'],['give','Give']];
   let RDM=[];try{RDM=JSON.parse(localStorage.getItem(RDK)||'[]')}catch(_){}
   const rdSave=()=>{try{localStorage.setItem(RDK,JSON.stringify(RDM))}catch(_){}};
   const rdSpent=()=>RDM.reduce((t,r)=>t+r.pts,0);
@@ -2730,7 +2787,7 @@ html.real .status{display:none}
     const v=$('#rdBody');if(!v)return;const r=redeemable(),keep=CFG.starPointsMinimumBalance,need=keep-S.bal;
     const items=RD.filter(i=>S.rdCat==='all'||i.cat===S.rdCat);
     v.innerHTML=`<div class="wl-card rd-card">
-        <div class="wl-top"><span class="coin"></span><div><b>${fmt(S.bal)}</b><small>Star Points · 1 point = Rs 1</small></div></div>
+        <div class="wl-top"><span class="coin"></span><div><b>${fmt(S.bal)}</b><small>Star Points</small></div></div>
         <div class="wl-bar"><i style="width:${S.bal?Math.min(100,r/S.bal*100):0}%"></i></div>
         ${need>0?`<p class="wl-lock">🔒 ${fmt(need)} more to start redeeming</p>`
           :`<div class="wl-split"><div><small>Ready to redeem</small><b>${fmt(r)}</b></div><div><small>Always kept</small><b>${fmt(keep)}</b></div></div>`}
@@ -2738,12 +2795,12 @@ html.real .status{display:none}
       <div class="rd-chips">${RD_CATS.map(([k,l])=>`<button data-rdc="${k}" class="${S.rdCat===k?'on':''}">${l}</button>`).join('')}</div>
       <div class="rd-grid">${items.map(i=>{const ok=r>=i.pts;return `<button class="rd-it${ok?'':' no'}" data-rd="${i.id}" style="--g:${i.g}">
         ${i.tag?`<span class="rd-tag">${i.tag}</span>`:''}<div class="art">${i.art}</div><div class="t">${i.t}</div><div class="s">${i.s}</div>
-        <div class="p"><span class="coin"></span>${fmt(i.pts)}<em>${ok?spRs(i.pts):`${fmt(i.pts-r)} more`}</em></div></button>`}).join('')}</div>
-      <div class="rd-h"><b>My rewards</b><span class="sub">${RDM.length?RDM.length+' redeemed':''}</span></div>
+        <div class="p"><span class="coin"></span>${fmt(i.pts)}${ok?'':`<em>${fmt(i.pts-r)} more</em>`}</div></button>`}).join('')}</div>
+      <div class="rd-h"><b>My rewards</b></div>
       ${RDM.length?`<div class="rd-mine">${RDM.map(m=>{const i=RD.find(x=>x.id===m.id)||{};return `<div class="rd-v" style="--g:${i.g}"><span class="ic">${/^</.test(i.art)?'🎁':i.art}</span>
         <div><b>${i.t}</b><small>${m.note}</small>${m.code?`<code>${m.code}</code>`:''}</div>${m.code?'':'<span class="st">Done</span>'}</div>`}).join('')}</div>`
-        :`<div class="rd-empty">What you redeem shows up here, with any voucher codes.</div>`}
-      <p class="bs-note">Earn 1 Star Point per Rs ${CFG.earnPerLkr} on reloads, bills, Dialog Pay and 5G boosters, plus Daily Puzzles. ${fmt(keep)} points always stay in your account. Rewards, partners and point prices are placeholders until agreed with Dialog.</p>`;
+        :`<div class="rd-empty">Nothing yet</div>`}
+`;
   }
   Object.assign(TITLES,{redeem:'Redeem Star Points'});
   function openRedeem(){closeSheet();renderRedeem();if(mini.classList.contains('on')&&S.app==='points')return;openMini('redeem',false,'points')}
@@ -2754,25 +2811,24 @@ html.real .status{display:none}
     const r=redeemable(),ok=r>=i.pts,after=S.bal-i.pts;
     if(i.k==='boost'&&ok){closeMini();setTimeout(()=>openBoost(S.bt,'points'),380);return}
     sheet(`<div class="rd-sh-art" style="--g:${i.g}">${i.art}</div><div class="rd-sh-t">${i.t}</div><div class="sub">${i.s}</div>
-      <div class="sh-rows"><div><span>Cost</span><b>${fmt(i.pts)} Star Points</b></div><div><span>Your balance</span><b>${fmt(S.bal)}</b></div>
-      ${ok?`<div><span>After redeeming</span><b>${fmt(after)}</b></div>`:`<div><span>You need</span><b style="color:var(--crimson)">${fmt(i.pts-r)} more</b></div>`}</div>
-      <p class="pay-fine" style="text-align:left">${ok?`${fmt(CFG.starPointsMinimumBalance)} points always stay in your account.`:`Only points above ${fmt(CFG.starPointsMinimumBalance)} can be redeemed. Earn more with reloads, Dialog Pay and Daily Puzzles.`}</p>`,
-      ok?[[`Redeem for ${fmt(i.pts)} points`,()=>rdDo(i)],['Not now',null,'ghost']]:[['Earn more in Games',()=>{closeMini();setTimeout(openGames,380)}],['OK',null,'ghost']]);
+      <div class="sh-rows"><div><span>Cost</span><b>${fmt(i.pts)} points</b></div>
+      ${ok?`<div><span>Left after</span><b>${fmt(after)}</b></div>`:`<div><span>You need</span><b style="color:var(--crimson)">${fmt(i.pts-r)} more</b></div>`}</div>`,
+      ok?[[`Redeem for ${fmt(i.pts)} points`,()=>rdDo(i)],['Not now',null,'ghost']]:[['Earn more',()=>{closeMini();setTimeout(openGames,380)}],['OK',null,'ghost']]);
   }
   function rdDo(i){
     if(REAL){toast('Redeeming opens later in the trial. Your test points are safe.');return}
     if(!spend(i.pts,`Redeemed · ${i.t}`)){toast('Not enough Star Points');return}
     let note,code=null,title='Redeemed!',sub='';
-    if(i.k==='data'){const d=HCARD.data,gb=(parseFloat(d[1])+i.v).toFixed(1);d[1]=gb+' GB';note=`Added to your anytime data · now ${gb} GB`;sub=`${i.v} GB added to your anytime data.`}
-    else if(i.k==='money'){const m=HCARD.money,rs2=(parseFloat(m[1].replace(/[^\d.]/g,''))+i.v).toFixed(2);m[1]='Rs. '+rs2;note=`Prepaid balance now Rs. ${rs2}`;sub=`Rs ${i.v} added to your prepaid balance.`}
-    else if(i.k==='mins'){const m=HCARD.voice,n=parseInt(m[1])+i.v;m[1]=n+' min';note=`Added to your minutes · now ${n} min`;sub=`${i.v} minutes added.`}
-    else if(i.k==='bill'){note='Comes off your January bill';sub=`Rs ${i.v} will come off your next bill.`}
-    else if(i.k==='give'){note=`Dialog matched it · Rs 100 to school meals`;title='Thank you 💚';sub='Dialog matched your 50 points. Rs 100 goes to school meals.'}
-    else{code=rdCode();note=`Use by ${rdDate(30)} · show this code or scan at checkout`;sub='Your voucher is in My rewards.'}
+    if(i.k==='data'){const d=HCARD.data,gb=(parseFloat(d[1])+i.v).toFixed(1);d[1]=gb+' GB';note=`Now ${gb} GB`;sub=`${i.v} GB added.`}
+    else if(i.k==='money'){const m=HCARD.money,rs2=(parseFloat(m[1].replace(/[^\d.]/g,''))+i.v).toFixed(2);m[1]='Rs. '+rs2;note=`Balance now Rs. ${rs2}`;sub=`Rs ${i.v} added.`}
+    else if(i.k==='mins'){const m=HCARD.voice,n=parseInt(m[1])+i.v;m[1]=n+' min';note=`Now ${n} min`;sub=`${i.v} minutes added.`}
+    else if(i.k==='bill'){note='On your January bill';sub=`Rs ${i.v} off your next bill.`}
+    else if(i.k==='give'){note='Matched by Dialog';title='Thank you 💚';sub='Dialog matched it.'}
+    else{code=rdCode();note=`Use by ${rdDate(30)}`;sub='Saved in My rewards.'}
     RDM.unshift({id:i.id,pts:i.pts,note,code,at:Date.now()});rdSave();
     const t=document.querySelector('#hTabs button.on');if(t)t.click(); // refresh the MyDialog balance card
     renderRedeem();
-    celebrate(i.k==='give'?'💚':'🎁',title,sub+(code?` Code ${code}`:''));
+    celebrate(i.k==='give'?'💚':'🎁',title,sub);
   }
   // ?open=boosters skips MyDialog and lands straight in the mini program
   const OPEN=new URLSearchParams(location.search).get('open');

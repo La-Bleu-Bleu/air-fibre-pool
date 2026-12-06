@@ -37,7 +37,7 @@ export function MemberView({
       <section>
         <SectionTitle title="Need more data?" />
         {pending ? (
-          <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <div className="flex items-start gap-3 card p-4">
             <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-accent-500/15 text-accent-500">
               <Clock size={18} />
             </span>
@@ -74,7 +74,7 @@ export function MemberView({
 
       <section>
         <SectionTitle title="In this household" />
-        <ul className="divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+        <ul className="divide-y divide-border overflow-hidden card">
           {members.map((m) => (
             <li key={m.id} className="flex items-center gap-3 px-4 py-3">
               <MemberAvatar kind={m.kind} color={m.color} size="sm" />
@@ -99,7 +99,7 @@ function MyAllowance({ me }: { me: MemberBalance }) {
   return (
     <section className="bg-brand-gradient rounded-[var(--radius-card)] p-5 text-white shadow-lg shadow-brand-600/20">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Your data this month</p>
-      <p className="mt-2 text-[40px] font-extrabold leading-none tabular-nums">
+      <p className="mt-2 text-[40px] font-bold leading-none tabular-nums">
         {formatGb(left).replace(" GB", "")}
         <span className="ml-1 text-lg font-bold text-white/75">GB left</span>
       </p>
@@ -136,7 +136,7 @@ function RequestForm({ ownerName }: { ownerName: string }) {
   }
 
   return (
-    <form onSubmit={send} className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+    <form onSubmit={send} className="card p-4">
       <p className="text-sm text-muted">Ask {ownerName} for more from the household pool.</p>
       <div className="mt-3 grid grid-cols-4 gap-2" role="radiogroup" aria-label="Amount">
         {amounts.map((a) => (
@@ -166,7 +166,7 @@ function RequestForm({ ownerName }: { ownerName: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="bg-brand-gradient mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl font-bold text-white disabled:opacity-70"
+        className="btn-primary mt-3 h-12 w-full gap-2"
       >
         {pending ? <Loader2 size={18} className="animate-spin" /> : <Send size={16} />}
         Ask for {gb} GB

@@ -46,7 +46,7 @@ export function OwnerView({
 
       <section>
         <SectionTitle title="People and connections" />
-        <ul className="divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+        <ul className="divide-y divide-border overflow-hidden card">
           {members.map((m) => (
             <MemberRow key={m.id} member={m} />
           ))}
@@ -103,7 +103,7 @@ function PendingRequest({ request: r }: { request: RequestRow }) {
   }
 
   return (
-    <li className="rounded-[var(--radius-card)] border border-accent-500/30 bg-surface p-4 shadow-sm shadow-accent-500/10">
+    <li className="card border border-accent-500/30 p-4 shadow-sm shadow-accent-500/10">
       <div className="flex items-start gap-3">
         <span className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: r.memberColor }} />
         <div className="min-w-0 flex-1">
@@ -136,7 +136,7 @@ function PendingRequest({ request: r }: { request: RequestRow }) {
           type="button"
           onClick={() => respond(true)}
           disabled={pending}
-          className="bg-brand-gradient flex h-11 items-center justify-center gap-1.5 rounded-xl font-semibold text-white disabled:opacity-50"
+          className="btn-primary h-11 gap-1.5"
         >
           {pending && choice === true ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
           Give {formatGb(r.gb)}
@@ -227,7 +227,7 @@ function MemberRow({ member: m }: { member: MemberBalance }) {
 export function SectionTitle({ title, aside }: { title: string; aside?: React.ReactNode }) {
   return (
     <div className="mb-3 flex items-baseline justify-between px-1">
-      <h2 className="text-lg font-bold">{title}</h2>
+      <h2 className="text-base font-semibold">{title}</h2>
       {aside}
     </div>
   );

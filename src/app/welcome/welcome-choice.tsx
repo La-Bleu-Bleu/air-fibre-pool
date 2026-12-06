@@ -33,11 +33,11 @@ export function WelcomeChoice({ phone }: { phone: string | null }) {
     return (
       <>
         {back}
-        <section className="mx-4 rounded-[var(--radius-card)] border border-border bg-surface p-5">
+        <section className="mx-4 card p-5">
           <span className="grid size-11 place-items-center rounded-2xl bg-brand-100 text-brand-ink">
             <Users size={20} />
           </span>
-          <h2 className="mt-4 text-lg font-bold">Ask the owner to add you</h2>
+          <h2 className="mt-4 text-base font-semibold">Ask the owner to add you</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted">
             <li>
               The person who manages your household opens <b className="text-foreground">Pool → Change plan → Add a line</b>.
@@ -51,7 +51,7 @@ export function WelcomeChoice({ phone }: { phone: string | null }) {
             type="button"
             disabled={checking}
             onClick={() => startChecking(() => router.refresh())}
-            className="bg-brand-gradient mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl font-bold text-white disabled:opacity-70"
+            className="btn-primary mt-5 h-12 w-full gap-2"
           >
             {checking ? <Loader2 size={18} className="animate-spin" /> : <RefreshCw size={16} />}
             Check again
@@ -83,7 +83,7 @@ function Option({ icon, title, body, onClick }: { icon: React.ReactNode; title: 
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 text-left transition hover:border-brand-500"
+      className="flex w-full items-center gap-4 card p-5 text-left transition hover:border-brand-500"
     >
       <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-ink">{icon}</span>
       <span className="flex-1">

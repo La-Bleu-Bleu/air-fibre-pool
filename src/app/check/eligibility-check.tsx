@@ -82,7 +82,7 @@ export function EligibilityCheck() {
           <button
             type="button"
             onClick={() => setChecked(true)}
-            className="bg-brand-gradient flex h-14 w-full items-center justify-center rounded-2xl text-base font-bold text-white shadow-lg shadow-brand-600/30"
+            className="btn-primary h-12 w-full"
           >
             Check this address
           </button>
@@ -100,11 +100,11 @@ function Verdict({ result }: { result: ReturnType<typeof eligibility> }) {
   const Icon = v.icon;
   const link = result.best.link;
   return (
-    <section className="space-y-4 rounded-[var(--radius-card)] border border-border bg-surface p-5">
+    <section className="space-y-4 card p-5">
       <div className={`flex items-center gap-3 rounded-2xl p-3 ${v.className}`}>
         <Icon size={26} />
         <div>
-          <p className="font-extrabold">{v.title}</p>
+          <p className="font-bold">{v.title}</p>
           <p className="text-sm opacity-90">{v.body}</p>
         </div>
       </div>

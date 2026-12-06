@@ -110,7 +110,7 @@ function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onB
         {camera !== "live" && <div className="bg-brand-gradient absolute inset-0 opacity-80" />}
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-black/10 via-transparent to-black/50">
           {scanning && (
-            <p className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-base font-extrabold text-brand-700 shadow-lg">
+            <p className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-base font-bold text-brand-700 shadow-lg">
               {gap === "left" ? <RotateCcw size={20} className="animate-[spin_2.5s_linear_infinite_reverse]" /> : <RotateCw size={20} className="animate-[spin_2.5s_linear_infinite]" />}
               {coverage >= 0.95 ? "Almost done" : `Keep turning ${gap} · ${degreesLeft}° to go`}
             </p>
@@ -306,7 +306,7 @@ function Review({ scenario, best, floor, room, onRoom, manualSpots, onManualSpot
           const p = predictSpot(scenario, s.spot);
           const Icon = KIND_ICON[s.kind];
           return (
-            <article key={s.id} className={`rounded-[var(--radius-card)] border bg-surface p-4 transition ${include ? "border-brand-500/50" : "border-border opacity-60"}`}>
+            <article key={s.id} className={`card border p-4 transition ${include ? "border-brand-500/50" : "border-transparent opacity-60"}`}>
               <div className="flex items-start gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-ink">
                   <Icon size={18} />
@@ -433,7 +433,7 @@ function SpotForm({
   const chip = (active: boolean) => `h-9 rounded-xl px-3 text-sm font-semibold transition ${active ? "bg-brand-600 text-white" : "bg-surface-muted"}`;
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-card)] border border-brand-500/40 bg-surface p-4">
+    <div className="space-y-4 card border border-brand-500/40 p-4">
       <input
         value={name}
         onChange={(e) => setName(e.target.value.slice(0, 30))}

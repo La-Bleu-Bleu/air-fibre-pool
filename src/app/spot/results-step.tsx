@@ -42,7 +42,7 @@ export function ResultsStep({
         ))}
 
         {!ranked.viable && (
-          <section className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <section className="card p-4">
             <p className="font-bold">What you can do</p>
             <ul className="mt-3 space-y-2.5 text-sm">
               {[
@@ -81,9 +81,9 @@ export function ResultsStep({
 function SpotCard({ p, rank, highlight }: { p: SpotPrediction; rank: number; highlight: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <article className={`rounded-[var(--radius-card)] border bg-surface p-4 ${highlight ? "border-brand-500 shadow-lg shadow-brand-600/10" : "border-border"}`}>
+    <article className={`card border p-4 ${highlight ? "border-brand-500 shadow-lg shadow-brand-600/10" : "border-transparent"}`}>
       <div className="flex items-start gap-3">
-        <span className={`grid size-9 shrink-0 place-items-center rounded-xl text-sm font-extrabold ${highlight ? "bg-brand-gradient text-white" : "bg-surface-muted text-muted"}`}>#{rank}</span>
+        <span className={`grid size-9 shrink-0 place-items-center rounded-xl text-sm font-bold ${highlight ? "bg-brand-gradient text-white" : "bg-surface-muted text-muted"}`}>#{rank}</span>
         <div className="min-w-0 flex-1">
           <p className="font-bold">{p.spot.name}</p>
           <div className="mt-1 flex flex-wrap items-center gap-2">

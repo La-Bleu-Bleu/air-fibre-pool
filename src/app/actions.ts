@@ -114,7 +114,7 @@ export async function saveAllocations(allocations: Record<string, number>, then:
     await (await getRepo()).saveAllocations(allocations);
   });
   if (result || then === "stay") return result;
-  redirect("/");
+  redirect("/airfibre");
 }
 
 // ─── Owner: household management ─────────────────────────────────────────────
@@ -182,7 +182,7 @@ export async function respondToInvite(memberId: string, accept: boolean): Promis
     await (await getRepo()).respondToInvite(memberId, accept);
   });
   if (result) return result;
-  redirect("/");
+  redirect("/airfibre");
 }
 
 // ─── Session ─────────────────────────────────────────────────────────────────
@@ -197,7 +197,7 @@ const PROTOTYPE_CODE = "123456";
 const accountEmail = (msisdn: string) => `${msisdn}@phone.air-fibre-pool.example`;
 const accountPassword = (msisdn: string) => `air-fibre-pool-prototype-${msisdn}`;
 
-/** `next`: where to go once signed in (e.g. "/mydialog"), otherwise Home. */
+/** `next`: where to go once signed in, otherwise the MyDialog home (/). */
 export async function signInWithPhone(number: string, code: string, next?: string): Promise<ActionResult> {
   const msisdn = normaliseMsisdn(number);
   if (!msisdn) return { error: `Enter a mobile number, like ${PHONE_EXAMPLE}.` };
@@ -259,5 +259,5 @@ export async function switchViewer(memberId: string): Promise<ActionResult> {
 /** Put the demo back to the deck's family-of-five example. */
 export async function resetDemo() {
   if (await isDemo()) await resetDemoStore();
-  redirect("/");
+  redirect("/airfibre");
 }

@@ -33,7 +33,7 @@ export function InviteCard({
         <span className="grid size-12 place-items-center rounded-2xl bg-white/20">
           <Sparkles size={22} />
         </span>
-        <h2 className="mt-4 text-2xl font-extrabold leading-tight">
+        <h2 className="mt-4 text-[22px] font-semibold leading-tight">
           {ownerName} invited you to {householdName}
         </h2>
         <p className="mt-2 text-white/85">

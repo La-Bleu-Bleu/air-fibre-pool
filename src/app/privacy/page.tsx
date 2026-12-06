@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <div className="pb-10">
       <PageHeader eyebrow="MyDialog trial" title="Privacy notice" />
-      <article className="mx-4 space-y-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 text-[15px] leading-relaxed">
+      <article className="mx-4 space-y-4 card p-5 text-[15px] leading-relaxed">
         <p>
           This is a prototype that Dialog staff are testing. It isn&apos;t the real MyDialog app, and nothing in it touches
           your real Dialog account, bill or Star Points.

@@ -1,40 +1,44 @@
 @import "tailwindcss";
 
 /*
- * Brand tokens. Dialog purple → magenta, with a warm accent, on a soft light surface.
- * Light only, to match MyDialog. (A dark theme can be added later by overriding these tokens.)
+ * Brand tokens: MyDialog's look, so Air Fibre reads as part of the same prototype as 5G Boosters and Games
+ * (public/mydialog/index.html). Plum app colour, crimson actions, orange highlights, Poppins. Light only, like MyDialog.
  */
 :root {
   color-scheme: light;
-  --brand-900: #2a0a44;
-  --brand-700: #4b1170;
-  --brand-600: #6a1b9a;
-  --brand-500: #8e2bb5;
-  --brand-100: #f3e8fb;
-  --brand-ink: #6a1b9a; /* brand-coloured text on surfaces */
-  --magenta-500: #d6246e;
-  --accent-500: #f26b21;
+  --brand-900: #3a0d33;
+  --brand-700: #561650;
+  --brand-600: #6d1b5f;
+  --brand-500: #8f2a7d;
+  --brand-100: #f7e8f2;
+  --brand-ink: #6d1b5f; /* brand-coloured text on surfaces */
+  --magenta-500: #e1195b; /* MyDialog crimson: buttons, links, icons */
+  --accent-500: #f37021;
 
-  --background: #f6f4fa;
+  --background: #f4f1f5;
   --surface: #ffffff;
-  --surface-muted: #efeaf5;
-  --foreground: #1c1426;
-  --muted: #6f6680;
-  --border: #e6e0ee;
+  --surface-muted: #f1ebf1;
+  --foreground: #24182a;
+  --muted: #6f6577;
+  --border: #ebe4ee;
 
-  --success: #12a46b;
+  --success: #14995f;
   --warning: #e8a317;
   --danger: #e0393e;
 
+  /* same as MyDialog's cards */
+  --card-shadow: 0 1px 2px rgba(40, 16, 48, 0.05), 0 6px 16px -8px rgba(40, 16, 48, 0.12);
+  /* MyDialog's triangle motif, for gradient banners */
+  --tri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.2' stroke-width='1.3'%3E%3Cpath d='M1 103 60 1l59 102z'/%3E%3Cpath d='M30.5 52h59L60 103z'/%3E%3C/g%3E%3C/svg%3E");
+
   /* Member colours for allocation bars / rings */
-  --member-home: #6a1b9a;
-  --member-1: #d6246e;
-  --member-2: #f26b21;
+  --member-home: #6d1b5f;
+  --member-1: #e1195b;
+  --member-2: #f37021;
   --member-3: #2a8cf0;
-  --member-4: #12a46b;
+  --member-4: #14995f;
   --member-5: #e8a317;
 }
-
 
 @theme inline {
   --color-background: var(--background);
@@ -54,12 +58,66 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-sans: var(--font-jakarta), var(--font-sinhala), var(--font-tamil), system-ui, sans-serif;
-  --radius-card: 1.5rem;
+  --font-sans: var(--font-poppins), var(--font-sinhala), var(--font-tamil), system-ui, sans-serif;
+  --radius-card: 16px;
 }
 
 @utility bg-brand-gradient {
-  background-image: linear-gradient(135deg, var(--brand-700) 0%, var(--brand-600) 45%, var(--magenta-500) 100%);
+  background-image: linear-gradient(120deg, #7a1268, var(--magenta-500));
+}
+
+/* A gradient banner with MyDialog's triangle motif (like 5G Boosters' "free boosters to claim"). */
+@utility bg-banner {
+  background:
+    var(--tri) right -30px center / 140px no-repeat,
+    linear-gradient(120deg, #7a1268, var(--magenta-500));
+  box-shadow: 0 10px 22px -14px var(--magenta-500);
+}
+
+/* MyDialog's white card: no border, soft shadow. */
+@utility card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+/* MyDialog's buttons: crimson, uppercase. Add layout (w-full, h-12, px-5) where used. */
+@utility btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  background: var(--magenta-500);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 120ms, opacity 120ms;
+  &:active {
+    transform: scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+@utility btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--magenta-500);
+  box-shadow: inset 0 0 0 1.5px var(--magenta-500);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  &:disabled {
+    opacity: 0.5;
+  }
 }
 
 /*
@@ -68,7 +126,7 @@
  */
 .range {
   --fill: 0%;
-  --fill-color: var(--brand-600);
+  --fill-color: var(--magenta-500);
   appearance: none;
   width: 100%;
   height: 28px;
@@ -138,26 +196,3 @@ html[data-embed] [data-demo-bar] {
   display: none;
 }
 
-/*
- * Inside the MyDialog host app, take on MyDialog's look (plum and crimson, Poppins) so the mini program
- * matches the app around it. Opened on its own, the app keeps its own purple look.
- */
-html[data-embed] {
-  --brand-900: #3a0d33;
-  --brand-700: #561650;
-  --brand-600: #6d1b5f;
-  --brand-500: #8f2a7d;
-  --brand-100: #f7e8f2;
-  --brand-ink: #6d1b5f;
-  --magenta-500: #e1195b;
-  --accent-500: #f37021;
-  --background: #f4f1f5;
-  --surface-muted: #f1ebf1;
-  --border: #ebe3ea;
-  --member-home: #6d1b5f;
-  --member-1: #e1195b;
-  --member-2: #f37021;
-}
-html[data-embed] body {
-  font-family: var(--font-poppins), var(--font-sinhala), var(--font-tamil), system-ui, sans-serif;
-}

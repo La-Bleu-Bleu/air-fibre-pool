@@ -14,14 +14,14 @@ import { WelcomeChoice } from "./welcome-choice";
 export default async function WelcomePage() {
   await connection();
   const repo = await getRepo();
-  if (await repo.getHousehold()) redirect("/");
+  if (await repo.getHousehold()) redirect("/airfibre");
   const [invites, phone] = await Promise.all([repo.getInvites(), repo.getMyPhone()]);
 
   return (
     <div className="pt-[max(env(safe-area-inset-top),32px)]">
       <header className="px-5 pb-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">Welcome</p>
-        <h1 className="mt-1 text-[28px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-1 text-[28px] font-bold leading-tight tracking-tight">
           {invites.length ? "You've been invited" : "Let's get you connected"}
         </h1>
         {phone && <p className="mt-1 text-sm text-muted">Signed in as {formatMsisdn(phone)}</p>}

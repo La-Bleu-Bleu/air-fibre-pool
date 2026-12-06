@@ -35,7 +35,7 @@ export function PlanView({
   if (editing) {
     return (
       <div className="pb-64">
-        <PageHeader eyebrow="Pool" title="Change your plan">
+        <PageHeader title="Change your plan">
           Changes apply straight away. Your renewal date stays the same.
         </PageHeader>
         <PoolBuilder
@@ -56,13 +56,13 @@ export function PlanView({
 
   return (
     <div className="pb-8">
-      <PageHeader eyebrow="Pool" title="Your plan" />
+      <PageHeader title="Your plan" />
 
       <div className="space-y-5 px-4">
         <section className="bg-brand-gradient relative overflow-hidden rounded-[var(--radius-card)] p-5 text-white shadow-lg shadow-brand-600/20">
           <div className="pointer-events-none absolute -top-16 -right-12 size-44 rounded-full bg-white/10 blur-2xl" />
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Monthly data pool</p>
-          <p className="mt-1 text-[44px] font-extrabold leading-none tracking-tight tabular-nums">
+          <p className="mt-1 text-[44px] font-bold leading-none tracking-tight tabular-nums">
             {poolGb}
             <span className="ml-1 text-xl font-bold text-white/75">GB</span>
           </p>
@@ -71,7 +71,7 @@ export function PlanView({
           </p>
           <div className="mt-5 flex items-end justify-between">
             <p className="text-sm text-white/85">
-              <span className="block text-2xl font-extrabold text-white tabular-nums">{formatLkr(priceLkr)}</span>
+              <span className="block text-2xl font-bold text-white tabular-nums">{formatLkr(priceLkr)}</span>
               per month · renews {renews}
             </p>
             <button
@@ -99,8 +99,8 @@ export function PlanView({
         )}
 
         <section>
-          <h2 className="mb-3 px-1 text-lg font-bold">In this plan</h2>
-          <ul className="divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+          <h2 className="mb-3 px-0.5 text-base font-semibold">In this plan</h2>
+          <ul className="divide-y divide-border overflow-hidden card">
             <li className="flex items-center gap-3 p-4">
               <span className="grid size-10 place-items-center rounded-2xl bg-brand-100 text-brand-ink">
                 <Router size={18} />

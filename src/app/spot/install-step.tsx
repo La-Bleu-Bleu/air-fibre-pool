@@ -57,7 +57,7 @@ export function InstallStep({
     <div className="pb-40">
       <FlowHeader title={measured ? "Your router is online" : "Plug in your router"} subtitle={`At “${chosen.spot.name}”`} onBack={onBack} />
       <div className="space-y-4 px-4">
-        <section className="rounded-[var(--radius-card)] border border-border bg-surface p-5">
+        <section className="card p-5">
           {!measured ? (
             <>
               <p className="flex items-center gap-2 font-semibold">
@@ -99,7 +99,7 @@ export function InstallStep({
         </section>
 
         {measured && (
-          <section className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <section className="card p-4">
             <p className="text-sm font-semibold">Where did you put it?</p>
             <p className="mt-0.5 text-xs text-muted">This helps us predict better for everyone.</p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -119,7 +119,7 @@ export function InstallStep({
         )}
 
         {measured && (
-          <section className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <section className="card p-4">
             <p className="text-sm font-semibold">Check again</p>
             <p className="mt-0.5 text-xs text-muted">Try another room, or start over for a different home.</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -136,7 +136,7 @@ export function InstallStep({
 
       {measured && (
         <BottomBar>
-          <Link href="/" className="bg-brand-gradient flex h-14 w-full items-center justify-center rounded-2xl text-base font-bold text-white shadow-lg shadow-brand-600/30">
+          <Link href="/airfibre" data-close-mini className="btn-primary h-12 w-full">
             Done
           </Link>
         </BottomBar>

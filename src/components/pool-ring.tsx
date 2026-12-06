@@ -1,6 +1,6 @@
 import type { MemberBalance } from "@/lib/types";
 
-/** Ring split into each member's usage, on a track representing the whole pool. */
+/** Ring split into each member's usage, on a track representing the whole pool. On the plum banner the home (plum) is drawn in gold. */
 export function PoolRing({ members, sizeGb, size = 168 }: { members: MemberBalance[]; sizeGb: number; size?: number }) {
   const stroke = 14;
   const r = (size - stroke) / 2;
@@ -23,7 +23,7 @@ export function PoolRing({ members, sizeGb, size = 168 }: { members: MemberBalan
             cy={size / 2}
             r={r}
             fill="none"
-            stroke={m.color}
+            stroke={m.kind === "home" ? "#ffd36b" : m.color}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={`${lengths[i] - gap} ${c}`}

@@ -4,10 +4,16 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // The MyDialog host app (5G Boosters, Games) is static files in public/mydialog. Folders don't serve
-  // their index.html on their own, and the page loads Games by a relative path, so send people to the file.
+  // The MyDialog home (with 5G Boosters and Games) is the static page public/mydialog/index.html, served at /.
+  // The proxy runs first, so signed-out visitors still go to /login. Old /mydialog links land on /.
   redirects() {
-    return [{ source: "/mydialog", destination: "/mydialog/index.html", permanent: false }];
+    return [
+      { source: "/mydialog", destination: "/", permanent: false },
+      { source: "/mydialog/index.html", destination: "/", permanent: false },
+    ];
+  },
+  rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/mydialog/index.html" }], afterFiles: [], fallback: [] };
   },
   turbopack: {
     rules: {

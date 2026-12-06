@@ -57,7 +57,7 @@ function redirectKeepingCookies(request: NextRequest, from: NextResponse, path: 
 
 export const config = {
   matcher: [
-    // mydialog/: the static MyDialog host app, open to everyone
+    // mydialog/: the static MyDialog files (the home itself is served at /, which this proxy does cover)
     "/((?!_next/static|_next/image|favicon.ico|mydialog/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

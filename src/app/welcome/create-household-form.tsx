@@ -20,10 +20,10 @@ export function CreateHouseholdForm() {
   }
 
   const field =
-    "h-12 w-full rounded-xl border border-border bg-surface px-4 text-[15px] outline-none transition placeholder:text-muted/70 focus:border-brand-500";
+    "h-12 w-full rounded-[14px] bg-surface px-4 text-[15px] shadow-[var(--card-shadow)] outline-none transition placeholder:text-muted/70 focus:shadow-[0_0_0_2px_var(--magenta-500)]";
 
   return (
-    <form onSubmit={submit} className="mx-4 space-y-5 rounded-[var(--radius-card)] border border-border bg-surface p-5">
+    <form onSubmit={submit} className="mx-4 space-y-5 card p-5">
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-ink">
           <Router size={20} />
@@ -65,7 +65,7 @@ export function CreateHouseholdForm() {
       <button
         type="submit"
         disabled={pending}
-        className="bg-brand-gradient flex h-12 w-full items-center justify-center gap-2 rounded-xl font-bold text-white shadow-lg shadow-brand-600/30 disabled:opacity-70"
+        className="btn-primary h-12 w-full gap-2"
       >
         {pending && <Loader2 size={18} className="animate-spin" />}
         Continue to build your pool

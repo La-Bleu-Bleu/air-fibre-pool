@@ -1,6 +1,6 @@
 # MyDialog host app: 5G Boosters and Games
 
-The MyDialog home and its 5G Boosters and Games (Daily Puzzles) mini programs. Plain HTML and JavaScript with no build step, served as static files from `public/mydialog/` at **/mydialog**. It came from the `dialog-prototype` repo (last commit there: `7fe12ca`); make changes here from now on.
+The MyDialog home and its 5G Boosters and Games (Daily Puzzles) mini programs. Plain HTML and JavaScript with no build step, served as static files from `public/mydialog/`; the home is served at **/**. It came from the `dialog-prototype` repo (last commit there: `7fe12ca`); make changes here from now on.
 
 The MyDialog home also opens this repo's Air Fibre app as two mini programs (see the main README). Puzzle rewards follow [puzzle-star-points-economics.md](puzzle-star-points-economics.md).
 
@@ -27,7 +27,7 @@ The MyDialog home also opens this repo's Air Fibre app as two mini programs (see
 
 ## Signed in or demo
 
-On load the page asks `/api/mydialog` which mode it's in. In demo mode (or opened on its own) everything above runs from localStorage as before. Signed in, the page keeps its screens but swaps the data: boosters, the Star Points ledger, streak, gifts, vouchers and today's puzzle results come from Supabase, and buy, activate, gift, thanks, claim, puzzle results and the chest go through `POST /api/mydialog/<op>` (the block "Signed-in testers" at the end of the script in `index.html`). The database holds the rules; see the main README. Preview states and Reset demo are hidden when signed in.
+On load the page asks `/api/mydialog` which mode it's in. In demo mode (presentation mode) everything above runs from localStorage as before, and the presenter panel shows the story of the open mini program (`setPitch`: 5G Boosters, Air Fibre or SpotFinder) plus **Exit presentation mode**. Signed in (functional mode) the presenter panel is hidden (`html.real`). Signed in, the page keeps its screens but swaps the data: boosters, the Star Points ledger, streak, gifts, vouchers and today's puzzle results come from Supabase, and buy, activate, gift, thanks, claim, puzzle results and the chest go through `POST /api/mydialog/<op>` (the block "Signed-in testers" at the end of the script in `index.html`). The database holds the rules; see the main README. Preview states and Reset demo are hidden when signed in.
 
 Also only when signed in (the trial blocks just before `boot()` in `index.html`):
 - `applyTrial()` takes the phone type from the profile and builds the Gift a friend row from `contacts` (household lines first, keyed `member:<id>`, then gift partners by number).

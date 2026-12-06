@@ -71,11 +71,11 @@ export function FlowHeader({
             ))}
           </div>
         )}
-        <Link href="/" aria-label="Close" className="-mr-2 grid size-10 place-items-center rounded-full hover:bg-surface-muted">
+        <Link href="/airfibre" data-close-mini aria-label="Close" className="-mr-2 grid size-10 place-items-center rounded-full hover:bg-surface-muted">
           <X size={20} />
         </Link>
       </div>
-      <h1 className="mt-3 text-[26px] font-extrabold leading-tight tracking-tight">{title}</h1>
+      <h1 className="mt-3 text-[26px] font-bold leading-tight tracking-tight">{title}</h1>
       {subtitle && <div className="mt-1.5 text-[15px] text-muted">{subtitle}</div>}
     </header>
   );
@@ -87,7 +87,7 @@ export function PrimaryButton({ children, onClick, disabled }: { children: React
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="bg-brand-gradient flex h-14 w-full items-center justify-center gap-2 rounded-2xl text-base font-bold text-white shadow-lg shadow-brand-600/30 transition active:scale-[0.99] disabled:opacity-50 disabled:shadow-none"
+      className="btn-primary h-12 w-full gap-2"
     >
       {children}
     </button>

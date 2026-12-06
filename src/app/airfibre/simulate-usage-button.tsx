@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Activity, Loader2 } from "lucide-react";
-import { simulateUsage } from "./actions";
+import { simulateUsage } from "../actions";
 
 /** Prototype-only: there's no live network feed, so the owner can add random usage to see the app move. */
 export function SimulateUsageButton() {

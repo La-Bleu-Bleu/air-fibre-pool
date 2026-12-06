@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5G Boosters · MyDialog mini program</title>
+<title>MyDialog prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -751,6 +751,7 @@ h2{font-weight:600;letter-spacing:0}
 .mini-hdr{justify-content:flex-end}
 #v-home .qlinks{grid-template-columns:repeat(4,1fr)}
 .h-tile.boost .h-ic svg{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(255,200,60,.6))}
+#hAirFibre .h-ic{color:#ffd36b} /* Air Fibre stands out like 5G Boosters: both open real mini programs */
 .h-cnt{position:absolute;top:-6px;right:6px;z-index:1;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e1195b;color:#fff;font:700 10px/18px Poppins,system-ui,sans-serif;font-style:normal;border:2px solid var(--screen)}
 .h-cnt[hidden]{display:none}
 /* Games tile pill: same spot as "New", centred over the icon */
@@ -1049,12 +1050,21 @@ h2{font-weight:600;letter-spacing:0}
 .tr-more .btn,.tr-more form .btn{margin-top:8px}
 .tr-priv{font-size:11.5px;color:var(--muted);margin-top:12px}.tr-priv a{color:var(--plum);font-weight:600}
 .tr-note{font-size:12px;background:#fff4ec;color:#8a3b12;padding:8px 10px;border-radius:10px;margin:0 0 10px}
+
+/* ===== Two modes: presentation (demo) shows the presenter panel beside the phone; signed in it's just the phone ===== */
+html.booting .side{visibility:hidden}
+html.real .side,html.real .ptimer{display:none!important}
+.pitch[hidden]{display:none}
+.side form.exitf{display:block}
+.side .exitf button{margin-top:10px}
+.pitch .steps.info .step .n{background:var(--accent-soft);color:var(--plum)}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="side">
     <span class="tag">Concept prototype</span>
+    <div class="pitch" data-pitch="boosters">
     <h1>5G boosters you can earn, buy, use and share.</h1>
     <p class="lede">Pick the 5G you need: Scroll for social, Clutch for games, Binge for streaming. Spend Dialog Star Points on them (1 point = Rs 1), claim free ones in Rewards, or buy bigger ones. Earn more Star Points from Daily Puzzles in Games. Run the loop on the phone and time it. The goal is under a minute.</p>
     <div class="steps">
@@ -1063,8 +1073,29 @@ h2{font-weight:600;letter-spacing:0}
       <div class="step" id="s-buy"><div class="n">3</div><div><b>Buy</b><span>Buy a booster deal and earn Star Points</span></div></div>
       <div class="step" id="s-share"><div class="n">4</div><div><b>Gift</b><span>Send a booster to Amma</span></div></div>
     </div>
+    </div>
+    <div class="pitch" data-pitch="airfibre" hidden>
+    <h1>One data pool for the whole home.</h1>
+    <p class="lede">Air Fibre shares one 5G data pool between the home router and the family’s Dialog lines. Nadeesha owns it and decides who gets what; the family ask her for more. Switch person with <b>Air Fibre</b> under Preview states.</p>
+    <div class="steps info">
+      <div class="step"><div class="n">1</div><div><b>Pool</b><span>Pick a pool size and add the family’s lines</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>Allocate</b><span>Share the GB between Home, Amma, Malli…</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>Ask</b><span>View as Malli and ask for more data</span></div></div>
+      <div class="step"><div class="n">4</div><div><b>Approve</b><span>Back as Nadeesha, approve it in Household</span></div></div>
+    </div>
+    </div>
+    <div class="pitch" data-pitch="spot" hidden>
+    <h1>Find the best spot for the router.</h1>
+    <p class="lede">SpotFinder finds the home’s best tower, then uses the phone’s camera and compass to suggest and rank spots in the room. Try it on a phone: location, camera and motion stay on the device.</p>
+    <div class="steps info">
+      <div class="step"><div class="n">1</div><div><b>Home</b><span>Drop the pin on the building and pick the floor</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>Tower</b><span>See the best tower and which way it is</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>Scan</b><span>Turn around the room and check the suggested spots</span></div></div>
+      <div class="step"><div class="n">4</div><div><b>Place</b><span>Put the router at the top-ranked spot</span></div></div>
+    </div>
+    </div>
     <div class="timer">Loop time<strong id="timer">0:00</strong></div>
-    <button class="presbtn" id="presBtn">▶ Presenter mode <kbd>P</kbd></button><button class="reset" id="resetBtn">↺ Reset demo</button>
+    <button class="presbtn" id="presBtn">▶ Presenter mode <kbd>P</kbd></button><button class="reset" id="resetBtn">↺ Reset demo</button><form class="exitf" method="post" action="/demo/exit"><button class="reset" title="Leave presentation mode and sign in">✕ Exit presentation mode</button></form>
     <p class="real-note" id="realNote" hidden>Signed in as <b></b>. Star Points here are test points, and nothing is charged.</p>
     <div class="prev" id="prev">
       <span>Preview states</span>
@@ -1121,9 +1152,9 @@ h2{font-weight:600;letter-spacing:0}
           <button class="h-tile" data-hx="Reload / bill"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 15V8M9 11l3-3 3 3"/></svg></span>Reload/bill</button>
           <button class="h-tile" data-hx="Buy connection"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy connection</button>
           <button class="h-tile" data-hx="Dialog Pay"><span class="h-ic h-pay">Pay</span>Dialog Pay</button>
-          <button class="h-tile" id="hAirFibre" aria-label="Open Air Fibre"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.2 14.2a4 4 0 0 1 5.6 0M10.8 16.3a1.6 1.6 0 0 1 2.4 0"/></svg></span>Air Fibre</button>
-          <button class="h-tile boost" id="hBoost" aria-label="Open 5G Boosters"><span class="h-new" id="hBoostTag">New</span><span class="h-ic"><svg viewBox="0 0 24 24" fill="#ffd36b"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>5G Boosters</button>
           <button class="h-tile" data-hx="MyOffers"><span class="h-dot"></span><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/><circle cx="9.7" cy="9.7" r=".9" fill="currentColor"/><circle cx="14.3" cy="14.3" r=".9" fill="currentColor"/></svg></span>MyOffers</button>
+          <button class="h-tile boost" id="hBoost" aria-label="Open 5G Boosters"><span class="h-new" id="hBoostTag">New</span><span class="h-ic"><svg viewBox="0 0 24 24" fill="#ffd36b"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>5G Boosters</button>
+          <button class="h-tile boost" id="hAirFibre" aria-label="Open Air Fibre"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.2 14.2a4 4 0 0 1 5.6 0M10.8 16.3a1.6 1.6 0 0 1 2.4 0"/></svg></span>Air Fibre</button>
           <button class="h-tile" id="hSpot" aria-label="Open SpotFinder"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>SpotFinder</button>
           <button class="h-tile" id="hGames" aria-label="Open Games"><em class="h-earn" id="hGamesBadge" hidden></em><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 4a2.3 2.3 0 0 1-4 1.1L14.8 16H9.2l-1.6 1.6a2.3 2.3 0 0 1-4-1.1l-.6-4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></span>Games</button>
           <button class="h-tile" data-hx="Dialog Play"><span class="h-ic"><svg viewBox="0 0 24 24"><defs><linearGradient id="hpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1195b"/><stop offset="1" stop-color="#7a1268"/></linearGradient></defs><path d="M7 4.5v15l12-7.5z" fill="url(#hpg)"/></svg></span>Dialog Play</button>
@@ -1344,7 +1375,7 @@ h2{font-weight:600;letter-spacing:0}
     $('#mpTitle').textContent=AF_APPS[S.app]?AF_APPS[S.app].title:S.app==='games'?'Games':(TITLES[v]||'5G Boosters'); S.view=v;
     if(v==='home'&&typeof renderPz==='function')renderPz();
   }
-  var AF_APPS={airfibre:{title:'Air Fibre',path:'/'},spot:{title:'SpotFinder',path:'/spot'}};
+  var AF_APPS={airfibre:{title:'Air Fibre',path:'/airfibre'},spot:{title:'SpotFinder',path:'/spot'}};
   const TITLES={home:'5G Boosters',boost:'My Boosters',shop:'Buy Boosters',rewards:'Rewards',dia:'Ask DIA',community:'Community',play:'Daily Puzzles'};
   document.addEventListener('click',e=>{
     const g=e.target.closest('[data-go]'); if(g){startClock(); go(g.dataset.go)}
@@ -2085,7 +2116,7 @@ h2{font-weight:600;letter-spacing:0}
   function tickPz(){if(puzzleDay()!==pzDay){pzDay=puzzleDay();renderPz()}const c=clock(resetIn()/1000);['#pzTimer','#hGamesT'].forEach(k=>{const t=$(k);if(t)t.textContent=c})}
   let pzDay=puzzleDay();
   function loadPlay(){renderPz();if(playLoaded)return;playLoaded=true;lsSet('dp:lang',LANG);const th=document.documentElement.dataset.theme;frame.src=playSrc()}
-  function playSrc(){const th=document.documentElement.dataset.theme;return 'puzzles/index.html?skin=dialog&v=9'+(S.sponsor?'&sponsor=1':'')+(th?'&theme='+th:'')}
+  function playSrc(){const th=document.documentElement.dataset.theme;return '/mydialog/puzzles/index.html?skin=dialog&v=9'+(S.sponsor?'&sponsor=1':'')+(th?'&theme='+th:'')}
   function reloadPlay(){if(playLoaded)frame.src=playSrc()} // bump v= when the puzzle files change
   addEventListener('message',e=>{
     if(!frame.contentWindow||e.source!==frame.contentWindow)return;
@@ -2118,7 +2149,7 @@ h2{font-weight:600;letter-spacing:0}
     go(start,'reset');
     if(instant){mini.classList.add('noanim');host.classList.add('noanim')}
     mini.classList.add('on');host.classList.add('under');
-    if(instant)requestAnimationFrame(()=>{mini.classList.remove('noanim');host.classList.remove('noanim')});
+    if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>{mini.classList.remove('noanim');host.classList.remove('noanim')})); // after the first paint, so nothing slides
     syncTabs();
   }
   function closeMini(){mini.classList.remove('on');host.classList.remove('under');syncTabs();
@@ -2131,26 +2162,34 @@ h2{font-weight:600;letter-spacing:0}
   // Air Fibre mini programs: the Next.js app on this same site, opened through /demo so it starts in demo mode.
   // Each open starts from its first page, like opening a mini program afresh.
   const afFrame=$('#afFrame');
+  let afStack=[],afBacking=false; // the pages opened in this Air Fibre session, so Back knows when to close
   function openAF(app,instant,path){
-    const a=AF_APPS[app];if(!a)return;path=path||a.path;
+    const a=AF_APPS[app];if(!a)return;path=path||a.path;afStack=[];afBacking=false;
     afFrame.src=REAL?path:'/demo?to='+encodeURIComponent(path); // signed in: your own Air Fibre account; demo: the demo household
     openMini('af',instant,app);
   }
   // Back inside Air Fibre goes back a page there; from its first page it closes the mini program.
   // (SpotFinder's steps live on one page, so back there closes it.)
   function afBack(){
-    try{
-      const w=afFrame.contentWindow,here=w.location.pathname;
-      if(here!==AF_APPS[S.app].path&&here!=='/demo'){w.history.back();return}
-    }catch(_){}
+    if(afStack.length>1){try{afBacking=true;afFrame.contentWindow.history.back();return}catch(_){afBacking=false}}
     closeMini();
   }
   // Air Fibre says which page is showing; the top bar carries its title
   addEventListener('message',e=>{
     if(e.origin!==location.origin||e.source!==afFrame.contentWindow)return;
     const m=e.data;if(!m||m.source!=='airfibre')return;
-    if(m.event==='page'&&AF_APPS[S.app])$('#mpTitle').textContent=m.title||AF_APPS[S.app].title;
+    if(!AF_APPS[S.app])return;
+    if(m.event==='page'){
+      if(afBacking){afBacking=false;afStack.pop()}else if(afStack[afStack.length-1]!==m.path)afStack.push(m.path);
+      $('#mpTitle').textContent=m.title||AF_APPS[S.app].title;
+    }
+    if(m.event==='close')closeMini(); // SpotFinder's close and Done
   });
+  // presentation mode: the side panel tells the story of the mini program that's open
+  function setPitch(k){document.querySelectorAll('.pitch').forEach(p=>p.hidden=p.dataset.pitch!==k)}
+  const _openMini=openMini,_closeMini=closeMini;
+  openMini=function(start,instant,app){_openMini(start,instant,app);setPitch(AF_APPS[S.app]?S.app:'boosters')};
+  closeMini=function(){_closeMini();setPitch('boosters')};
   $('#hAirFibre').onclick=()=>{startClock();openAF('airfibre')};
   $('#hSpot').onclick=()=>{startClock();openAF('spot')};
   $('#hGames').onclick=openGames;
@@ -2166,7 +2205,10 @@ h2{font-weight:600;letter-spacing:0}
   const OPEN=new URLSearchParams(location.search).get('open');
   if(OPEN==='boosters')openMini('home',true);
   if(OPEN==='games'){openMini('play',true,'games');loadPlay()}
-  if(OPEN==='airfibre'||OPEN==='spot')openAF(OPEN,true);
+  // Air Fibre pages opened on their own come here as ?open=airfibre&path=/household (see the Next.js layout)
+  const OPATH=new URLSearchParams(location.search).get('path');
+  if(OPEN==='airfibre'||OPEN==='spot')openAF(OPEN,true,OPATH&&/^\/(?![\/\\])/.test(OPATH)?OPATH:null);
+  if(OPEN)history.replaceState(null,'',location.pathname);
 
   // Back: one page at a time, then out to MyDialog home
   $('#mpBack').onclick=()=>{if(AF_APPS[S.app]){afBack();return}if(S.stack.length>1){S.stack.pop();go(S.stack[S.stack.length-1],'pop')}else closeMini()};
@@ -2216,7 +2258,7 @@ h2{font-weight:600;letter-spacing:0}
   // Star Points, boosters, gifts, vouchers and puzzle results live in Supabase: every change goes through
   // /api/mydialog/<op>, where the database applies the rules and answers with the new state. Local ids stand in
   // for the server's, so the screens above work unchanged. Points are test points; nothing is charged.
-  const LOGIN='/login?next=/mydialog';
+  const LOGIN='/login';
   const dayIdx=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.UTC(2026,0,1))/DAY);
   const daysAgo=at=>Math.max(0,Math.floor((Date.now()-Date.parse(at))/DAY));
   const sidMap={},lid=sid=>sidMap[sid]||(sidMap[sid]=++uid);

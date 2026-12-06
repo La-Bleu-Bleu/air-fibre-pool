@@ -85,7 +85,7 @@ export function PoolBuilder({ catalogue, initialPoolGb, initialLines, mode, onDo
                   <Check size={14} className="absolute top-2.5 right-2.5 text-brand-ink" strokeWidth={3} aria-hidden />
                 )}
                 <p className="text-sm font-bold">{pkg.name}</p>
-                <p className="mt-1 text-lg font-extrabold leading-none">{pkg.poolGb} GB</p>
+                <p className="mt-1 text-lg font-bold leading-none">{pkg.poolGb} GB</p>
                 <p className="mt-1.5 text-[11px] leading-tight text-muted">
                   {pkg.lines} {pkg.lines === 1 ? "line" : "lines"} + home
                 </p>
@@ -99,11 +99,11 @@ export function PoolBuilder({ catalogue, initialPoolGb, initialLines, mode, onDo
       </section>
 
       {/* Pool size */}
-      <section className="rounded-[var(--radius-card)] border border-border bg-surface p-5">
+      <section className="card p-5">
         <div className="flex items-end justify-between">
           <div>
             <p className="text-sm font-semibold text-muted">Monthly data pool</p>
-            <p className="mt-1 text-[44px] font-extrabold leading-none tracking-tight tabular-nums">
+            <p className="mt-1 text-[44px] font-bold leading-none tracking-tight tabular-nums">
               {poolGb}
               <span className="ml-1 text-xl font-bold text-muted">GB</span>
             </p>
@@ -151,7 +151,7 @@ export function PoolBuilder({ catalogue, initialPoolGb, initialLines, mode, onDo
           </span>
         </div>
 
-        <ul className="divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+        <ul className="divide-y divide-border overflow-hidden card">
           <li className="flex items-center gap-3 p-4">
             <span className="grid size-10 place-items-center rounded-2xl bg-brand-100 text-brand-ink">
               <Router size={18} />
@@ -230,7 +230,7 @@ export function PoolBuilder({ catalogue, initialPoolGb, initialLines, mode, onDo
               <p className="text-xs text-muted">
                 {poolGb} GB · home + {lines.length} {lines.length === 1 ? "line" : "lines"}
               </p>
-              <p className="text-xl font-extrabold tabular-nums" aria-live="polite">
+              <p className="text-xl font-bold tabular-nums" aria-live="polite">
                 {formatLkr(price)}
                 <span className="text-sm font-semibold text-muted">/mo</span>
               </p>
@@ -251,7 +251,7 @@ export function PoolBuilder({ catalogue, initialPoolGb, initialLines, mode, onDo
                   </p>
                   <p className="text-right tabular-nums">
                     <span className="block text-xs text-muted line-through">{formatLkr(initialPrice)}</span>
-                    <span className="text-lg font-extrabold">{formatLkr(price)}</span>
+                    <span className="text-lg font-bold">{formatLkr(price)}</span>
                     <span className="text-xs font-semibold text-muted">/mo</span>
                   </p>
                 </>
@@ -264,7 +264,7 @@ export function PoolBuilder({ catalogue, initialPoolGb, initialLines, mode, onDo
                 type="button"
                 onClick={onDone}
                 disabled={pending}
-                className="h-12 flex-1 rounded-2xl border border-border bg-surface font-bold transition hover:border-brand-500"
+                className="btn-ghost h-12 flex-1"
               >
                 Cancel
               </button>
@@ -281,7 +281,7 @@ export function PoolBuilder({ catalogue, initialPoolGb, initialLines, mode, onDo
 }
 
 const primaryButton =
-  "bg-brand-gradient flex h-12 items-center gap-2 rounded-2xl px-5 font-bold text-white shadow-lg shadow-brand-600/30 transition active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
+  "btn-primary h-12 px-5";
 
 function AddLineForm({
   existing,
@@ -330,7 +330,7 @@ function AddLineForm({
       />
       {error && <p className="text-sm font-medium text-danger">{error}</p>}
       <div className="flex gap-2">
-        <button type="button" onClick={onCancel} className="h-11 flex-1 rounded-xl border border-border bg-surface font-semibold">
+        <button type="button" onClick={onCancel} className="btn-ghost h-11 flex-1">
           Cancel
         </button>
         <button type="submit" className="h-11 flex-1 rounded-xl bg-brand-600 font-semibold text-white">

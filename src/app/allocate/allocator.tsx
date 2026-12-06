@@ -52,11 +52,11 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
   return (
     <div className="space-y-5 px-4">
       {/* Summary: stacked bar of everyone's share */}
-      <section className="rounded-[var(--radius-card)] border border-border bg-surface p-5">
+      <section className="card p-5">
         <div className="flex items-end justify-between">
           <div>
             <p className="text-sm font-semibold text-muted">Allocated</p>
-            <p className="mt-1 text-3xl font-extrabold tabular-nums tracking-tight">
+            <p className="mt-1 text-3xl font-bold tabular-nums tracking-tight">
               {total}
               <span className="text-lg font-bold text-muted"> / {poolGb} GB</span>
             </p>
@@ -108,7 +108,7 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
           const belowUsage = value < m.usedGb;
           const Icon = m.kind === "home" ? Router : Smartphone;
           return (
-            <li key={m.id} className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+            <li key={m.id} className="card p-4">
               <div className="flex items-center gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-2xl text-white" style={{ background: m.color }}>
                   <Icon size={18} />
@@ -123,7 +123,7 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
                   <StepButton label={`Less for ${m.label}`} onClick={() => set(m.id, value - step)} disabled={value <= 0}>
                     <Minus size={16} />
                   </StepButton>
-                  <p className="w-16 text-center text-lg font-extrabold tabular-nums">
+                  <p className="w-16 text-center text-lg font-bold tabular-nums">
                     {value}
                     <span className="text-xs font-semibold text-muted"> GB</span>
                   </p>
@@ -183,7 +183,7 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
               type="button"
               onClick={save}
               disabled={pending}
-              className="bg-brand-gradient flex h-12 items-center gap-2 rounded-2xl px-5 font-bold text-white shadow-lg shadow-brand-600/30 transition active:scale-[0.98] disabled:opacity-70"
+              className="btn-primary h-12 gap-2 px-5"
             >
               {pending && <Loader2 size={18} className="animate-spin" />}
               Save
@@ -197,7 +197,7 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
           {setup ? (
             <>
               You&apos;re all set.{" "}
-              <Link href="/" className="font-bold underline underline-offset-2">
+              <Link href="/airfibre" className="font-bold underline underline-offset-2">
                 Go to Home
               </Link>
             </>

@@ -247,7 +247,7 @@ export function DiaChat({
           e.preventDefault();
           send(input);
         }}
-        className="fixed inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),12px)+84px)] z-10 mx-auto w-full max-w-[440px] px-4"
+        className="fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),12px)] z-10 mx-auto w-full max-w-[440px] px-4"
       >
         <div className="flex items-end gap-2 rounded-[1.75rem] border border-border bg-surface/95 p-2 shadow-xl shadow-brand-900/10 backdrop-blur-xl">
           <textarea
@@ -326,7 +326,7 @@ const noteLabel = (text: string) =>
   text.startsWith("[Confirmed]") ? `✓ Done: ${text.slice(12).split(":")[0]}` : `Cancelled: ${text.slice(12)}`;
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="flex min-h-[calc(100dvh-7rem)] flex-col pb-44">{children}</div>; // room for the message box above the tab bar
+  return <div className="flex min-h-[calc(100dvh-7rem)] flex-col pb-44">{children}</div>; // room for the message box bar
 }
 
 function Intro({ viewerName }: { viewerName: string }) {
@@ -335,7 +335,7 @@ function Intro({ viewerName }: { viewerName: string }) {
       <span className="bg-brand-gradient grid size-14 place-items-center rounded-2xl text-white shadow-lg shadow-brand-600/30">
         <Sparkles size={26} />
       </span>
-      <h1 className="mt-4 text-[28px] font-extrabold leading-tight tracking-tight">Hi {viewerName}, I&apos;m Dia</h1>
+      <h1 className="mt-4 text-[28px] font-bold leading-tight tracking-tight">Hi {viewerName}, I&apos;m Dia</h1>
       <p className="mt-1 text-[15px] text-muted">
         Ask me about your data, your plan or your household. I can also set things up for you to confirm.
       </p>
@@ -409,7 +409,7 @@ function ProposalCard({
             type="button"
             onClick={() => startTransition(onConfirm)}
             disabled={busy}
-            className="bg-brand-gradient flex h-10 flex-[2] items-center justify-center gap-1.5 rounded-xl text-sm font-bold text-white disabled:opacity-60"
+            className="btn-primary h-10 flex-[2] gap-1.5"
           >
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} Confirm
           </button>

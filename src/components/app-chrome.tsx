@@ -1,5 +1,4 @@
 import { findHousehold, isDemo } from "@/lib/data";
-import { BottomNav } from "./bottom-nav";
 import { DemoBar } from "./demo-bar";
 
 /*
@@ -20,10 +19,4 @@ export async function ViewerBar() {
       label: m.role === "owner" ? `${household.ownerName} (owner)` : m.status === "invited" ? `${m.label} (invited)` : m.label,
     }));
   return <DemoBar people={people} current={household.viewer.memberId} />;
-}
-
-/** Tab bar for the current viewer: members don't get the owner-only tabs. */
-export async function ViewerNav() {
-  const household = await findHousehold();
-  return <BottomNav isOwner={household?.viewer.isOwner ?? false} />;
 }

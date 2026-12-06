@@ -17,9 +17,9 @@ export default async function NotificationsPage() {
 
   return (
     <div className="pb-8">
-      <PageHeader eyebrow="Notifications" title="What's new" />
+      <PageHeader title="What's new" />
       {items.length === 0 ? (
-        <section className="mx-4 rounded-[var(--radius-card)] border border-border bg-surface p-8 text-center">
+        <section className="mx-4 card p-8 text-center">
           <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-surface-muted text-muted">
             <BellOff size={20} />
           </span>
@@ -27,7 +27,7 @@ export default async function NotificationsPage() {
           <p className="mt-1 text-sm text-muted">We&apos;ll let you know when something needs your attention.</p>
         </section>
       ) : (
-        <ul className="mx-4 divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+        <ul className="mx-4 divide-y divide-border overflow-hidden card">
           {items.map((n) => {
             const { icon, className } = toneStyle[n.tone];
             const content = (

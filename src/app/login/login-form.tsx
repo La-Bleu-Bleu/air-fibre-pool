@@ -38,14 +38,14 @@ export function LoginForm({ next: after }: { next?: string }) {
   }
 
   const field =
-    "h-14 w-full rounded-2xl border border-border bg-surface px-4 text-lg font-semibold tracking-wide outline-none transition placeholder:font-normal placeholder:text-muted/70 focus:border-brand-500";
+    "h-12 w-full rounded-[14px] bg-surface px-4 text-lg font-semibold tracking-wide shadow-[var(--card-shadow)] outline-none transition placeholder:font-normal placeholder:text-muted/70 focus:shadow-[0_0_0_2px_var(--magenta-500)]";
   const primary =
-    "bg-brand-gradient flex h-14 w-full items-center justify-center gap-2 rounded-2xl text-base font-bold text-white shadow-lg shadow-brand-600/30 transition active:scale-[0.99] disabled:opacity-70";
+    "btn-primary h-12 w-full";
 
   return step === "phone" ? (
     <form onSubmit={next} className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold">Sign in with your mobile</h2>
+        <h2 className="text-lg font-semibold">Sign in with your mobile</h2>
         <p className="mt-1 text-sm text-muted">Sri Lankan or Malaysian numbers (for testing purposes).</p>
       </div>
       <label className="block">
@@ -78,7 +78,7 @@ export function LoginForm({ next: after }: { next?: string }) {
         <ArrowLeft size={16} /> Change number
       </button>
       <div>
-        <h2 className="text-xl font-bold">Enter your code</h2>
+        <h2 className="text-lg font-semibold">Enter your code</h2>
         <p className="mt-1 text-sm text-muted">For {formatMsisdn(msisdn)}</p>
       </div>
       <p className="flex items-start gap-2 rounded-xl bg-brand-100 px-3 py-2.5 text-sm text-brand-ink">

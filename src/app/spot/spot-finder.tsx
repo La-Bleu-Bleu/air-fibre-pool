@@ -87,7 +87,7 @@ export function SpotFinder() {
               {geo.state === "locating" ? <Loader2 size={13} className="animate-spin" /> : <Crosshair size={13} />} Use my location
             </button>
           </div>
-          <section className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
+          <section className="card p-4">
             <p className="text-sm font-semibold">Which floor will the router be on?</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {Array.from({ length: scenario.maxFloor + 1 }, (_, f) => (
@@ -199,7 +199,7 @@ function Intro({ scenarioId, onScenario, onStart }: { scenarioId: ScenarioId; on
         <span className="grid size-14 place-items-center rounded-2xl bg-white/20 backdrop-blur">
           <Radio size={26} />
         </span>
-        <h1 className="mt-5 text-[30px] font-extrabold leading-tight tracking-tight">Find the best spot for your router</h1>
+        <h1 className="mt-5 text-[30px] font-bold leading-tight tracking-tight">Find the best spot for your router</h1>
         <p className="mt-2 text-white/85">Before you plug it in, we&apos;ll check which spots in your home get strong 5G from the tower.</p>
       </section>
 
@@ -307,7 +307,7 @@ function TowerStep({
         )}
 
         {/* Live compass (F-05) */}
-        <section className="flex items-center gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-4">
+        <section className="flex items-center gap-4 card p-4">
           <TowerArrow relativeDeg={relative ?? best.bearingDeg} size={84} facing={facing} />
           <div className="min-w-0 flex-1 text-sm">
             {compassStatus === "active" ? (
@@ -335,7 +335,7 @@ function TowerStep({
 
         <section>
           <h2 className="mb-2 px-1 text-sm font-bold text-muted">Towers we checked</h2>
-          <ul className="divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+          <ul className="divide-y divide-border overflow-hidden card">
             {links.map((l, i) => (
               <li key={l.sector.id} className="flex items-center gap-3 px-4 py-3 text-sm">
                 <span className={`grid size-7 place-items-center rounded-lg text-xs font-bold ${i === 0 ? "bg-brand-600 text-white" : "bg-surface-muted text-muted"}`}>{i + 1}</span>

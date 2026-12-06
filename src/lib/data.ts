@@ -43,7 +43,7 @@ export async function getHousehold(): Promise<HouseholdSummary> {
 /** Same as getHousehold, but sends members (non-owners) home: for owner-only screens. */
 export async function getHouseholdAsOwner(): Promise<HouseholdSummary> {
   const household = await getHousehold();
-  if (!household.viewer.isOwner) redirect("/");
+  if (!household.viewer.isOwner) redirect("/airfibre");
   return household;
 }
 

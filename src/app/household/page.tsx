@@ -28,7 +28,7 @@ export default async function HouseholdPage() {
 
   return (
     <div className="pb-8">
-      <PageHeader eyebrow="Household" title={household.name}>
+      <PageHeader title={household.name}>
         {members.length} connections · home + {lines} {lines === 1 ? "line" : "lines"}
       </PageHeader>
       {viewer.isOwner ? (

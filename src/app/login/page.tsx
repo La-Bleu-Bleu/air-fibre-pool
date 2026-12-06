@@ -30,7 +30,7 @@ function BrandMark() {
   );
 }
 
-/** ?next=/mydialog: go back there after signing in or choosing the demo. */
+/** Signing in or choosing presentation mode lands on the MyDialog home (/), or on ?next= if given. */
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const next = safeNext((await searchParams).next) ?? undefined;
   if (demoForced) redirect(next ?? "/");
@@ -40,13 +40,13 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <section className="bg-brand-gradient relative overflow-hidden rounded-b-[2rem] px-6 pt-[max(env(safe-area-inset-top),48px)] pb-12 text-white">
         <div className="pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-white/10 blur-2xl" />
         <BrandMark />
-        <h1 className="mt-6 text-[32px] font-extrabold leading-tight tracking-tight">
-          One data pool
+        <h1 className="mt-6 text-[32px] font-bold leading-tight tracking-tight">
+          MyDialog
           <br />
-          for your whole home
+          prototype
         </h1>
         <p className="mt-3 max-w-[30ch] text-white/85">
-          Share 5G data between your Air Fibre and your family&apos;s Dialog lines.
+          5G Boosters, Daily Puzzles and Air Fibre for your whole home, in one app.
         </p>
       </section>
 
@@ -59,12 +59,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
         <form action={enterDemo}>
           {next && <input type="hidden" name="next" value={next} />}
-          <DemoResetButton className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface font-bold transition hover:border-brand-500">
+          <DemoResetButton className="btn-ghost h-12 w-full">
             <PlayCircle size={18} className="text-brand-ink" />
-            Explore the demo
+            Presentation mode
           </DemoResetButton>
         </form>
-        <p className="mt-2 text-center text-xs text-muted">A sample family of five. No sign-in needed.</p>
+        <p className="mt-2 text-center text-xs text-muted">Sample data and a presenter panel. No sign-in needed.</p>
 
         <Link href="/check" className="mt-6 flex items-center justify-center gap-1.5 text-sm font-semibold text-brand-ink">
           <MapPinned size={16} /> Will Air Fibre work at my address?

@@ -1,10 +1,11 @@
-# Air Fibre Household
+# MyDialog prototype: 5G Boosters, Games and Air Fibre
 
-Concept app for **Dialog Air Fibre household data pools**: one shared monthly 5G data pool for the Air Fibre home router and the family's Dialog mobile lines. The account owner builds the pool and decides how much each connection gets.
+One concept prototype of the MyDialog app. Its home opens four mini programs: **5G Boosters** (earn, buy, use and share 5G boosters with Dialog Star Points), **Games** (Daily Puzzles), **Air Fibre** (one shared monthly 5G data pool for the home router and the family's Dialog lines; the owner decides how much each connection gets) and **SpotFinder** (where to put the router).
 
 It's a mobile app at heart, built as a mobile-first web app for now.
 
-- **Frontend:** Next.js 16 (App Router, TypeScript), Tailwind CSS 4, lucide icons, Plus Jakarta Sans
+- **Frontend:** Next.js 16 (App Router, TypeScript), Tailwind CSS 4, lucide icons, Poppins; the MyDialog home, 5G Boosters and Games are static HTML/JS
+
 - **Backend:** Supabase (Postgres, Auth, row-level security)
 - **Hosting:** Vercel
 
@@ -15,16 +16,18 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>, or <http://localhost:3000/mydialog> for the MyDialog home with every mini program.
+Open <http://localhost:3000>. Signed out, it goes to the sign-in page.
 
 ### Two modes, one deployment
 
-| | Demo mode | Real mode |
+Both modes start at **/**, the MyDialog home, and have every mini program. Air Fibre only opens from its tile.
+
+| | Presentation mode (demo) | Functional mode |
 | --- | --- | --- |
-| How | **Explore the demo** on the sign-in screen | Sign in with a mobile number |
-| Sign-in | None. A "view as" switch on the Household tab lets you play any role | Any Sri Lankan (077 123 4567) or Malaysian (012-345 6789) number, code **123456** |
-| Data | The deck's family-of-five household, kept in a cookie on that device | Your Supabase project |
-| Extras | "Reset demo data" on Home; "Exit demo" on Household | Owner can "Simulate a few days of usage" on Home |
+| How | **Presentation mode** on the sign-in screen | Sign in with a mobile number |
+| Sign-in | None | Any Sri Lankan (077 123 4567) or Malaysian (012-345 6789) number, code **123456** |
+| Looks like | The phone with a presenter panel beside it (below it on a phone): the story of the mini program that's open, the timed 5G loop, Presenter mode (`P`), Preview states (incl. **View as** for Air Fibre), Reset demo, Exit presentation mode | Just the phone, full screen on a phone. Trial tab for feedback and sign-out |
+| Data | Sample data: 5G Boosters and Games in the browser, the Air Fibre family-of-five household in a cookie | Your Supabase project |
 
 Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DEMO_MODE=true` (e.g. a demo-only deployment).
 
@@ -34,7 +37,7 @@ Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DE
 
 ## MyDialog home (5G Boosters, Games and Air Fibre together)
 
-**/mydialog** is the front door for demos: a MyDialog home in a phone frame, with a presenter side panel, that opens four mini programs:
+**/** is the MyDialog home, in a phone frame on a laptop, that opens four mini programs:
 
 | Tile | What opens | Where it lives |
 | --- | --- | --- |
@@ -43,22 +46,23 @@ Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DE
 | **Air Fibre** | This app's Home, Pool, Ask Dia, Allocate, Household | This Next.js app, in a frame |
 | **SpotFinder** | `/spot` | This Next.js app, in a frame |
 
-The static part came from the `dialog-prototype` repo and is described in [docs/mydialog.md](docs/mydialog.md). It's served as-is (`/mydialog` redirects to `/mydialog/index.html`, which loads Games by a relative path), the proxy doesn't touch it, and ESLint skips it.
+The static part came from the `dialog-prototype` repo and is described in [docs/mydialog.md](docs/mydialog.md). It's served at **/** by a rewrite to `public/mydialog/index.html` (`next.config.ts`; the proxy still runs first, so signed-out visitors go to `/login`). Old `/mydialog` links redirect to `/`. ESLint skips the static files.
 
 How Air Fibre fits in:
-- **Demo mode:** the tiles open `/demo?to=/` or `/demo?to=/spot`, which switches on demo mode (keeping any demo household in progress) and goes to that page, so it works without signing in even where Supabase is set up. A visitor who opened it stays in demo mode on this device until they exit the demo.
-- **Embedded look:** inside the frame (`html[data-embed]`), Air Fibre takes on MyDialog's plum and crimson and Poppins, and hides its "Viewing as" bar. Opened on its own it keeps its own purple look. It keeps its tab bar either way.
+- **Only inside MyDialog:** Air Fibre's home is `/airfibre`. Its pages open in MyDialog's frame. Opened on their own (a typed or old link), they go to `/?open=airfibre&path=<page>`, which opens that page inside MyDialog (the script in `src/app/layout.tsx`). Sign-in, `/privacy`, `/admin`, and SpotFinder and the coverage check (public, for the QR code on the box) still open on their own.
+- **Demo mode:** the tiles open `/demo?to=/airfibre` or `/demo?to=/spot`, which keeps demo mode on (and any demo household in progress). **Exit presentation mode** (`POST /demo/exit`) clears it and goes to sign-in.
+- **One look:** Air Fibre uses MyDialog's design (`src/app/globals.css`): plum and crimson, Poppins, white cards with a soft shadow (`card`), crimson uppercase buttons (`btn-primary`, `btn-ghost`), gradient banners with the triangle motif (`bg-banner`). There's no Air Fibre tab bar: its home has 5G Boosters-style shortcuts (Pool, Allocate, Household, Ask Dia, Alerts), MyDialog's top bar carries the page title, and Back steps back. The Air Fibre tile is highlighted like 5G Boosters'.
 - **Titles:** Air Fibre tells MyDialog which page is showing (`src/components/embed-bridge.tsx`, a `postMessage` to the same site), and MyDialog's top bar shows that page's title.
 - **View as:** the side panel's **Air Fibre** row (Nadeesha, Amma, Malli, Thaththa, Nangi) switches who the demo household is seen as (`POST /demo/viewer`) and reloads the open page.
 - **One persona:** the demo household is Nadeesha's family from 5G Boosters (Amma, Thaththa, Malli, Nangi) with the same numbers, and Nadeesha is 077 123 4567 in both. Member ids still follow the deck (`partner`, `kid1`…). The screenshots in `presentation/` still show the old "Partner / Kid" labels.
-- **Back:** MyDialog's back button goes back a page inside Air Fibre and closes it from the first page. Closing unloads it, so SpotFinder's camera and compass switch off.
+- **Back:** MyDialog's back button goes back through the pages opened in Air Fibre and closes it from the first one. SpotFinder's close and Done close the mini program. Closing unloads it, so SpotFinder's camera and compass switch off.
 - **Reset demo** in the side panel also resets the Air Fibre demo household (`POST /demo/reset`).
-- **Deep links:** `/mydialog/index.html?open=airfibre` or `?open=spot` (also `boosters` and `games`).
+- **Deep links:** `/?open=airfibre` (optionally `&path=/household`) or `?open=spot` (also `boosters` and `games`).
 - The frame allows camera, location and motion sensors for SpotFinder. Try the real room scan inside MyDialog on a phone over HTTPS.
 
 ### Signed-in testers (real data)
 
-Where Supabase is set up, /mydialog works for staff on their own phones. Signed out, it sends them to sign in (same number + 123456 code as Air Fibre, `/login?next=/mydialog`) and back. Signed in, 5G Boosters, Star Points and Daily Puzzles come from the database instead of the browser:
+Where Supabase is set up, the MyDialog home works for staff on their own phones. Signed out, it sends them to sign in (number + 123456 code), then back to the MyDialog home. Signed in, 5G Boosters, Star Points and Daily Puzzles come from the database instead of the browser:
 
 - **Rules in the database:** `supabase/migrations/20261206000000_mydialog.sql`. Each change is one function (`mydialog_buy_booster`, `mydialog_activate`, `mydialog_record_result`, `mydialog_open_chest`, `mydialog_gift`, `mydialog_thank`, `mydialog_claim_reward`) that checks the rules and answers with the new state; people can read only their own rows and can't write tables directly. The Star Points numbers are in the `settings` row `star_points` (same as `puzzle-star-points-economics.md`), so they can be changed without a deploy.
 - **API:** `GET /api/mydialog` (`{mode:"demo"}`, `{mode:"real", state}` or 401) and `POST /api/mydialog/<op>` for `result`, `chest`, `buy`, `activate`, `gift`, `thank`, `claim`, and for the trial `prefs`, `feedback`, `event`. The GET also carries the viewer's Air Fibre notices (`airfibre`).
@@ -91,10 +95,10 @@ Signed in, MyDialog and Air Fibre share one person and one household (`supabase/
 
 ## Ask Dia (assistant)
 
-The **Ask Dia** tab is a chat with Dia, Dialog's digital assistant. It runs differently per mode:
+**Ask Dia** (a shortcut on the Air Fibre home) is a chat with Dia, Dialog's digital assistant. It runs differently per mode:
 
 - **Demo mode: scripted, no AI, no API key.** `src/lib/dia/scripted.ts` recognises common questions and requests (the suggestion chips and close variations: who's running low, how much is left, give someone N GB more, what N GB would cost, switch to N GB, approve/decline a request, ask for more data, renewal date) and answers from the demo household's real numbers. Anything off-topic gets the fixed reply. **Reset chat** at the top of the conversation starts over so you can try the other suggestions; resetting, entering or exiting the demo also clears the chat.
-- **Real mode: switched off for now.** The tab says Dia isn't available yet. The Claude-powered version is built (`src/app/api/dia/route.ts`, `claude-opus-5-5`, low effort, server-side refusal fallback) and turns on as soon as `ANTHROPIC_API_KEY` is set on the server (Vercel → Environment Variables, **Sensitive**, never `NEXT_PUBLIC_`).
+- **Real mode: switched off for now.** The page says Dia isn't available yet. The Claude-powered version is built (`src/app/api/dia/route.ts`, `claude-opus-5-5`, low effort, server-side refusal fallback) and turns on as soon as `ANTHROPIC_API_KEY` is set on the server (Vercel → Environment Variables, **Sensitive**, never `NEXT_PUBLIC_`).
 
 Either way, Dia never changes anything itself: it prepares a **confirm card** (allocations, plan change, request decision, data request), validated against the household by `src/lib/dia/tools.ts`, and the change only happens when the user taps Confirm, through the normal server actions and permission checks. Off-topic requests get `OUT_OF_SCOPE_REPLY` from `src/lib/dia/prompt.ts`.
 
@@ -135,10 +139,10 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 
 ```
 src/
-  app/                 Routes: / (home), /build (Pool tab), /dia, /allocate, /household, /notifications, /spot, /check, /login, /welcome,
-                       /demo (open in demo mode, used by MyDialog), /demo/reset and /demo/viewer,
+  app/                 Routes: / (MyDialog home, static, see below), /airfibre (Air Fibre home), /build (Pool), /dia, /allocate, /household,
+                       /notifications, /spot, /check, /login, /welcome, /demo (open in demo mode, used by MyDialog), /demo/reset, /demo/viewer, /demo/exit,
                        /admin (trial runner, admins only), /privacy, /signout
-  components/          UI pieces (bottom nav, pool ring, headers)
+  components/          UI pieces (pool ring, headers, embed bridge to MyDialog)
   lib/
     data.ts            Data access layer: picks the demo or Supabase repo
     repo/              demo.ts (cookie) and supabase.ts behind one interface
@@ -204,7 +208,7 @@ Every push to `main` then deploys automatically.
 - [x] Household (owner): approve/decline data requests, remove lines, cancel invites
 - [x] Household (member): own allowance, request more data, accept/decline invite; owner-only screens are locked
 - [x] Schema: `data_requests`, `respond_to_data_request()` and `respond_to_invite()` (tested on local Postgres)
-- [x] Prototype phone sign-in (fixed code, LK + MY numbers), "Explore the demo", onboarding (create a household or accept an invite), sign-out
+- [x] Prototype phone sign-in (fixed code, LK + MY numbers), presentation mode, onboarding (create a household or accept an invite), sign-out
 - [x] All screens read and write Supabase; demo mode kept for presenting
 - [x] Schema: `create_household()`, `save_plan()`, `save_allocations()`, `my_invites()`, `simulate_usage()`
 - [x] One database round trip per page (`my_household()`), cached price list, instant tab feedback
@@ -216,7 +220,8 @@ Every push to `main` then deploys automatically.
 - [x] SpotFinder: guided router placement with live GPS, compass and camera, PRD signal engine, ranking, install check; plus a pre-sale address check
 - [x] SpotFinder room scan: on-device brightness + object recognition suggests spots automatically, with one-tap checks
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
-- [x] MyDialog home at /mydialog: 5G Boosters and Games (static) plus Air Fibre and SpotFinder as mini programs, one reset
+- [x] MyDialog home: 5G Boosters and Games (static) plus Air Fibre and SpotFinder as mini programs, one reset
+- [x] One prototype: MyDialog at /, presentation mode (demo + presenter panel) and functional mode (sign-in), Air Fibre only inside MyDialog and in MyDialog's design
 - [x] MyDialog for signed-in testers: boosters, Star Points, puzzle chests, gifts and vouchers saved in Supabase
 - [x] Journeys between colleagues: gift to household lines, Air Fibre notices in the MyDialog bell, Star Points for Air Fibre plans, real puzzle leaderboards, daily simulated usage
 - [x] Staff trial: intro, phone type, feedback, events, privacy notice, admin page with campaigns, vouchers, reset and CSV exports
@@ -226,7 +231,7 @@ Every push to `main` then deploys automatically.
 - [ ] Real usage feed from the network (currently simulated)
 - [ ] Sinhala and Tamil (Air Fibre is English only; MyDialog's Sinhala and Tamil need native review)
 
-In demo mode, "Reset demo data" at the bottom of the home screen restores the deck's family-of-five example.
+In presentation mode, **Reset demo** in the presenter panel (or "Reset demo data" at the bottom of the Air Fibre home) restores the sample data.
 
 ### Open questions (placeholders used for now)
 

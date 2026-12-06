@@ -1617,7 +1617,6 @@ html.real .status{display:none}
         <div class="pay-scanfoot"><span class="pay-chip" id="payScanChip">✦ Pay later available</span></div>
       </section>
       <section class="view" id="v-paysplit">
-        <div class="pay-merch"><div class="ic">🛒</div><div><b>Nimal Stores</b><small>Partner store</small></div></div>
         <div class="pay-amt">Rs. 12,000</div>
         <div class="pay-seg" id="paySeg"><button data-mode="full">Pay in full</button><button data-mode="p3" class="on">Pay in 3</button></div>
         <div id="paySplitBody"></div>
@@ -1627,7 +1626,7 @@ html.real .status{display:none}
       <section class="view" id="v-paydone">
         <div class="pay-ok">
           <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h2>All paid ✓</h2><div class="sub">3 of 3 · Nimal Stores</div>
+          <h2>All paid ✓</h2><div class="sub">3 of 3 paid</div>
         </div>
         <div class="pay-got"><b>Rs. 4,000 received</b><small id="payGotHow">Cash at a Dialog shop</small></div>
         <div class="pay-grow"><div class="t">Limit increased 🎉</div><div class="bar" id="payGrowBar"><i></i></div><div class="r"><span>Rs. 25,000</span><b>→ Rs. 40,000</b></div></div>
@@ -2695,12 +2694,12 @@ html.real .status{display:none}
       <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
     let due='';
     if(p){const left=p.total-p.paid*p.each;
-      due=`<div class="pw-sched"><div class="hd"><div><small>${p.store} · Pay in 3</small><b>${rs(left)} left</b></div><span>${p.paid} of 3 paid</span></div>
+      due=`<div class="pw-sched"><div class="hd"><div><small>Pay in 3</small><b>${rs(left)} left</b></div><span>${p.paid} of 3 paid</span></div>
       ${payTL(p.paid,p.each)}
       <button class="pw-paybtn" data-pay="next">Pay ${rs(p.each)} now</button></div>`}
     const rows=[];
     if(p){for(let i=p.paid-1;i>=0;i--)rows.push(['✓',`Payment ${i+1} of 3`,PAY_DUE[i]==='Today'?'Today':PAY_DUE[i],'−'+rs(p.each),'ok']);
-      rows.push(['🛒',p.store,'Pay in 3 · Today',rs(p.total),'']);}
+      rows.push(['🛒','Purchase','Pay in 3 · Today',rs(p.total),'']);}
     if(P.grown)rows.push(['↑','Limit raised','Paid on time',rs(P.limit),'ok']);
     const act=`<div class="sec-h"><b>Activity</b></div>`+(rows.length
       ?`<div class="pw-list">${rows.map(r=>`<div class="pw-tx"><span class="ic ${r[4]}">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><b class="amt">${r[3]}</b></div>`).join('')}</div>`
@@ -2730,7 +2729,7 @@ html.real .status{display:none}
   let payScanT;
   function payScan(){const f=$('#payFrame'),t=$('#payTag');f.classList.remove('found');t.classList.remove('found');t.textContent='Scanning…';
     $('#payScanChip').textContent=P.on?`✦ ${rs(P.limit-payUsed())} available`:'✦ Pay later available';
-    clearTimeout(payScanT);payScanT=setTimeout(()=>{if(S.view!=='payscan')return;f.classList.add('found');t.classList.add('found');t.textContent='✓ Nimal Stores · LankaQR';payStep(3);
+    clearTimeout(payScanT);payScanT=setTimeout(()=>{if(S.view!=='payscan')return;f.classList.add('found');t.classList.add('found');t.textContent='✓ LankaQR found';payStep(3);
       payScanT=setTimeout(()=>{if(S.view==='payscan'){S.payMode=P.on&&P.limit-payUsed()>=12000?'p3':S.payMode||'p3';renderSplit();go('paysplit')}},800)},1600)}
   // 4 · split preview & Face ID
   S.payMode='p3';
@@ -2754,11 +2753,11 @@ html.real .status{display:none}
       setTimeout(()=>{fx.classList.remove('show');payDone()},550)},1100)};
   function payDone(){
     const full=S.payMode==='full';
-    if(full){earn(120,'Dialog Pay · Nimal Stores')}
-    else{P.plan={store:'Nimal Stores',total:12000,each:4000,paid:1};earn(40,'Buy Now Pay Later · 1 of 3');payStep(4)}
+    if(full){earn(120,'Dialog Pay')}
+    else{P.plan={total:12000,each:4000,paid:1};earn(40,'Buy Now Pay Later · 1 of 3');payStep(4)}
     paySave();renderPay();
     $('#payOkBody').innerHTML=`<div class="pay-ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2>Paid ${rs(full?12000:4000)}</h2><div class="sub">Nimal Stores</div></div>
+      <h2>Paid ${rs(full?12000:4000)}</h2></div>
       ${full?'':`<div class="pay-tl"><div class="hd"><b>Your plan</b><span class="pay-chip ok">1 of 3 paid</span></div>${payTL(1,4000)}</div>`}
       <div class="sh-rows" style="margin-top:18px">${full?`<div><span>Paid with</span><b>Dialog Pay</b></div>`:''}
       <div><span>Star Points</span><b>+${full?120:40}</b></div></div>
@@ -2780,7 +2779,7 @@ html.real .status{display:none}
     if(n===2){if(P.on){toast('Already on · Reset demo to try again');openPay();return}openPay();setTimeout(payAct,380);return}
     if(n===3){openPay();setTimeout(()=>{go('payscan');payScan()},380);return}
     if(n===4){openPay();S.payMode='p3';setTimeout(()=>{renderSplit();go('paysplit')},380);return}
-    if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={store:'Nimal Stores',total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
+    if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
       openPay();setTimeout(payNext,380)}};
   payTile();payStep(P.step);
   // ---- STAR POINTS: redeem. A catalogue (data, reload, bills, Dialog Pay, partners, giving) that spends only the

@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 
 /** The title MyDialog's top bar shows for each page, longest match first. */
 const TITLES: [prefix: string, title: string][] = [
-  ["/notifications", "Notifications"],
   ["/household", "Household"],
   ["/allocate", "Allocate"],
   ["/build", "Pool"],

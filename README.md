@@ -43,7 +43,7 @@ Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DE
 | --- | --- | --- |
 | **5G Boosters** | Boosters, Star Points, Rewards, Community, DIA | `public/mydialog/index.html` (static) |
 | **Games** | Daily Puzzles | `public/mydialog/puzzles/` (static, in a frame) |
-| **Air Fibre** | This app's Home, Pool, Allocate, Household, Alerts | This Next.js app, in a frame |
+| **Air Fibre** | This app's Home, Pool, Allocate, Household (its alerts are in the MyDialog bell) | This Next.js app, in a frame |
 | **SpotFinder** | `/spot` | This Next.js app, in a frame |
 
 The static part came from the `dialog-prototype` repo and is described in [docs/mydialog.md](docs/mydialog.md). It's served at **/** by a rewrite to `public/mydialog/index.html` (`next.config.ts`; the proxy still runs first, so signed-out visitors go to `/login`). Old `/mydialog` links redirect to `/`. ESLint skips the static files.
@@ -142,7 +142,7 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 ```
 src/
   app/                 Routes: / (MyDialog home, static, see below), /airfibre (Air Fibre home), /build (Pool), /allocate, /household,
-                       /notifications, /spot, /check, /login, /welcome, /demo (GET: open in demo mode, used by MyDialog's Menu; POST: the sign-in page's Presentation mode, a fresh demo household), /demo/reset, /demo/viewer, /demo/exit,
+                       /spot, /check, /login, /welcome, /demo (GET: open in demo mode, used by MyDialog's Menu; POST: the sign-in page's Presentation mode, a fresh demo household), /demo/reset, /demo/viewer, /demo/exit,
                        /admin (trial runner, admins only), /privacy, /signout
   components/          UI pieces (pool ring, headers, embed bridge to MyDialog)
   lib/

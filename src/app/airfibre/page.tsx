@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { Bell, ChevronRight, Layers, Radio, SlidersHorizontal, Sparkles, Users } from "lucide-react";
+import { ChevronRight, Layers, Radio, SlidersHorizontal, Sparkles, Users } from "lucide-react";
 import { Badge } from "@/components/badge";
 import { DemoResetButton } from "@/components/demo-reset-button";
 import { MemberAvatar } from "@/components/member-avatar";
 import { PoolRing } from "@/components/pool-ring";
 import { getHousehold, isDemo } from "@/lib/data";
 import { daysLeft, formatGb, formatLkr } from "@/lib/format";
-import { badgeCount, notificationsFor } from "@/lib/notifications";
 import { formatMsisdn } from "@/lib/pricing";
 import { resetDemo } from "../actions";
 import { SimulateUsageButton } from "./simulate-usage-button";
@@ -19,9 +18,9 @@ export default async function HomePage() {
   const usedGb = members.reduce((sum, m) => sum + m.usedGb, 0);
   const remainingGb = Math.max(0, pool.sizeGb - usedGb);
   const unallocatedGb = pool.sizeGb - members.reduce((sum, m) => sum + m.allocatedGb, 0);
-  const alerts = badgeCount(notificationsFor(household));
 
-  // Shortcuts in place of a tab bar, like 5G Boosters' (MyDialog's bottom bar and Back do the rest)
+  // Shortcuts in place of a tab bar, like 5G Boosters' (MyDialog's bottom bar and Back do the rest).
+  // Alerts live in MyDialog's bell on its home, with everything else.
   const shortcuts = [
     ...(viewer.isOwner
       ? [
@@ -30,7 +29,6 @@ export default async function HomePage() {
         ]
       : []),
     { href: "/household", label: "Household", icon: Users },
-    { href: "/notifications", label: "Alerts", icon: Bell, count: alerts },
   ];
   const cta = viewer.isOwner
     ? { href: "/build?edit=1", label: "Top up" }
@@ -77,15 +75,10 @@ export default async function HomePage() {
       </section>
 
       <nav aria-label="Air Fibre" className="mt-4 flex justify-around gap-1">
-        {shortcuts.map(({ href, label, icon: Icon, count }) => (
+        {shortcuts.map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className="group flex w-16 flex-col items-center gap-1.5 text-center text-[11px] leading-tight font-medium">
-            <span className="relative grid size-[52px] place-items-center rounded-[15px] bg-surface text-magenta-500 shadow-[0_1px_2px_rgba(40,20,60,.06)] transition group-active:scale-95">
+            <span className="grid size-[52px] place-items-center rounded-[15px] bg-surface text-magenta-500 shadow-[0_1px_2px_rgba(40,20,60,.06)] transition group-active:scale-95">
               <Icon size={24} strokeWidth={1.8} />
-              {count ? (
-                <span className="absolute -top-1.5 -right-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-background bg-magenta-500 px-1 text-[10px] font-bold text-white">
-                  {count}
-                </span>
-              ) : null}
             </span>
             {label}
           </Link>

@@ -256,16 +256,6 @@ html.booting .screen>*{visibility:hidden}
 .bi-dots span{font-size:11px;font-weight:700;padding:2px 6px;border-radius:7px;background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--ink)}
 .apps{display:flex;gap:4px;margin-top:8px;position:relative}
 .apps i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:800;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)}
-.bacts{display:grid;gap:8px}
-.bact{display:flex;align-items:center;gap:8px;padding:0 8px 0 10px;border-radius:16px;text-align:left;position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 24%,var(--card)),color-mix(in srgb,var(--c2) 12%,var(--card)));border:1px solid color-mix(in srgb,var(--c1) 50%,transparent);transition:transform .15s}
-.bact:active{transform:scale(.97)}
-.ba-ic{font-size:18px;flex:none}
-.ba-l small{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.ba-l b{font-size:12.5px;white-space:nowrap}
-.ba-n{position:absolute;top:-6px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--c1);color:#fff;font-size:10px;font-weight:800;font-style:normal;display:grid;place-items:center;padding:0 5px;border:2px solid var(--screen)}
-.ba-n:empty{display:none}
-.bact.on{box-shadow:0 0 0 2px var(--c1),0 8px 18px -10px var(--c1)}
-.bact.on small{color:var(--c1)}
 
 /* neon banner, after the 5G Mode cards */
 .bnr{position:relative;height:92px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(70% 100% at 50% 130%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),linear-gradient(160deg,#0b0a1d,#1a1338)}
@@ -427,9 +417,9 @@ body{-webkit-font-smoothing:antialiased}
 .h-status{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:700;background:#fff}
 .h-top{background:#fff;display:flex;align-items:center;gap:10px;padding:4px 14px 14px 18px;flex:none}
 .h-logo{width:38px;height:38px;border-radius:50%;background:#7a1268;display:grid;place-items:center;color:#fff;flex:none}
-.h-acc b{font-size:19px;font-weight:700;display:flex;align-items:center;gap:6px;line-height:1.1}
-.h-acc small{display:flex;align-items:center;gap:5px;font-size:12px;color:#6b6874;font-weight:600;margin-top:2px}
-.h-acc small::before{content:"";width:8px;height:8px;border-radius:50%;background:#3cc56b}
+/* greeting: the signed-in tester's first name (Nadeesha in presentation mode) */
+.h-acc{min-width:0}
+.h-acc b{display:block;font-size:19px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-bell{margin-left:auto;position:relative;width:42px;height:42px;display:grid;place-items:center;color:#55525c}
 .h-bell::after{content:"";position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:#e1195b;border:1.5px solid #fff}
 .h-body{flex:1;overflow-y:auto;padding:16px 0 22px;scrollbar-width:none}
@@ -442,7 +432,6 @@ body{-webkit-font-smoothing:antialiased}
 .h-ic svg{width:28px;height:28px}
 .h-pay{background:linear-gradient(135deg,#7a1268,#e1195b);color:#fff;font-weight:800;font-size:19px;font-style:italic;letter-spacing:-.02em}
 .h-new{position:absolute;top:-8px;right:-2px;background:#ffd400;color:#3a2a00;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:6px;z-index:1}
-.h-dot{position:absolute;top:-3px;right:4px;width:8px;height:8px;border-radius:50%;background:#e1195b;z-index:1}
 .h-tile.boost{font-weight:700;color:#7a1268}
 .h-tile.boost .h-ic{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(255,196,61,.45),transparent 70%),linear-gradient(140deg,#4a1240,#8f2a7d 60%,#e1195b);box-shadow:0 8px 18px -8px #8f2a7d;animation:hglow 2.6s ease-in-out infinite}
 .h-tile.boost .h-ic .coin{width:38px;height:38px;filter:drop-shadow(0 0 8px rgba(255,200,60,.65))}
@@ -522,11 +511,6 @@ h2{font-weight:600;letter-spacing:0}
 .bi-bar{background:rgba(255,255,255,.28)}
 .bi-bar i{background:#fff}
 .bi-dots span{background:color-mix(in srgb,var(--c1) 12%,#fff)}
-.bact{background:#fff;border:0;border-radius:14px;box-shadow:var(--shadow)}
-.ba-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:color-mix(in srgb,var(--c1) 14%,#fff)}
-.ba-l small{color:var(--c1)}
-.ba-n{border-color:#fff}
-.bact.on{box-shadow:0 0 0 2px var(--c1),var(--shadow)}
 
 /* banner = MyDialog promo card: brand gradient, white caps, triangle motif */
 .bnr{background:var(--tri) right -16px center/140px no-repeat,var(--tri) left -40px top -50px/120px no-repeat,linear-gradient(120deg,var(--c2),var(--c1));gap:7px}
@@ -819,6 +803,16 @@ h2{font-weight:600;letter-spacing:0}
 .promo-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px!important}
 .promo-h b{font-size:15px}
 .promo-h .sub{font-size:11.5px}
+/* 5G Boosters home: the status card spans the width, one button under it, two shortcuts, the deals line under its title */
+#v-home .bz{grid-template-columns:1fr;gap:10px}
+#v-home .bind.none{min-height:0}
+#v-home .bind.none .bi-ready{margin-top:14px}
+#v-home .bind.on:not(.multi){min-height:150px}
+.bz-go{margin-top:0}
+#v-home .qlinks{display:flex;justify-content:space-around}
+#v-home .qlinks button{width:96px}
+.promo-h{display:block!important}
+.promo-h .sub{display:block;margin-top:2px}
 .promos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -18px 0!important;padding:2px 18px 8px;scroll-padding:0 18px;scrollbar-width:none}
 .promos::-webkit-scrollbar{display:none}
 .promo{flex:none;width:86%;min-height:164px;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:18px;padding:14px 16px;color:#fff;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--tri) right -30px bottom -40px/170px no-repeat,var(--tri) left -50px top -60px/130px no-repeat,radial-gradient(90% 70% at 100% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(125deg,var(--c2),var(--c1));box-shadow:0 12px 24px -14px var(--c2);transition:transform .15s}
@@ -1001,7 +995,6 @@ h2{font-weight:600;letter-spacing:0}
 .gf-thx:disabled{opacity:.6}
 .gift-ask{flex-wrap:wrap;row-gap:12px;margin-top:14px}
 /* ================= 4G phones, notifications, free-booster prompts ================= */
-.bact.locked small{color:#9a93a0!important;filter:grayscale(1)} /* only the 5G-phone label goes grey */
 .inv-go.locked{background:#d9d3dc!important;color:#6f6577!important}
 .no5g-note{display:flex;gap:10px;align-items:flex-start;margin-top:10px!important;padding:10px 12px;border-radius:14px;background:#fff6e8;box-shadow:inset 0 0 0 1px #f8d9a8;font-size:12.5px;color:var(--muted);line-height:1.4}
 .no5g-note[hidden]{display:none}
@@ -1205,7 +1198,7 @@ html.real .status{display:none}
     <div class="host" id="host">
       <div class="h-top">
         <div class="h-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
-        <div class="h-acc"><b>Personal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></b><small>Connected</small></div>
+        <div class="h-acc"><b id="hHi">Hi, Nadeesha</b></div>
         <button class="curr sp-chip" data-wallet aria-label="Star Points balance"><span class="coin"></span><b class="balv">168</b></button>
         <button class="h-bell" id="hBell" aria-label="Notifications"><em class="h-bell-n" id="hBellN" hidden></em><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 20a2 2 0 0 0 4 0"/></svg></button>
       </div>
@@ -1214,7 +1207,7 @@ html.real .status{display:none}
           <button class="h-tile" data-hx="Reload / bill"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 15V8M9 11l3-3 3 3"/></svg></span>Reload/bill</button>
           <button class="h-tile" data-hx="Buy connection"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy connection</button>
           <button class="h-tile" data-hx="Dialog Pay"><span class="h-ic h-pay">Pay</span>Dialog Pay</button>
-          <button class="h-tile" data-hx="MyOffers"><span class="h-dot"></span><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/><circle cx="9.7" cy="9.7" r=".9" fill="currentColor"/><circle cx="14.3" cy="14.3" r=".9" fill="currentColor"/></svg></span>MyOffers</button>
+          <button class="h-tile" data-hx="MyOffers"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/><circle cx="9.7" cy="9.7" r=".9" fill="currentColor"/><circle cx="14.3" cy="14.3" r=".9" fill="currentColor"/></svg></span>MyOffers</button>
           <button class="h-tile boost" id="hBoost" aria-label="Open 5G Boosters"><span class="h-new" id="hBoostTag">New</span><span class="h-ic"><svg viewBox="0 0 24 24" fill="#ffc93c"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>5G Boosters</button>
           <button class="h-tile boost" id="hAirFibre" aria-label="Open Air Fibre"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.2 14.2a4 4 0 0 1 5.6 0M10.8 16.3a1.6 1.6 0 0 1 2.4 0"/></svg></span>Air Fibre</button>
           <button class="h-tile" id="hGames" aria-label="Open Games"><em class="h-earn" id="hGamesBadge" hidden></em><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 4a2.3 2.3 0 0 1-4 1.1L14.8 16H9.2l-1.6 1.6a2.3 2.3 0 0 1-4-1.1l-.6-4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></span>Games</button>
@@ -1246,17 +1239,15 @@ html.real .status{display:none}
         <button class="claim-bnr" id="claimBnr" data-go="rewards" hidden></button>
         <div class="no5g-note" id="no5gNote" hidden><span>📵</span><span><b>Your phone is 4G only</b>You can still claim, buy and gift boosters. They switch on with a 5G phone.</span></div>
 
-        <!-- booster status + one activate button per booster -->
+        <!-- booster status, full width, and one button into My Boosters (its tabs pick the type) -->
         <div class="bz">
           <div class="bind none" id="bind" role="status" aria-live="polite"></div>
-          <div class="bacts" id="bacts"></div>
+          <button class="btn bz-go" id="bzGo"></button>
         </div>
 
         <div class="qlinks">
-          <button data-go="boost"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>My Boosters</button>
           <button data-go="shop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy Boosters</button>
           <button data-go="rewards"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5S10.8 4 8.3 4a2.2 2.2 0 0 0 0 4.5H12M12 8.5S13.2 4 15.7 4a2.2 2.2 0 0 1 0 4.5H12"/></svg><em class="ql-badge" id="rwBadge" hidden></em></span>Rewards</button>
-          <button data-go="community"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.8"/></svg></span>Community</button>
         </div>
 
         <!-- gift a friend: tap someone to send a booster; See all opens Community -->
@@ -1582,13 +1573,14 @@ html.real .status{display:none}
   // ---- home: status card + one Activate button per booster.
   // Scroll, Clutch and Binge cover different apps, so they can run at once; the card then combines them.
   const running=()=>Object.keys(BT).filter(k=>S.act[k]);
+  const dots=()=>`<div class="bi-dots">${Object.keys(BT).filter(k=>count(k)).map(k=>`<span style="${tc(k)}">${BT[k].ic} ${count(k)} ${BT[k].short}</span>`).join('')}</div>`;
   function renderInd(){
     const el=$('#bind'),on=running();
     if(!on.length){
       el.className='bind none';el.style.cssText='';delete el.dataset.lane;
       el.innerHTML=S.has5G?`<div class="bi-lbl">No booster active</div><div class="bi-4g">4G<small>standard</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">Busy cells may buffer</div>
-        <div class="bi-ready"><b>${count()} boosters</b> ready to use`:`<div class="bi-lbl">4G phone</div><div class="bi-4g">4G<small>only</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">5G boosters need a 5G phone</div>
-        <div class="bi-ready"><b>${count()} boosters</b> saved for 5G<div class="bi-dots">${Object.keys(BT).map(k=>`<span style="${tc(k)}">${BT[k].ic} ${count(k)}</span>`).join('')}</div></div>`;
+        <div class="bi-ready"><b>${count()} boosters</b> ready to use${dots()}</div>`:`<div class="bi-lbl">4G phone</div><div class="bi-4g">4G<small>only</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">5G boosters need a 5G phone</div>
+        <div class="bi-ready"><b>${count()} boosters</b> saved for 5G${dots()}</div>`;
       return;
     }
     if(on.length===1){
@@ -1616,9 +1608,16 @@ html.real .status{display:none}
       q('mbt').forEach(e=>e.textContent=mbTxt(a.mbTotal));
     }
   }
-  function renderActs(){
-    $('#bacts').innerHTML=Object.keys(BT).map(k=>{const on=!!S.act[k];return `<button class="bact${on?' on':''}${S.has5G?'':' locked'}" data-boost="${k}" style="${tc(k)}"><span class="ba-ic">${BT[k].ic}</span><span class="ba-l"><small>${on?'Active now':S.has5G?'Activate':'🔒 5G phone'}</small><b>${BT[k].name}</b></span><em class="ba-n">${count(k)||''}</em></button>`}).join('');
+  // one button under the card: it opens My Boosters on the type you'd most likely want, and the tabs there do the rest
+  function goTarget(){
+    const on=running(),idle=Object.keys(BT).filter(k=>!S.act[k]&&count(k));
+    if(!count())return {t:S.bt,to:'buy',l:'Get a booster'};
+    if(!S.has5G)return {t:S.bt,l:'See my boosters'};
+    if(!on.length){const s1=S.inv.slice().sort((a,b)=>a.exp-b.exp)[0];return {t:s1.type,l:'Activate a booster'}}
+    return idle.length?{t:idle[0],l:'Activate another booster'}:{t:on[0],l:'See my boosters'};
   }
+  function renderActs(){$('#bzGo').textContent=goTarget().l}
+  $('#bzGo').onclick=()=>{const g=goTarget();openBoost(g.t,g.to)};
   // tapping the card (or one of its rows) opens that booster's page
   $('#bind').onclick=e=>{const l=e.target.closest('[data-lane]');openBoost(l?l.dataset.lane:(running()[0]||S.bt))};
 
@@ -2429,6 +2428,7 @@ html.real .status{display:none}
 
   function applyState(st,animate=true){
     REAL.st=st;ME.nic=st.profile.id;ME.msisdn=st.profile.msisdn||ME.msisdn;
+    const first=(st.profile.name||'').trim().split(/\s+/)[0];$('#hHi').textContent=first?'Hi, '+first:'Hi there';
     applyTrial(st);
     // boosters: the server's, plus any local-only ones (Match Day freebies)
     const local=S.inv.filter(i=>!i.sid);
@@ -2536,7 +2536,7 @@ html.real .status{display:none}
       ...gifts.map(g=>row(`data-ngift="${g.id}"`,'🎁',`${g.name} sent you a ${BT[g.type].name}`,`${TIERS[g.tier].label} + ${TIERS[g.tier].data} · it's in My Boosters`,agoTxt(daysAgo(g.at)),!S.seen['g:'+g.id],tc(g.type))),
       ...low.map(m=>`<div class="nt nt-low"><span class="nt-ic">📉</span><span class="nt-m"><b>${escH(m.name)} is running low</b><small>${m.left} GB of Air Fibre data left. Give more pool data, or a 5G booster for the apps they use.</small>
         <span class="nt-acts"><button class="btn ghost" data-afn="/allocate">Give data</button><button class="btn" data-glow="${escH(m.memberId)}" data-gname="${escH(m.name)}">🎁 Gift a booster</button></span></span></div>`),
-      ...af.filter(n=>!low.length||!/running low|used all/.test(n.title)).map(n=>row(`data-afn="${escH(n.href||'/notifications')}"`,AF_IC[n.tone]||'🏠',n.title,n.body?`Air Fibre · ${n.body}`:'Air Fibre',n.when,!S.seen['af:'+n.id])),
+      ...af.filter(n=>!low.length||!/running low|used all/.test(n.title)).map(n=>row(`data-afn="${escH(n.href||'/airfibre')}"`,AF_IC[n.tone]||'🏠',n.title,n.body?`Air Fibre · ${n.body}`:'Air Fibre',n.when,!S.seen['af:'+n.id])),
       ...list.map(r=>{const x=noteOf(r);return row(`data-nt="${r.id}"`,x.ic,x.h,x.s,x.t,!S.seen[r.id],tc(r.t))})
     ].join('');
     sheet(`<h3>Notifications</h3>${S.has5G?'':'<p class="n5-warn" style="margin-top:6px">📵 Your phone is 4G only. Claim these now and keep them for a 5G phone.</p>'}

@@ -1100,8 +1100,8 @@ html.real .status,html.solo .status{display:none}
 .h-banners{scroll-padding:0 16px}
 .h-ban{border-radius:16px}
 .h-ban b,.h-ban-c{color:var(--gold)}.h-ban-c{color:#4a1240;background:var(--gold)}
-/* home toast: just above the bottom bar, beside the DIA button */
-.h-toast{bottom:20px;right:84px;z-index:4}
+/* home toast: just above the DIA bar (the bar spans the width on the home, so beside it would hide the toast) */
+.h-toast{bottom:84px;right:16px;z-index:6}
 /* language switch: a small pill in the app bar, for the mini programs it applies to */
 /* buttons: one primary (crimson), one secondary (soft plum) */
 .buy-cta,.shopc-cta{background:var(--crimson)!important;color:#fff!important}
@@ -1221,6 +1221,30 @@ html.real .status,html.solo .status{display:none}
 .pay-face.ok svg{color:var(--good)}
 /* receipt + habit */
 .pay-ok{text-align:center;padding-top:20px}
+/* boost summary: the outcome first, then how much better than usual, then the details */
+.bd-pop{position:absolute;inset:0;z-index:13;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:rgba(8,6,24,.55);opacity:0;transition:opacity .25s}
+.bd-pop[hidden]{display:none}.bd-pop.show{opacity:1}
+.bd-card{width:100%;max-height:100%;overflow-y:auto;background:var(--screen);border-radius:26px;padding:10px 10px 12px;box-shadow:0 24px 50px -16px rgba(20,8,24,.55);transform:scale(.92) translateY(12px);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.bd-pop.show .bd-card{transform:none}
+.bd-hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 20px;color:#fff;background:var(--tri) right -30px top -30px/150px no-repeat,linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 14px 30px -14px var(--c2)}
+.bd-k{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:99px}
+.bd-hero h2{font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.bd-hero p{font-size:13px;opacity:.88;margin-top:8px;line-height:1.45}
+.bd-hero .bd-ic{position:absolute;right:18px;bottom:14px;font-size:38px;opacity:.9;animation:payPop .6s cubic-bezier(.2,1.6,.4,1)}
+.bd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.bd-tiles>div{background:var(--card);border-radius:16px;padding:12px 10px;box-shadow:var(--shadow)}
+.bd-tiles b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--c2)}
+.bd-tiles small{display:block;font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.bd-best{display:flex;gap:12px;align-items:center;margin-top:12px;background:var(--card);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);font-size:13px;line-height:1.4}
+.bd-best .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;background:color-mix(in srgb,var(--c1) 14%,#fff)}
+.bd-best small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bd-best b{color:var(--c2)}
+.bd-acts{display:grid;gap:8px;margin-top:14px}
+.bd-acts .btn{grid-column:1/-1;margin-top:0}
+.bd-acts .ghost{grid-column:1/-1;padding:13px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:14px;color:var(--ink)}
+.bd-last{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:11px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:12.5px;line-height:1.35}
+.bd-last b{display:block;font-size:13px}
+.bd-last .go{margin-left:auto;color:var(--muted);font-size:18px}
 .pay-ok .tick{width:76px;height:76px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--good-soft);color:var(--good);animation:payPop .5s cubic-bezier(.2,1.6,.4,1)}
 .pay-ok .tick svg{width:40px;height:40px}
 @keyframes payPop{from{transform:scale(.3);opacity:0}}
@@ -1404,6 +1428,7 @@ html.real .status,html.solo .status{display:none}
 .gd-acts{display:flex;align-items:center;gap:10px;margin-top:14px}
 .gd-acts .gd-go{flex:1;padding:11px 14px;border-radius:12px;background:var(--crimson);color:#fff;font-weight:700;font-size:14px}
 .gd-tap{flex:1;font-size:12.5px;font-weight:700;color:var(--plum)}
+.gd-more{justify-content:center;gap:28px;margin-top:6px}
 .gd-x{font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 4px}
 .gd-x:hover{color:var(--crimson)}
 .gd-back{font-size:12.5px;font-weight:700;color:var(--plum);padding:8px 10px 8px 4px;margin-right:-4px;flex:none}
@@ -1464,7 +1489,7 @@ html.real .status,html.solo .status{display:none}
     <p class="real-note" id="realNote" hidden>Signed in as <b></b>. Star Points here are test points, and nothing is charged.</p>
     <div class="prev" id="prev">
       <span>Preview states</span>
-      <div><b>Booster</b><button data-pv="none" class="on">None</button><button data-pv="run">Running</button><button data-pv="end">Ending soon</button><button data-pv="many">Used a lot</button></div>
+      <div><b>Booster</b><button data-pv="none" class="on">None</button><button data-pv="run">Running</button><button data-pv="end">Ending soon</button><button data-pv="many">Used a lot</button><button data-pv="done">Just ended</button><button data-pv="quiet">Ended, barely used</button></div>
       <div><b>Puzzles</b><button data-pz="live" class="on">Live</button><button data-pz="0">To do</button><button data-pz="3">Done</button></div>
       <div><b>Points</b><button data-sp="normal" class="on">Default</button><button data-sp="low">Below 100</button><button data-sp="near">Near cap</button><button data-sp="cap">Cap hit</button></div>
       <div><b>Phone</b><button data-ph="5g" class="on">5G phone</button><button data-ph="4g">4G phone</button></div>
@@ -1504,6 +1529,8 @@ html.real .status,html.solo .status{display:none}
       </div>
     </div>
     <div class="splash" id="splash" hidden><span class="coin sp-coin"></span><div class="sp-name">5G BOOSTERS</div><div class="sp-line">Earn it.<br>Boost it.<br>Share it.</div><div class="sp-sub">Earn it · Spend it · Share it · Save it</div><div class="sp-tap">Tap to start</div></div>
+    <!-- BOOST SUMMARY: a popup when a booster ends -->
+    <div class="bd-pop" id="bdPop" hidden><div class="bd-card" role="dialog" aria-modal="true" aria-labelledby="bdHead" id="bdBody"></div></div>
     <div class="sheet" id="sheet" hidden><div class="sh-bg" id="shBg"></div><div class="sh-p" role="dialog" aria-modal="true"><div class="sh-grab"></div><div id="shBody"></div><div class="sh-acts" id="shActs"></div></div></div>
     <div class="stack" id="stack">
     <!-- MyDialog host home: the 5G Boosters mini program opens from the "5G Boosters" tile -->
@@ -1668,11 +1695,11 @@ html.real .status,html.solo .status{display:none}
           <small>Your limit</small><h2 id="payActLim">Rs. 25,000</h2><div class="pw-bot"><span>•••• 2041</span><span>by Dialog Finance PLC</span></div></div>
         <div class="pay-perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>0% interest</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>3 payments</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No documents</div></div>
         <div class="pay-lbl">Repay by</div>
-        <div id="payRepay">
+        <div class="pay-consent"><div id="payRepay">
           <button class="pay-opt on" data-repay="auto"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span>JustPay auto-debit<small>From your bank</small></span><i></i></button>
           <button class="pay-opt" data-repay="cash"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><span>Cash at a Dialog shop<small>Pay at the counter</small></span><i></i></button>
         </div>
-        <label class="pay-agree"><input type="checkbox" id="payAgree"><span>I agree to the Dialog Finance terms.</span></label>
+        <label class="pay-agree"><input type="checkbox" id="payAgree"><span>I agree to the Dialog Finance terms.</span></label></div>
         <div class="pay-cta"><button class="btn" id="payActivate" disabled>Turn on</button></div>
       </section>
       <section class="view" id="v-payscan">
@@ -1914,7 +1941,7 @@ html.real .status,html.solo .status{display:none}
   const durTxt=ms=>{const m=Math.round(ms/60e3);return m>=60?`${+(m/60).toFixed(1)} hour${m===60?'':'s'}`:`${m} min`};
   const expTxt=ms=>{const d=Math.floor(ms/DAY);return d>=1?`${d} day${d>1?'s':''}`:`${Math.max(1,Math.floor(ms/HR))} hr`};
   const appDots=t=>BT[t].apps.map(a=>`<i title="${a[0]}" style="background:${a[1]}">${a[2]}</i>`).join('');
-  const banner=t=>`<div class="bnr" style="${tc(t)}"><div class="bnr-t"><span>5G</span><em>${BT[t].word}</em><span>BOOST</span></div><div class="bnr-s">${t==='boost'?'Full 5G speed for gaming, social media or streaming':`Full 5G speed on ${BT[t].cat.toLowerCase()} apps`}</div></div>`;
+  const banner=t=>`<div class="bnr" style="${tc(t)}"><div class="bnr-t"><span>5G</span><em>${t==='boost'?'BOOSTERS':BT[t].word}</em>${t==='boost'?'':'<span>BOOST</span>'}</div><div class="bnr-s">${t==='boost'?'Full 5G speed for gaming, social media or streaming':`Full 5G speed on ${BT[t].cat.toLowerCase()} apps`}</div></div>`;
   const tile=(t,tier)=>`<div class="inv-tile" style="${tc(t)}"><b>${TIERS[tier].label}</b></div>`;
   const count=t=>S.inv.filter(i=>!t||i.type===t).length;
   // identical boosters (same type, size, source, expiry) stack as ×N, soonest expiry first
@@ -1972,7 +1999,7 @@ html.real .status,html.solo .status{display:none}
   // ---- booster screen
   // My Boosters = what you own; Buy Boosters = the shop.
   // to: 'buy' opens the shop, 'points' also slides its row to the Star Points option.
-  $('#bstPush').onclick=openExtend;
+  $('#bstPush').onclick=()=>S.pushAct==='summary'?openSummary():openExtend();
   // 4G Home Broadband customers: SpotFinder's upgrade flow (checks 5G at their address and plans the router)
   $('#hUpgrade').onclick=()=>openAF('spot',false,'/spot?flow=upgrade');
   function openBoost(t,to){
@@ -1990,7 +2017,7 @@ html.real .status,html.solo .status{display:none}
     $('#v-boost').style.cssText=tc(t);
     const stat=on.length?on.map(k=>`<div class="bh-stat on" style="${tc(k)}"><span>${BT[k].ic}</span><b data-k="time" data-t="${k}"></b><span>left</span><div class="bi-bar"><i data-k="bar" data-t="${k}"></i></div></div>`).join('')
       :S.has5G?`<div class="bh-stat">⚪&nbsp;Not active. You're on standard 5G.</div>`:`<div class="bh-stat">📵&nbsp;Your phone is 4G only. Boosters stay in your inventory and switch on with a 5G phone.</div>`;
-    $('#bhero').innerHTML=banner(t)+`<div class="bh-b"><div class="bh-apps">${on.length?`<b>${on.map(k=>BT[k].name).join(' and ')}</b> on: full 5G speed, with no data cap. Activating another of the same kind adds its time.`:'<b>One booster for each kind of app</b>: gaming, social media or streaming. Full 5G speed with no data cap, for the time on the booster.'}</div>${stat}</div>`;
+    $('#bhero').innerHTML=banner(t)+`<div class="bh-b">${!on.length&&S.lastBoost?`<button class="bd-last" data-bdlast style="${tc(S.lastBoost.t)}"><span class="run-ic">${BT[S.lastBoost.t].ic}</span><span><b>Your last boost</b>See what your ${BT[S.lastBoost.t].name} did</span><span class="go">›</span></button>`:''}<div class="bh-apps">${on.length?`<b>${on.map(k=>BT[k].name).join(' and ')}</b> on: full 5G speed, with no data cap. Activating another of the same kind adds its time.`:'<b>One booster for each kind of app</b>: gaming, social media or streaming. Full 5G speed with no data cap, for the time on the booster.'}</div>${stat}</div>`;
     $('#invCount').textContent=`${count()} booster${count()===1?'':'s'}`;
     $('#inv').innerHTML=TYPES.map(k=>{const B=BT[k],gs=groups(k),a=S.act[k];
       return `<div class="inv-sec" id="inv-${k}" style="${tc(k)}"><div class="shop-h"><span class="run-ic">${B.ic}</span><div><b>${B.name}${a?' <span class="inv-on">On</span>':''}</b><small>${B.cat} · ${appNames(k)}</small></div><span class="inv-n">${gs.reduce((n,g)=>n+g.ids.length,0)}</span></div>
@@ -2120,8 +2147,65 @@ html.real .status,html.solo .status{display:none}
   function extPush(){
     const k=endingSoonest(),a=k&&S.act[k];if(!a)return;
     $('#bstPushTxt').innerHTML=`Your ${BT[k].name} ends in ${Math.max(1,Math.ceil((a.end-Date.now())/60e3))} min. <b>Add 3 hours for Rs ${EXT.price}</b> (usually Rs ${EXT.was}).`;
-    const n=$('#bstPush');n.classList.add('show');clearTimeout(S.extT);S.extT=setTimeout(()=>n.classList.remove('show'),8000);
+    S.pushAct='extend';const n=$('#bstPush');n.classList.add('show');clearTimeout(S.extT);S.extT=setTimeout(()=>n.classList.remove('show'),8000);
   }
+  // ---- Boost summary: when a booster ends, show what it made possible. People remember how something ends, so the
+  // end shows the difference: outcomes in the words of the booster's type, compared with the user's own usual speed,
+  // never against a made-up slow line. No data used or average speed: they read like a bill. A barely used boost gets a
+  // gentle note instead of a celebration. Prototype: the numbers are simulated from the booster's length.
+  const BASE_MBPS=24; // the user's usual 4G speed here (a real build: measured before the boost)
+  const hm=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+(m%60)+' min':''}`:`${m} min`;
+  function boostStats(a,quiet){
+    let sd=Math.abs(Math.floor(a.end/1000))%2147483646+1;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+    const t=a.type,dur=Math.max(1,Math.round(a.dur/60e3)),used=Math.max(1,Math.round(dur*(quiet?.05:.6+r()*.25)));
+    const avg=Math.round(150+r()*70),top=Math.round(avg*(1.5+r()*.3)),fast=Math.max(2,Math.round(avg/BASE_MBPS));
+    const app=BT[t].apps[Math.floor(r()*2)][0],at=new Date(a.end-a.dur+(.3+r()*.5)*a.dur).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();
+    return {t,dur,used,top,fast,app,at,quiet:!!quiet||used<Math.max(5,dur*.1),r};
+  }
+  function boostSummaryHTML(x){
+    const b=BT[x.t],T=hm(x.dur);let head,sub,tiles,best;
+    if(x.quiet){
+      head=`A quiet one`;sub=`Your ${T} ${b.name} has ended. You were away for most of it, so it only got ${hm(x.used)} of use.`;
+      tiles='';best=['💡','Next time',`Switch it on right before you ${{binge:'start watching',clutch:'jump into a match',scroll:'start scrolling'}[x.t]}, so every minute counts.`];
+    }else if(x.t==='binge'){
+      const stalls=Math.max(2,Math.round(x.used/15));
+      head=`${hm(x.used)} of HD streaming.<br>Zero buffering.`;
+      tiles=[['HD','the whole time'],['0',`buffering · about ${stalls} on 4G`],[`${x.fast}×`,'faster than your usual 4G']];
+      best=['🚀','Fastest moment',`<b>${x.top} Mbps</b> on ${x.app} at ${x.at}`];
+    }else if(x.t==='clutch'){
+      const games=Math.max(1,Math.round(x.used/20)),ping=14+Math.floor(x.r()*8),usual=56+Math.floor(x.r()*14);
+      head=`${games} match${games>1?'es':''} at ${ping} ms ping.<br>No lag spikes.`;
+      tiles=[[`${ping} ms`,`ping · ${usual} ms usually`],['0',`lag spikes · about ${Math.max(2,Math.round(games*1.5))} on 4G`],[`${x.fast}×`,'faster game downloads']];
+      best=['🏆','Smoothest moment',`<b>${ping-4} ms</b> in ${x.app} at ${x.at}`];
+    }else{
+      const reels=Math.round(x.used*2.6),calls=1+Math.floor(x.r()*3),saved=Math.max(2,Math.round(x.used*.12));
+      head=`${reels} reels and ${calls} HD video call${calls>1?'s':''}.<br>No waiting.`;
+      tiles=[[`${saved} min`,'of loading saved'],['HD','video calls'],[`${x.fast}×`,'faster than your usual 4G']];
+      best=['🚀','Fastest moment',`<b>${x.top} Mbps</b> on ${x.app} at ${x.at}`];
+    }
+    if(!sub)sub=`Your ${T} ${b.name} has ended. Here’s what it did.`;
+    return `<div class="bd-hero"><span class="bd-k">⚡ ${x.quiet?'Boost ended':'Boost successful'}</span><h2 id="bdHead">${head}</h2><p>${sub}</p></div>
+      ${tiles?`<div class="bd-tiles">${tiles.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`:''}
+      <div class="bd-best"><span class="ic">${best[0]}</span><span><small>${best[1]}</small>${best[2]}</span></div>
+      <div class="bd-acts"><button class="btn" data-bd="done">Done</button><button class="ghost" data-bd="again">${b.ic} Boost again</button></div>`;
+  }
+  // a popup over whatever is on screen, with a grey layer behind; Done (or Boost again) closes it
+  function openSummary(x){
+    x=x||S.lastBoost;if(!x)return;$('#bstPush').classList.remove('show');
+    const pop=$('#bdPop'),c=$('#bdBody');c.style.cssText=tc(x.t);c.innerHTML=boostSummaryHTML(x);c.scrollTop=0;
+    pop.hidden=false;pop.offsetHeight;pop.classList.add('show');setTimeout(()=>c.querySelector('[data-bd="done"]').focus({preventScroll:true}),50);
+  }
+  function closeSummary(){const pop=$('#bdPop');pop.classList.remove('show');setTimeout(()=>{if(!pop.classList.contains('show'))pop.hidden=true},260)}
+  // a booster ran out: its summary pops up wherever you are; during the guided flow, a push that opens it instead
+  function boostEnded(a,quiet){
+    const x=boostStats(a,quiet);S.lastBoost=x;
+    if(!(typeof gd!=='undefined'&&gd.on)){openSummary(x);return}
+    $('#bstPushTxt').innerHTML=x.quiet?`Your ${BT[x.t].name} has ended. <b>See your boost</b>`:`Your ${BT[x.t].name} has ended. <b>See what it did ›</b>`;
+    S.pushAct='summary';const n=$('#bstPush');n.classList.add('show');clearTimeout(S.extT);S.extT=setTimeout(()=>n.classList.remove('show'),8000);
+  }
+  $('#bdPop').addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(!b)return;const x=S.lastBoost;closeSummary();
+    if(b.dataset.bd==='again'){if(groups(x.t).length){openBoost(x.t);setTimeout(()=>{const el=$('#inv-'+x.t);if(el)$('#v-boost').scrollTo({top:el.offsetTop-10,behavior:'smooth'})},80)}else openBoost(x.t,'buy')}});
+  document.addEventListener('click',e=>{if(e.target.closest('[data-bdlast]'))openSummary()});
   function openExtend(){
     $('#bstPush').classList.remove('show');
     const k=endingSoonest()||S.bt,a=S.act[k],g=groups(k)[0];
@@ -2300,7 +2384,7 @@ html.real .status,html.solo .status{display:none}
     for(const k of running()){
       const a=S.act[k],left=a.end-Date.now();
       if(left<=5*60e3&&left>0&&!S.extOffered&&S.has5G){S.extOffered=true;extPush()}
-      if(left<=0){delete S.act[k];ended=true;const b=BT[k];toast(`${b.ic} ${b.name} finished. Back on 4G.`)}
+      if(left<=0){delete S.act[k];ended=true;boostEnded(a)}
     }
     if(ended){setNet(running().length>0);renderAll()}else tickInd();
     tickPz();
@@ -3024,6 +3108,9 @@ html.real .status,html.solo .status{display:none}
       else if(t==='run'){S.act={binge:run(38*60+12,3600)};S.extOffered=false}
       else if(t==='end'){S.act={binge:run(4*60+50,3*3600)};S.extOffered=false}
       else if(t==='many'){S.used=3;S.upSeen=true;openUpsell()}
+      else if(t==='done'||t==='quiet'){ // each tap shows the next type: Stream, Play, Scroll
+        const k=t==='quiet'?'binge':TYPES[(S.pvEnd=((S.pvEnd??-1)+1)%3)===0?2:S.pvEnd===1?0:1];delete S.act[k];
+        S.lastBoost=boostStats({type:k,end:Date.now(),dur:3*HR},t==='quiet');openSummary()}
       setNet(running().length>0);renderAll();return}
     b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
     if(b.dataset.pz){S.pzOverride=b.dataset.pz==='live'?null:+b.dataset.pz;renderPz()}
@@ -3337,7 +3424,7 @@ html.real .status,html.solo .status{display:none}
         {t:'#celOk',noBack:true,skip:()=>gd.noClaim,title:'Claimed!',text:'Free, and yours for 7 days. Tap Brilliant.'},
         {t:'#mpBack',skip:()=>gd.noClaim,title:'Back to 5G Boosters',text:'Tap back to see your booster status.'},
         {t:'#bind [data-bgo]',title:'Switch one on',text:'The button counts the boosters you have. Tap it.'},
-        {t:'#inv .inv-go',delay:450,title:'Pick a booster',text:'Boosters are grouped by what they speed up: Play for gaming, Scroll for social media, Stream for streaming. Tap Activate: its time starts now.'},
+        {t:()=>{const b=$('#inv .inv-go');return b&&b.closest('.inv-i')},tap:'.inv-go',delay:450,title:'Pick a booster',text:'Boosters are grouped by what they speed up: Play for gaming, Scroll for social media, Stream for streaming. Tap Activate: its time starts now.'},
         {t:'#bhero .bh-stat',info:true,delay:500,title:'You’re on 5G ⚡',text:'Those apps now get full 5G speed, and the timer counts down. Activating another of the same kind adds its time.'},
         {t:'#mpBack',title:'Back',text:'Head back to the 5G Boosters home.'},
         {t:'#bind [data-go="shop"]',title:'Buy boosters',text:'Buy more whenever you need them. Tap Buy boosters.'},
@@ -3374,8 +3461,8 @@ html.real .status,html.solo .status{display:none}
       start(){Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,PAY0);paySave();payTile();renderPay();document.querySelectorAll('#payPitch .step').forEach(x=>x.classList.remove('done'))},
       steps:[
         {before(){payPush();clearTimeout(payPushT)},t:'#payPush',delay:500,title:'An offer at the right moment',text:'Nadeesha’s 7 years with Dialog unlocked a Rs 25,000 Buy Now Pay Later limit. Tap the notification.'},
-        {t:'#v-payact .pay-agree',delay:500,title:'One consent',text:'Agree once. No forms or documents: Dialog already knows its customer. Tap to agree.'},
-        {t:'#payActivate',title:'Turn it on',text:'Repay by auto-debit (picked for you) or cash at a Dialog shop. Tap Turn on.'},
+        {before(){$('#payAgree').checked=false;$('#payActivate').disabled=true},t:'#v-payact .pay-consent',tap:'.pay-agree',delay:500,title:'One consent',text:'Repay by auto-debit (picked for you) or cash at a Dialog shop, and agree once. No forms or documents: Dialog already knows its customer. Tap to agree.'},
+        {t:'#payActivate',title:'Turn it on',text:'That’s all it takes. Tap Turn on.'},
         {t:'#payHome [data-pay="scan"]',delay:500,title:'Shop with it',text:'At a partner shop, tap Scan & pay.'},
         {t:'#payFrame',wait:true,noBack:true,until:()=>S.view==='paysplit',title:'1-tap Quick Scan',text:'The camera finds the shop’s LankaQR by itself…'},
         {t:'#paySplitBody',info:true,delay:450,title:'Pay in 3, at 0%',text:'Rs 12,000 becomes 3 × Rs 4,000 with no interest: one today, then monthly.'},
@@ -3404,6 +3491,13 @@ html.real .status,html.solo .status{display:none}
     if(doc===document)return true;
     const R=gRect(el),top=document.elementsFromPoint(R.left+R.width/2,R.top+Math.min(R.height/2,24)).find(n=>!gEl.contains(n));
     return top===afFrame;
+  }
+  // cut off by the page that scrolls it (or the window): only part of it shows
+  function gCut(el){
+    const r=el.getBoundingClientRect(),doc=el.ownerDocument,win=doc.defaultView;
+    for(let p=el.parentElement;p&&p!==doc.body;p=p.parentElement){
+      if(/auto|scroll/.test(win.getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight){const q=p.getBoundingClientRect();return r.top<q.top-1||r.bottom>q.bottom+1}}
+    return r.top<0||r.bottom>win.innerHeight;
   }
   function gFind(s){
     const el=s.f?inFrame(s.f):typeof s.t==='function'?s.t():s.t?$(s.t):null;
@@ -3439,7 +3533,7 @@ html.real .status,html.solo .status{display:none}
     gTip.classList.remove('wide');
     gBody.innerHTML=`<div class="gd-k">${P_.name}<span>${k} of ${n}</span></div><div class="gd-bar"><i style="width:${Math.round(k/n*100)}%"></i></div>
       <h4>${s.title}</h4><p>${txt}</p>
-      <div class="gd-acts">${gBackTo()!=null?'<button class="gd-back" data-g="back" aria-label="Back to the previous step">‹ Back</button>':''}${info?'<button class="gd-go" data-g="next">Next</button>':s.wait?'<span class="gd-tap">One moment…</span>':'<span class="gd-tap">👆 Tap the highlighted spot</span>'}${gd.lost?'<button class="gd-skip" data-g="next">Skip step</button>':''}<button class="gd-x" data-g="exit">Exit guided flow</button></div>`;
+      <div class="gd-acts">${gBackTo()!=null?'<button class="gd-back" data-g="back" aria-label="Back to the previous step">‹ Back</button>':''}${info?'<button class="gd-go" data-g="next">Next</button>':s.wait?'<span class="gd-tap">One moment…</span>':'<span class="gd-tap"></span>'}${gd.lost?'<button class="gd-skip" data-g="next">Skip step</button>':''}<button class="gd-x" data-g="exit">Exit guided flow</button></div>`;
     gd.html=info+'|'+gd.lost+'|'+txt;
   }
   function gLoop(){
@@ -3456,6 +3550,7 @@ html.real .status,html.solo .status{display:none}
         if(R.top<sc.top+60||R.top+R.height>sc.bottom-70){gd.scrolled=true;el.scrollIntoView({block:'center',behavior:'smooth'})}}}
       el=null;
     }
+    if(el&&!gd.scrolled&&gCut(el)){gd.scrolled=true;el.scrollIntoView({block:'center',behavior:'smooth'})}
     gd.el=el;
     // came back to a step whose spot has gone (e.g. a sheet that closed): show its card in the middle, with Next
     // SpotFinder keeps its steps on one page: press its own Back once to reach the step's screen
@@ -3556,8 +3651,8 @@ html.real .status,html.solo .status{display:none}
     const k=gd.p,g=GP[k];gd.done[k]=true;gd.atEnd=true;
     const nx=GORDER.find(x=>!gd.done[x]);
     gCard(`<div class="gd-end">🎉</div><h4 style="margin-top:10px;font-size:20px">${g.name}: done</h4><p>${g.end}</p>
-      <div class="gd-acts">${nx?`<button class="gd-go" data-g="p:${nx}">Next: ${GP[nx].name} →</button><button class="gd-x" data-g="menu">All pillars</button>`:'<button class="gd-go" data-g="menu">All pillars</button>'}</div>
-      <div class="gd-acts" style="margin-top:4px"><button class="gd-back" data-g="back">‹ Back</button><span class="gd-tap"></span><button class="gd-x" data-g="exit">Exit guided flow</button></div>`);
+      <div class="gd-acts">${nx?`<button class="gd-go" data-g="p:${nx}">Next: ${GP[nx].name} →</button>`:'<button class="gd-go" data-g="menu">All pillars</button>'}</div>
+      <div class="gd-acts gd-more">${nx?'<button class="gd-x" data-g="menu">All pillars</button>':''}<button class="gd-x" data-g="exit">Exit guided flow</button></div>`);
   }
   function guideExit(){
     const btn=document.querySelector('#hNav [data-tab="menu"]');

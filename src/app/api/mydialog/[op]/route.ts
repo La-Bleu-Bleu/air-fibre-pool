@@ -47,7 +47,7 @@ const OPS = {
     body: z.object({ id: z.string().max(40) }),
     args: (b: { id: string }) => ({ p_reward: b.id }),
   },
-  // trial: name for the leaderboard, 5G or 4G phone, intro seen (leave a field out to keep it)
+  // trial: name for the leaderboard, 5G or 4G phone, onboarded, kept for the guided tour to come (leave a field out to keep it)
   prefs: {
     fn: "mydialog_set_prefs",
     body: z.object({ name: z.string().max(40).optional(), phone5g: z.boolean().optional(), onboarded: z.boolean().optional() }),

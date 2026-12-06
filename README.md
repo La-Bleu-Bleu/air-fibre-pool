@@ -43,7 +43,7 @@ Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DE
 | --- | --- | --- |
 | **5G Boosters** | Boosters, Star Points, Rewards, Community, DIA | `public/mydialog/index.html` (static) |
 | **Games** | Daily Puzzles | `public/mydialog/puzzles/` (static, in a frame) |
-| **Air Fibre** | This app's Home, Pool, Ask Dia, Allocate, Household | This Next.js app, in a frame |
+| **Air Fibre** | This app's Home, Pool, Allocate, Household, Alerts | This Next.js app, in a frame |
 | **SpotFinder** | `/spot` | This Next.js app, in a frame |
 
 The static part came from the `dialog-prototype` repo and is described in [docs/mydialog.md](docs/mydialog.md). It's served at **/** by a rewrite to `public/mydialog/index.html` (`next.config.ts`; the proxy still runs first, so signed-out visitors go to `/login`). Old `/mydialog` links redirect to `/`. ESLint skips the static files.
@@ -51,13 +51,13 @@ The static part came from the `dialog-prototype` repo and is described in [docs/
 How Air Fibre fits in:
 - **Only inside MyDialog:** Air Fibre's home is `/airfibre`. Its pages open in MyDialog's frame. Opened on their own (a typed or old link), they go to `/?open=airfibre&path=<page>`, which opens that page inside MyDialog (the script in `src/app/layout.tsx`). Sign-in, `/privacy`, `/admin`, and SpotFinder and the coverage check (public, for the QR code on the box) still open on their own.
 - **Demo mode:** the tiles open `/demo?to=/airfibre` or `/demo?to=/spot`, which keeps demo mode on (and any demo household in progress). **Exit presentation mode** (`POST /demo/exit`) clears it and goes to sign-in.
-- **One look:** Air Fibre uses MyDialog's design (`src/app/globals.css`): plum and crimson, Poppins, white cards with a soft shadow (`card`), crimson uppercase buttons (`btn-primary`, `btn-ghost`), gradient banners with the triangle motif (`bg-banner`). There's no Air Fibre tab bar: its home has 5G Boosters-style shortcuts (Pool, Allocate, Household, Ask Dia, Alerts), MyDialog's top bar carries the page title, and Back steps back. The Air Fibre tile is highlighted like 5G Boosters'.
+- **One look:** one palette across MyDialog, 5G Boosters, Games and Air Fibre: plum `#6d1b5f` (brand), crimson `#e1195b` (actions), orange `#f37021` (warmth), gold `#ffc93c` (highlights), warm neutrals. Booster types stay colour-coded inside it (Scroll pink-crimson, Clutch plum, Binge orange), and so do household members (crimson, orange, orchid, gold, rose; Home is plum). Air Fibre's side is `src/app/globals.css`: Poppins, white cards with a soft shadow (`card`), sentence-case buttons (`btn-primary` crimson, `btn-ghost` soft plum), gradient banners with the triangle motif (`bg-banner`); MyDialog's is the "Harmony pass" block in `public/mydialog/index.html`. There's no Air Fibre tab bar: its home has 5G Boosters-style shortcuts (Pool, Allocate, Household, Alerts), MyDialog's top bar carries the page title (pages don't repeat it), and Back steps back. Star Points show as a gold-to-crimson coin with a star. The Air Fibre tile is highlighted like 5G Boosters'.
 - **Titles:** Air Fibre tells MyDialog which page is showing (`src/components/embed-bridge.tsx`, a `postMessage` to the same site), and MyDialog's top bar shows that page's title.
 - **View as:** the side panel's **Air Fibre** row (Nadeesha, Amma, Malli, Thaththa, Nangi) switches who the demo household is seen as (`POST /demo/viewer`) and reloads the open page.
 - **One persona:** the demo household is Nadeesha's family from 5G Boosters (Amma, Thaththa, Malli, Nangi) with the same numbers, and Nadeesha is 077 123 4567 in both. Member ids still follow the deck (`partner`, `kid1`…). The screenshots in `presentation/` still show the old "Partner / Kid" labels.
 - **Back:** MyDialog's back button goes back through the pages opened in Air Fibre and closes it from the first one. SpotFinder's close and Done close the mini program. Closing unloads it, so SpotFinder's camera and compass switch off.
 - **Reset demo** in the side panel also resets the Air Fibre demo household (`POST /demo/reset`).
-- **Deep links:** `/?open=airfibre` (optionally `&path=/household`) or `?open=spot` (also `boosters` and `games`).
+- **Deep links:** `/?open=airfibre` (optionally `&path=/household`) or `?open=spot` (also `boosters`, `games` and `dia`; `/dia` goes to `?open=dia`).
 - The frame allows camera, location and motion sensors for SpotFinder. Try the real room scan inside MyDialog on a phone over HTTPS.
 
 ### Signed-in testers (real data)
@@ -84,23 +84,25 @@ Signed in, MyDialog and Air Fibre share one person and one household (`supabase/
 
 ### Running the trial
 
-- **First open:** an intro sheet says it's a prototype with test points, asks for a name (shown on leaderboards) and the phone type (4G phones can't switch boosters on), and explains Add to Home Screen, camera and location. **Trial** (the tab on the right edge) sends feedback with a mood and changes those settings later, and has Sign out.
+- **First open:** no intro sheet for now (a guided tour of Air Fibre and 5G Boosters is planned). **Trial** (the tab on the right edge) sends feedback with a mood, sets the tester's name (shown on leaderboards and gifts) and phone type (4G phones can't switch boosters on; 5G by default), and has Sign out.
 - **Events:** the page records when someone opens MyDialog or a mini program (`app_open`, `mini_open`) in `trial_events`; gifts, activations and puzzles are counted from their own tables. Nothing goes to third parties.
-- **Privacy:** `/privacy` says what's kept and that it's deleted when the trial ends. Linked from the intro and the Trial sheet. Open without signing in.
+- **Privacy:** `/privacy` says what's kept and that it's deleted when the trial ends. Linked from the Trial sheet. Open without signing in.
 - **Admin (`/admin`, laptop width):** testers with their activity, the last 14 days, all feedback, CSV exports, campaigns (Star Points or a booster to everyone or one tester), vouchers on the Rewards page (add, change, switch off) and Reset tester. Only numbers in `public.admins` get in; add one in the Supabase SQL editor:
   ```sql
   insert into public.admins (msisdn) values ('94771234567');  -- country code, no + or leading 0 (Malaysia: '60123456789')
   ```
 - **Testers can't** change their own number, read anyone else's rows or write tables directly; every change goes through a function that checks the rules.
 
-## Ask Dia (assistant)
+## DIA (assistant)
 
-**Ask Dia** (a shortcut on the Air Fibre home) is a chat with Dia, Dialog's digital assistant. It runs differently per mode:
+**One DIA for everything:** the round button floating bottom-right on every screen (MyDialog home, 5G Boosters, Air Fibre) opens the same chat, and Back returns to where you were. It hides in DIA itself, Games, SpotFinder and on Air Fibre pages with a save bar (Allocate, Pool editing, setup). It lives in `public/mydialog/index.html` (search "One DIA"):
 
-- **Demo mode: scripted, no AI, no API key.** `src/lib/dia/scripted.ts` recognises common questions and requests (the suggestion chips and close variations: who's running low, how much is left, give someone N GB more, what N GB would cost, switch to N GB, approve/decline a request, ask for more data, renewal date) and answers from the demo household's real numbers. Anything off-topic gets the fixed reply. **Reset chat** at the top of the conversation starts over so you can try the other suggestions; resetting, entering or exiting the demo also clears the chat.
-- **Real mode: switched off for now.** The page says Dia isn't available yet. The Claude-powered version is built (`src/app/api/dia/route.ts`, `claude-opus-5-5`, low effort, server-side refusal fallback) and turns on as soon as `ANTHROPIC_API_KEY` is set on the server (Vercel → Environment Variables, **Sensitive**, never `NEXT_PUBLIC_`).
+- **Booster requests** (switch on a booster, send Amma one, will Netflix buffer, Sinhala and Tamil) are answered in the page, as before.
+- **Air Fibre questions** (who's running low, how much is left, give someone N GB more, what N GB would cost, switch plan, approve or decline a request, ask for more data, renewal) go to `POST /api/dia`:
+  - **Presentation mode: scripted, no AI, no API key.** `src/lib/dia/scripted.ts` answers from the demo household's real numbers.
+  - **Signed in: Claude** (`src/app/api/dia/route.ts`, `claude-opus-5-5`, low effort, server-side refusal fallback), once `ANTHROPIC_API_KEY` is set on the server (Vercel → Environment Variables, **Sensitive**, never `NEXT_PUBLIC_`). Without it, DIA says it isn't switched on yet. Testers with no household are pointed to Air Fibre.
 
-Either way, Dia never changes anything itself: it prepares a **confirm card** (allocations, plan change, request decision, data request), validated against the household by `src/lib/dia/tools.ts`, and the change only happens when the user taps Confirm, through the normal server actions and permission checks. Off-topic requests get `OUT_OF_SCOPE_REPLY` from `src/lib/dia/prompt.ts`.
+DIA never changes anything itself: for Air Fibre it prepares a **confirm card** (allocations, plan change, request decision, data request), validated against the household by `src/lib/dia/tools.ts`. Only **Confirm** applies it, through `POST /api/dia/apply`, which runs the same checks as the Air Fibre screens (`src/lib/household-writes.ts`, shared with the server actions); the open Air Fibre page then reloads to show it. Off-topic requests get `OUT_OF_SCOPE_REPLY` from `src/lib/dia/prompt.ts`. Which half answers is a keyword match (`isAF`); one Claude-powered DIA with booster tools too is still to do.
 
 ## SpotFinder (router placement)
 
@@ -139,7 +141,7 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 
 ```
 src/
-  app/                 Routes: / (MyDialog home, static, see below), /airfibre (Air Fibre home), /build (Pool), /dia, /allocate, /household,
+  app/                 Routes: / (MyDialog home, static, see below), /airfibre (Air Fibre home), /build (Pool), /allocate, /household,
                        /notifications, /spot, /check, /login, /welcome, /demo (open in demo mode, used by MyDialog), /demo/reset, /demo/viewer, /demo/exit,
                        /admin (trial runner, admins only), /privacy, /signout
   components/          UI pieces (pool ring, headers, embed bridge to MyDialog)
@@ -216,7 +218,7 @@ Every push to `main` then deploys automatically.
 - [x] Demo "view as" bar on every screen; members only see the Home and Household tabs
 - [x] Welcome screen: accept an invite, or choose between joining a family's household and starting one
 - [x] Notifications (bell): requests, low data, unallocated GB, invites, request outcomes, renewal
-- [x] Ask Dia: scripted in demo mode; Claude-powered version ready but off until an API key is added
+- [x] One DIA button and chat for boosters and Air Fibre; Air Fibre answers scripted in presentation mode, Claude when signed in (needs an API key)
 - [x] SpotFinder: guided router placement with live GPS, compass and camera, PRD signal engine, ranking, install check; plus a pre-sale address check
 - [x] SpotFinder room scan: on-device brightness + object recognition suggests spots automatically, with one-tap checks
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
@@ -224,8 +226,8 @@ Every push to `main` then deploys automatically.
 - [x] One prototype: MyDialog at /, presentation mode (demo + presenter panel) and functional mode (sign-in), Air Fibre only inside MyDialog and in MyDialog's design
 - [x] MyDialog for signed-in testers: boosters, Star Points, puzzle chests, gifts and vouchers saved in Supabase
 - [x] Journeys between colleagues: gift to household lines, Air Fibre notices in the MyDialog bell, Star Points for Air Fibre plans, real puzzle leaderboards, daily simulated usage
-- [x] Staff trial: intro, phone type, feedback, events, privacy notice, admin page with campaigns, vouchers, reset and CSV exports
-- [ ] One Dia across MyDialog and Air Fibre (Claude-powered, with booster tools)
+- [x] Staff trial: phone type, feedback, events, privacy notice, admin page with campaigns, vouchers, reset and CSV exports
+- [ ] One Claude-powered DIA for both halves (booster tools too, instead of the keyword split)
 - [ ] Error monitoring for the trial
 - [ ] Real phone OTP (SMS provider or Dialog SMS gateway) instead of the fixed 123456 code
 - [ ] Real usage feed from the network (currently simulated)

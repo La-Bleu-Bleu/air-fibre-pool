@@ -25,6 +25,7 @@ export const viewport: Viewport = {
 
 const EMBED_SCRIPT = `try{var p=location.pathname;
 if(self!==top){document.documentElement.dataset.embed='mydialog';if(p==='/login')top.location.replace('/login')}
+else if(p==='/dia')location.replace('/?open=dia')
 else if(!/^\\/(login|privacy|admin|spot|check)(\\/|$)/.test(p))location.replace('/?open=airfibre&path='+encodeURIComponent(p+location.search))}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/*
           Air Fibre lives inside the MyDialog home (/), opened from its tile in a frame. Before first paint:
           - in the frame, mark it so MyDialog's bar takes over, and send a sign-in page out to the whole window;
-          - opened on its own, go to MyDialog with this page open in Air Fibre. Sign-in, privacy, admin, and
+          - opened on its own, go to MyDialog with this page open in Air Fibre (/dia: MyDialog's DIA). Sign-in, privacy, admin, and
             SpotFinder and the coverage check (public, e.g. from the QR code on the box) still open on their own.
         */}
         <script dangerouslySetInnerHTML={{ __html: EMBED_SCRIPT }} />
@@ -49,8 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={null}>
             <ViewerBar />
           </Suspense>
-          {/* No tab bar: inside MyDialog, its bottom bar and Back take over, and Air Fibre's home has shortcuts, as in 5G Boosters */}
-          <main className="flex-1 pb-10">{children}</main>
+          {/* No tab bar: inside MyDialog, its bottom bar and Back take over, and Air Fibre's home has shortcuts, as in 5G Boosters.
+              The bottom padding leaves room for MyDialog's floating DIA button. */}
+          <main className="flex-1 pb-24">{children}</main>
           <EmbedBridge />
         </div>
       </body>

@@ -52,19 +52,14 @@ export const demoRequests: DataRequest[] = [
     gb: 10,
     note: "Exam revision videos this week 🙏",
     status: "pending",
-    createdAt: "2026-11-15T18:30:00+05:30",
+    createdAt: new Date(Date.now() - 3 * 3600_000).toISOString(), // always recent, whenever the demo runs
   },
 ];
 
-export const demoHouseholdMeta: Pick<HouseholdSummary, "id" | "name" | "ownerName"> & {
-  cycleStart: string;
-  cycleEnd: string;
-} = {
+export const demoHouseholdMeta: Pick<HouseholdSummary, "id" | "name" | "ownerName"> = {
   id: "demo",
   name: "Perera home",
   ownerName: "Nadeesha",
-  cycleStart: "2026-11-01",
-  cycleEnd: "2026-12-01",
 };
 
 export const demoPoolGb = 500;

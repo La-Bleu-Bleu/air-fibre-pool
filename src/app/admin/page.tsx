@@ -112,7 +112,7 @@ export default async function AdminPage() {
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-6">
           {[
             ["Testers", o.testers.length],
-            ["Did the intro", o.testers.filter((t) => t.onboarded).length],
+            ["Set a name", o.testers.filter((t) => t.name).length],
             ["Active today", t0?.active ?? 0],
             ["Active this week", o.testers.filter((t) => t.lastSeen && Date.parse(t.lastSeen) > weekAgo).length],
             ["Played today", t0?.puzzlers ?? 0],

@@ -30,7 +30,6 @@ export default async function HomePage() {
         ]
       : []),
     { href: "/household", label: "Household", icon: Users },
-    { href: "/dia", label: "Ask Dia", icon: Sparkles },
     { href: "/notifications", label: "Alerts", icon: Bell, count: alerts },
   ];
   const cta = viewer.isOwner
@@ -68,7 +67,7 @@ export default async function HomePage() {
             {cta && (
               <Link
                 href={cta.href}
-                className="mt-2 inline-flex rounded-[10px] bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.05em] text-magenta-500"
+                className="mt-2 inline-flex rounded-[10px] bg-white px-3.5 py-1.5 text-[13px] font-semibold text-magenta-500"
               >
                 {cta.label}
               </Link>
@@ -77,9 +76,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <nav aria-label="Air Fibre" className="mt-4 grid grid-cols-5 gap-1">
+      <nav aria-label="Air Fibre" className="mt-4 flex justify-around gap-1">
         {shortcuts.map(({ href, label, icon: Icon, count }) => (
-          <Link key={href} href={href} className="group flex flex-col items-center gap-1.5 text-center text-[11px] leading-tight font-medium">
+          <Link key={href} href={href} className="group flex w-16 flex-col items-center gap-1.5 text-center text-[11px] leading-tight font-medium">
             <span className="relative grid size-[52px] place-items-center rounded-[15px] bg-surface text-magenta-500 shadow-[0_1px_2px_rgba(40,20,60,.06)] transition group-active:scale-95">
               <Icon size={24} strokeWidth={1.8} />
               {count ? (
@@ -120,7 +119,7 @@ export default async function HomePage() {
       {/* Members */}
       <section className="pt-6">
         <div className="mb-3 flex items-baseline justify-between px-0.5">
-          <h2 className="text-base font-semibold">Who&apos;s using what</h2>
+          <h2 className="text-[15px] font-bold">Who&apos;s using what</h2>
           <span className="text-xs text-muted">{members.length} connections</span>
         </div>
 

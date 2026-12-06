@@ -21,7 +21,7 @@ export interface MapTower {
 
 const homeIcon = L.divIcon({
   className: "",
-  html: `<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#4b1170,#d6246e);box-shadow:0 4px 12px rgb(42 10 68/.35);display:grid;place-items:center;border:3px solid #fff"><div style="transform:rotate(45deg);color:#fff;font:700 14px system-ui">⌂</div></div>`,
+  html: `<div style="width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#7a1268,#e1195b);box-shadow:0 4px 12px rgb(74 18 64/.35);display:grid;place-items:center;border:3px solid #fff"><div style="transform:rotate(45deg);color:#fff;font:700 14px system-ui">⌂</div></div>`,
   iconSize: [34, 34],
   iconAnchor: [17, 34],
 });
@@ -29,7 +29,7 @@ const homeIcon = L.divIcon({
 const towerIcon = (best: boolean) =>
   L.divIcon({
     className: "",
-    html: `<div style="width:${best ? 30 : 24}px;height:${best ? 30 : 24}px;border-radius:9px;background:${best ? "#6a1b9a" : "#fff"};color:${best ? "#fff" : "#6a1b9a"};border:2px solid #6a1b9a;display:grid;place-items:center;font:700 ${best ? 15 : 12}px system-ui;box-shadow:0 2px 8px rgb(42 10 68/.25)">⏶</div>`,
+    html: `<div style="width:${best ? 30 : 24}px;height:${best ? 30 : 24}px;border-radius:9px;background:${best ? "#6d1b5f" : "#fff"};color:${best ? "#fff" : "#6d1b5f"};border:2px solid #6d1b5f;display:grid;place-items:center;font:700 ${best ? 15 : 12}px system-ui;box-shadow:0 2px 8px rgb(42 10 68/.25)">⏶</div>`,
     iconSize: [best ? 30 : 24, best ? 30 : 24],
     iconAnchor: [best ? 15 : 12, best ? 15 : 12],
   });
@@ -89,7 +89,7 @@ export default function MapView({
               [home.lat, home.lng],
               [best.position.lat, best.position.lng],
             ]}
-            pathOptions={{ color: "#6a1b9a", weight: 3, dashArray: "6 8" }}
+            pathOptions={{ color: "#6d1b5f", weight: 3, dashArray: "6 8" }}
           />
         )}
         <ClickToMove onMove={onHomeChange} />

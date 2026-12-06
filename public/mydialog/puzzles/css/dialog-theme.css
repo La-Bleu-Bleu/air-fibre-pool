@@ -25,7 +25,7 @@ html.dialog body { scrollbar-width: none; }
 
 /* buttons: same shapes as the host (.btn 14px radius, small actions 10px) */
 html.dialog .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; font-weight: 700; font-size: 15px; }
-html.dialog .btn.primary { background: var(--maroon); border-color: var(--maroon); color: #fff; text-transform: uppercase; letter-spacing: .04em; }
+html.dialog .btn.primary { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 html.dialog .btn.ghost { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
 html.dialog .btn.small { border-radius: 10px; font-size: 12px; padding: 7px 14px; min-height: 36px; }
 html.dialog .icon-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; font-size: 1.2rem; }
@@ -48,7 +48,7 @@ html.dialog .badge.done { background: var(--good-soft); color: var(--good); }
 
 /* 7-day streak card: same look as the host's DIALOG wallet */
 html.dialog .reward { background: radial-gradient(120% 90% at 100% 0%, rgba(255,196,61,.32), transparent 55%), linear-gradient(160deg, #4a1240, #7b1f6e); color: #fff; border: 0; }
-html.dialog .reward h3 { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #ffd36b; }
+html.dialog .reward h3 { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #ffc93c; }
 html.dialog .reward p { font-size: 13px; line-height: 1.45; opacity: .85; }
 html.dialog .reward .muted { color: #fff; opacity: .7; }
 html.dialog .dots i { height: 8px; border-radius: 99px; background: rgba(255,255,255,.14); }
@@ -102,4 +102,4 @@ html.dialog .res-hero { background: linear-gradient(150deg, #6d1b5f, #e1195b); }
 html.dialog .res-row.you { background: var(--accent-soft); }
 html.dialog .res-row.you .res-nm small { color: #c0124f; }
 html.dialog .res-stats span { background: #f7f3f8; }
-html.dialog .badge.ct { background: #eef2ff; color: #3949ab; }
+html.dialog .badge.ct { background: #fff6dc; color: #7a4b00; }

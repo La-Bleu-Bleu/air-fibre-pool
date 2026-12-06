@@ -227,7 +227,7 @@ function MemberRow({ member: m }: { member: MemberBalance }) {
 export function SectionTitle({ title, aside }: { title: string; aside?: React.ReactNode }) {
   return (
     <div className="mb-3 flex items-baseline justify-between px-1">
-      <h2 className="text-base font-semibold">{title}</h2>
+      <h2 className="text-[15px] font-bold">{title}</h2>
       {aside}
     </div>
   );

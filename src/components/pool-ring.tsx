@@ -23,7 +23,7 @@ export function PoolRing({ members, sizeGb, size = 168 }: { members: MemberBalan
             cy={size / 2}
             r={r}
             fill="none"
-            stroke={m.kind === "home" ? "#ffd36b" : m.color}
+            stroke={m.kind === "home" ? "#ffc93c" : m.color}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={`${lengths[i] - gap} ${c}`}

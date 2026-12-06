@@ -29,7 +29,7 @@ export default async function HouseholdPage() {
   return (
     <div className="pb-8">
       <PageHeader title={household.name}>
-        {members.length} connections · home + {lines} {lines === 1 ? "line" : "lines"}
+        {household.name} · {members.length} connections · home + {lines} {lines === 1 ? "line" : "lines"}
       </PageHeader>
       {viewer.isOwner ? (
         <OwnerView members={members} requests={requests} unallocatedGb={unallocatedGb} />

@@ -9,7 +9,6 @@ const TITLES: [prefix: string, title: string][] = [
   ["/household", "Household"],
   ["/allocate", "Allocate"],
   ["/build", "Pool"],
-  ["/dia", "Ask Dia"],
   ["/spot", "SpotFinder"],
   ["/check", "Coverage check"],
 ];

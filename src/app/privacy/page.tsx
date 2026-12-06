@@ -2,7 +2,7 @@ import { PageHeader } from "@/components/page-header";
 
 export const metadata = { title: "Privacy · MyDialog trial" };
 
-/** Short privacy notice for the staff trial (public: linked from the intro before people finish signing up). */
+/** Short privacy notice for the staff trial (public: open without signing in). */
 export default function PrivacyPage() {
   return (
     <div className="pb-10">

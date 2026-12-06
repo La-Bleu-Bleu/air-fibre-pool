@@ -47,7 +47,7 @@ export async function resetTester(_: AdminResult, form: FormData): Promise<Admin
   const p = z.object({ profile: z.uuid(), confirm: z.literal("on") }).safeParse(Object.fromEntries(form));
   if (!p.success) return { error: "Tick the box to confirm." };
   const r = await call("admin_reset_tester", { p_profile: p.data.profile });
-  return "error" in r ? { error: r.error } : { ok: "Reset. They start again with the welcome points and intro." };
+  return "error" in r ? { error: r.error } : { ok: "Reset. They start again with the welcome points." };
 }
 
 export async function saveReward(_: AdminResult, form: FormData): Promise<AdminResult> {

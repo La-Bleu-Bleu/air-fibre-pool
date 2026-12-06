@@ -6,6 +6,13 @@ import type { Member } from "../types";
 import { shapeHousehold } from "./shape";
 import { UserError, type Repo } from "./types";
 
+/** The demo's billing month is always the current one, so "renews in" never runs out. */
+function currentCycle() {
+  const now = new Date();
+  const day = (monthOffset: number) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + monthOffset, 1)).toISOString().slice(0, 10);
+  return { cycleStart: day(0), cycleEnd: day(1) };
+}
+
 /** Demo storage: one household in a cookie, with a "view as" switch standing in for sign-in. */
 export const demoRepo: Repo = {
   async getHousehold() {
@@ -17,8 +24,7 @@ export const demoRepo: Repo = {
       ownerName: demoHouseholdMeta.ownerName,
       poolGb: plan.poolGb,
       priceLkr: monthlyPrice(demoCatalogue, plan.poolGb, plan.members.filter((m) => m.kind === "line").length),
-      cycleStart: demoHouseholdMeta.cycleStart,
-      cycleEnd: demoHouseholdMeta.cycleEnd,
+      ...currentCycle(),
       members: plan.members,
       usedGb: demoUsageGb,
       requests: plan.requests,

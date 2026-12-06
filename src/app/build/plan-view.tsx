@@ -59,7 +59,7 @@ export function PlanView({
       <PageHeader title="Your plan" />
 
       <div className="space-y-5 px-4">
-        <section className="bg-brand-gradient relative overflow-hidden rounded-[var(--radius-card)] p-5 text-white shadow-lg shadow-brand-600/20">
+        <section className="bg-banner relative overflow-hidden rounded-[var(--radius-card)] p-5 text-white">
           <div className="pointer-events-none absolute -top-16 -right-12 size-44 rounded-full bg-white/10 blur-2xl" />
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Monthly data pool</p>
           <p className="mt-1 text-[44px] font-bold leading-none tracking-tight tabular-nums">
@@ -77,7 +77,7 @@ export function PlanView({
             <button
               type="button"
               onClick={() => setEditing(true)}
-              className="flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-brand-700 transition hover:bg-white/90"
+              className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-4 text-sm font-semibold text-magenta-500 transition hover:bg-white/90"
             >
               <Pencil size={15} /> Change plan
             </button>
@@ -99,7 +99,7 @@ export function PlanView({
         )}
 
         <section>
-          <h2 className="mb-3 px-0.5 text-base font-semibold">In this plan</h2>
+          <h2 className="mb-3 px-0.5 text-[15px] font-bold">In this plan</h2>
           <ul className="divide-y divide-border overflow-hidden card">
             <li className="flex items-center gap-3 p-4">
               <span className="grid size-10 place-items-center rounded-2xl bg-brand-100 text-brand-ink">

@@ -6,6 +6,8 @@ import { requestData } from "@/app/actions";
 import { Badge } from "@/components/badge";
 import { InviteCard } from "@/components/invite-card";
 import { MemberAvatar } from "@/components/member-avatar";
+import { TellHost } from "@/components/tell-host";
+import { tellHost } from "@/lib/host";
 import { formatGb } from "@/lib/format";
 import type { MemberBalance } from "@/lib/types";
 import { SectionTitle, type RequestRow } from "./owner-view";
@@ -37,7 +39,8 @@ export function MemberView({
       <section>
         <SectionTitle title="Need more data?" />
         {pending ? (
-          <div className="flex items-start gap-3 card p-4">
+          <div className="flex items-start gap-3 card p-4" data-guide="asked">
+            <TellHost what="ask" />
             <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-accent-500/15 text-accent-500">
               <Clock size={18} />
             </span>
@@ -132,11 +135,12 @@ function RequestForm({ ownerName }: { ownerName: string }) {
     startTransition(async () => {
       const result = await requestData(gb, note);
       if (result?.error) setError(result.error);
+      else tellHost("ask");
     });
   }
 
   return (
-    <form onSubmit={send} className="card p-4">
+    <form onSubmit={send} className="card p-4" data-guide="ask-form">
       <p className="text-sm text-muted">Ask {ownerName} for more from the household pool.</p>
       <div className="mt-3 grid grid-cols-4 gap-2" role="radiogroup" aria-label="Amount">
         {amounts.map((a) => (
@@ -166,6 +170,7 @@ function RequestForm({ ownerName }: { ownerName: string }) {
       <button
         type="submit"
         disabled={pending}
+        data-guide="ask"
         className="btn-primary mt-3 h-12 w-full gap-2"
       >
         {pending ? <Loader2 size={18} className="animate-spin" /> : <Send size={16} />}

@@ -7,6 +7,7 @@ import { removeMember, respondToRequest } from "@/app/actions";
 import { Badge } from "@/components/badge";
 import { MemberAvatar } from "@/components/member-avatar";
 import { formatGb } from "@/lib/format";
+import { tellHost } from "@/lib/host";
 import { formatMsisdn } from "@/lib/pricing";
 import type { DataRequest, MemberBalance } from "@/lib/types";
 
@@ -99,11 +100,12 @@ function PendingRequest({ request: r }: { request: RequestRow }) {
     startTransition(async () => {
       const result = await respondToRequest(r.id, approve);
       if (result?.error) setError(result.error);
+      else tellHost(approve ? "approve" : "decline");
     });
   }
 
   return (
-    <li className="card border border-accent-500/30 p-4 shadow-sm shadow-accent-500/10">
+    <li className="card border border-accent-500/30 p-4 shadow-sm shadow-accent-500/10" data-guide="request">
       <div className="flex items-start gap-3">
         <span className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: r.memberColor }} />
         <div className="min-w-0 flex-1">
@@ -136,6 +138,7 @@ function PendingRequest({ request: r }: { request: RequestRow }) {
           type="button"
           onClick={() => respond(true)}
           disabled={pending}
+          data-guide="approve"
           className="btn-primary h-11 gap-1.5"
         >
           {pending && choice === true ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}

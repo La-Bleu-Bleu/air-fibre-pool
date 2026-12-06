@@ -1241,48 +1241,90 @@ html.real .status{display:none}
 .pitch .steps.pay .step{cursor:pointer}
 .pitch .steps.pay .step:hover{border-color:var(--crimson)}
 /* ================= STAR POINTS: redeem catalogue ================= */
-.rd-card{margin-top:4px}
-.rd-card .wl-split b{font-size:20px}
-.rd-chips{display:flex;gap:8px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 2px;scrollbar-width:none}
-.rd-chips::-webkit-scrollbar{display:none}
-.rd-chips button{flex:none;padding:8px 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+#v-redeem{padding-top:0!important}
+.rd-top{position:sticky;top:0;z-index:3;margin:0 -18px;padding:12px 18px 10px;background:var(--screen)}
+.rd-bal{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.rd-bal .coin{width:36px;height:36px;flex:none}
+.rd-bal>div{flex:1;min-width:0}
+.rd-bal b{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.rd-bal b small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0}
+.rd-bal p{font-size:12.5px;font-weight:600;color:var(--good);margin-top:1px}
+.rd-bal p.lk{color:var(--gold-ink)}
+.rd-bal .how{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--plum);font-weight:700;font-size:15px}
+.rd-meter{height:6px;border-radius:99px;background:#efe9f1;margin-top:7px;position:relative;overflow:hidden}
+.rd-meter i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:#d8cfdc}
+.rd-meter i+i{background:linear-gradient(90deg,var(--gold),var(--orange))}
+.rd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9e3ec;border-radius:12px;padding:4px;margin-top:10px}
+.rd-tabs button{padding:9px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.rd-tabs button.on{background:#fff;color:var(--plum);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rd-tabs em{font-style:normal;display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--crimson);color:#fff;font-size:11px;line-height:18px}
+.rd-nudge{display:flex;align-items:center;gap:12px;margin-top:6px;padding:14px;border-radius:16px;color:#fff;background:var(--tri) right -20px bottom -40px/130px no-repeat,linear-gradient(135deg,#4a1240,#8f2a7d 60%,#e1195b)}
+.rd-nudge>div{flex:1;min-width:0}
+.rd-nudge b{display:block;font-size:14px}
+.rd-nudge small{display:block;font-size:12px;opacity:.9;margin-top:2px}
+.rd-nudge .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}
+.rd-nudge .bar i{display:block;height:100%;border-radius:inherit;background:var(--gold)}
+.rd-nudge button{flex:none;padding:9px 12px;border-radius:10px;background:#fff;color:var(--crimson);font-size:12.5px;font-weight:700}
+.rd-chips{display:flex;gap:6px;margin-top:16px}
+.rd-chips button{flex:1;padding:8px 0;border-radius:99px;background:#fff;font-size:12.5px;font-weight:600;color:var(--muted);box-shadow:var(--shadow);white-space:nowrap}
 .rd-chips button.on{background:var(--plum);color:#fff}
-.rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.rd-it{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow);min-height:168px}
-.rd-it .art{height:62px;border-radius:12px;display:grid;place-items:center;font-size:28px;color:#fff;position:relative;overflow:hidden;background:var(--tri) right -30px bottom -40px/110px no-repeat,var(--g)}
-.rd-it .art b{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.rd-it .art b small{font-size:11px;font-weight:700;margin-left:2px}
-.rd-it .t{font-size:13px;font-weight:600;line-height:1.3;margin-top:9px;color:var(--ink)}
-.rd-it .s{font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
-.rd-it .p{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.rd-sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 0}
+.rd-sec b{font-size:15px;font-weight:600}
+.rd-sec span{font-size:12px;color:var(--muted)}
+.rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.rd-it{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.rd-art{position:relative;height:74px;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;background:var(--tri) right -34px bottom -44px/120px no-repeat,var(--g)}
+.rd-art svg{width:22px;height:22px}
+.rd-art b{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.rd-it .t{font-size:13px;font-weight:600;line-height:1.3;margin-top:9px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.rd-it .s{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-it .p{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink)}
 .rd-it .p .coin{width:18px;height:18px}
-.rd-it .p em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);margin-left:auto}
-.rd-it.no .p em{color:var(--crimson)}
-.rd-it.no .art{filter:saturate(.35) brightness(1.05)}
-.rd-tag{position:absolute;top:6px;left:6px;z-index:1;font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:99px;background:#ffd400;color:#3a2a00}
-.rd-h{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 0}
-.rd-h b{font-size:16px;font-weight:600}
-.rd-mine{display:grid;gap:10px;margin-top:10px}
-.rd-v{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);position:relative}
-.rd-v::before,.rd-v::after{content:"";position:absolute;left:62px;width:12px;height:12px;border-radius:50%;background:var(--screen)}
-.rd-v::before{top:-6px}.rd-v::after{bottom:-6px}
-.rd-v .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;flex:none;background:var(--g)}
-.rd-v>div{flex:1;min-width:0;padding-left:8px;border-left:1.5px dashed var(--line)}
-.rd-v b{display:block;font-size:13.5px}
-.rd-v small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
-.rd-v code{display:inline-block;margin-top:5px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:5px 8px;border-radius:7px;background:var(--accent-soft);color:var(--plum)}
-.rd-v .st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;background:var(--good-soft);color:var(--good);flex:none}
-.rd-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:16px;background:#fff;border-radius:14px;margin-top:10px;box-shadow:var(--shadow)}
-.rd-sh-art{height:96px;border-radius:16px;display:grid;place-items:center;font-size:40px;color:#fff;background:var(--tri) right -30px bottom -40px/140px no-repeat,var(--g)}
-.rd-sh-art b{font-size:30px;font-weight:800}
-.rd-sh-art b small{font-size:14px;margin-left:3px}
+.rd-it .p em{font-style:normal;margin-left:auto;font-size:11.5px;font-weight:700;color:var(--good)}
+.rd-it .go{height:5px;border-radius:99px;background:#efe9f1;margin-top:8px;overflow:hidden}
+.rd-it .go i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--orange))}
+.rd-it .left{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:4px}
+.rd-lock{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.28);display:grid;place-items:center}
+.rd-lock svg{width:13px;height:13px}
+.rd-tag{position:absolute;top:8px;right:8px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#ffd400;color:#3a2a00}
+.rd-none{font-size:13px;color:var(--muted);text-align:center;padding:18px 14px;background:#fff;border-radius:16px;margin-top:10px;box-shadow:var(--shadow);line-height:1.5}
+.rd-foot{text-align:center;font-size:12px;color:var(--muted);margin:18px 0 6px}
+.rd-foot button{color:var(--plum);font-weight:600;font-size:12px;text-decoration:underline}
+.rd-mine{display:grid;gap:10px;margin-top:6px}
+.rd-v{background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.rd-v .hd{display:flex;gap:12px;align-items:center;padding:12px 14px}
+.rd-v .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none;background:var(--g)}
+.rd-v .ic svg{width:20px;height:20px}
+.rd-v .hd>div{flex:1;min-width:0}
+.rd-v b{display:block;font-size:14px}
+.rd-v small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.rd-v .st{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--good-soft);color:var(--good)}
+.rd-v .st.exp{background:var(--gold-soft);color:var(--gold-ink)}
+.rd-v .cd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1.5px dashed var(--line);background:#fcfafc}
+.rd-v code{flex:1;font:700 14px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--plum)}
+.rd-v .cd button{padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--plum)}
+.rd-v .cd button.pri{background:var(--crimson);color:#fff}
+.rd-sh-art{height:104px;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--tri) right -30px bottom -40px/150px no-repeat,var(--g)}
+.rd-sh-art svg{width:28px;height:28px}
+.rd-sh-art b{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1}
 .rd-sh-t{font-size:18px;font-weight:600;margin-top:14px}
+.rd-ok{text-align:center;padding:4px 0 2px}
+.rd-ok .tick{width:64px;height:64px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--good-soft);color:var(--good);animation:payPop .5s cubic-bezier(.2,1.6,.4,1)}
+.rd-ok .tick svg{width:34px;height:34px}
+.rd-ok h3{margin-top:12px}
+.rd-ok .sub{margin-top:4px}
+.rd-qr{width:170px;height:170px;margin:14px auto 0;padding:12px;background:#fff;border-radius:14px;box-shadow:var(--shadow)}
+.rd-rules{margin-top:12px;display:grid;gap:10px}
+.rd-rules div{display:flex;gap:10px;font-size:13px;line-height:1.45;color:var(--ink)}
+.rd-rules div span{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--plum)}
+.rd-rules div span svg{width:16px;height:16px}
 .wl-redeem{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 14px;border-radius:16px;background:#fff;text-align:left}
 .wl-redeem .ic{display:flex;flex:none}
-.wl-redeem .ic span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;margin-left:-8px;border:2px solid #fff;color:#fff}
+.wl-redeem .ic span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-left:-8px;border:2px solid #fff;color:#fff}
+.wl-redeem .ic svg{width:15px;height:15px}
 .wl-redeem .ic span:first-child{margin-left:0}
 .wl-redeem b{display:block;font-size:13.5px;color:var(--ink)}
-.wl-redeem small{font-size:11.5px;color:var(--muted)}
+.wl-redeem small{font-size:12px;color:var(--muted)}
 .wl-redeem em{margin-left:auto;font-style:normal;font-size:20px;color:var(--plum)}
 </style>
 </head>
@@ -1724,7 +1766,7 @@ html.real .status{display:none}
         ${need>0?`<p class="wl-lock">🔒 ${fmt(need)} more to start redeeming</p>`
           :`<div class="wl-split"><div><small>Ready to redeem</small><b>${fmt(r)}</b></div><div><small>Always kept</small><b>${fmt(keep)}</b></div></div>`}
       </div>
-      <button class="wl-redeem" data-redeem><span class="ic"><span style="background:#e1195b">📶</span><span style="background:#f37021">💳</span><span style="background:#f5a800">☕</span></span><span><b>Redeem your points</b><small>Data, reload, bill discounts, Dialog Pay and treats</small></span><em>›</em></button>
+      <button class="wl-redeem" data-redeem><span class="ic"><span style="background:#e1195b">${ri('data')}</span><span style="background:#8f2a7d">${ri('pay')}</span><span style="background:#e89a00">${ri('cup')}</span></span><span><b>Redeem your points</b><small>Data, reload, bill discounts, Dialog Pay and treats</small></span><em>›</em></button>
       <div class="wl-h">Earn 1 point per Rs ${CFG.earnPerLkr}</div>
       <div class="wl-earn">
         <div>${wlIco('reload')}Reloads<br>and bills</div>
@@ -2675,80 +2717,129 @@ html.real .status{display:none}
     if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={store:'Nimal Stores',total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
       openPay();setTimeout(payNext,380)}};
   payTile();payStep(P.step);
-  // ---- STAR POINTS: redeem. A catalogue (data, reload, bills, Dialog Pay, partners, giving) that spends only the
-  // points above the 100 that stay. Demo: redemptions live in dp:redeem and come off the balance on load.
+  // ---- STAR POINTS: redeem. Spends only the points above the 100 that always stay.
+  // Rewards tab: what you can get now first, then goals ordered by how close they are. My rewards tab: codes and what was added.
+  // Demo: redemptions live in dp:redeem and come off the balance on load. Rewards, partners and prices are placeholders.
   const RDK='dp:redeem';
-  const G={plum:'linear-gradient(135deg,#4a1240,#8f2a7d 60%,#e1195b)',crim:'linear-gradient(135deg,#a3123f,#e1195b 60%,#f37021)',org:'linear-gradient(135deg,#d9480f,#f37021 60%,#fbb823)',gold:'linear-gradient(135deg,#b7791f,#f5a800 60%,#ffd45a)',teal:'linear-gradient(135deg,#0b6e66,#14995f 60%,#5fd39a)',ink:'linear-gradient(135deg,#24182a,#5b3a63)'};
-  // k: what happens on redeem. boost = the existing 30-min booster flow; data/money/mins = added to the MyDialog balance card; voucher = a code
+  const G={plum:'linear-gradient(135deg,#4a1240,#8f2a7d 60%,#c2185b)',crim:'linear-gradient(135deg,#a3123f,#e1195b)',org:'linear-gradient(135deg,#d9480f,#f37021)',gold:'linear-gradient(135deg,#b7791f,#e89a00)',teal:'linear-gradient(135deg,#0b6e66,#14995f)',ink:'linear-gradient(135deg,#2c1d33,#5b3a63)'};
+  const RI={
+    bolt:'<path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
+    data:'<path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/>',
+    reload:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 15V8M9 11l3-3 3 3"/>',
+    bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    call:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
+    pay:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/>',
+    split:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h2M11.5 14h2M15 14h1.5"/>',
+    cup:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v3M12 3.5v3"/>',
+    ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/>',
+    ride:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+  const ri=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round">${RI[k]}</svg>`;
+  // k: what happens. boost = the existing 30-min booster flow; data/money/mins = added to the MyDialog balance card; bill; voucher = a code; give
   const RD=[
-    {id:'boost30',cat:'data',g:G.plum,art:'⚡',t:'5G Booster · 30 min',s:'500 MB of 5G, any type',pts:50,k:'boost'},
-    {id:'data1',cat:'data',g:G.crim,art:'<b>1<small>GB</small></b>',t:'1 GB anytime data',s:'Valid 7 days',pts:60,k:'data',v:1,tag:'Popular'},
-    {id:'data3',cat:'data',g:G.crim,art:'<b>3<small>GB</small></b>',t:'3 GB anytime data',s:'Valid 30 days',pts:150,k:'data',v:3,tag:'Best value'},
-    {id:'rl50',cat:'bill',g:G.org,art:'<b>Rs 50</b>',t:'Rs 50 reload credit',s:'Added to your prepaid balance',pts:50,k:'money',v:50},
-    {id:'bill100',cat:'bill',g:G.org,art:'<b>Rs 100</b>',t:'Rs 100 off your bill',s:'On your next postpaid or Air Fibre bill',pts:100,k:'bill',v:100},
-    {id:'min60',cat:'bill',g:G.ink,art:'📞',t:'60 any-network minutes',s:'Valid 14 days',pts:40,k:'mins',v:60},
-    {id:'pay150',cat:'pay',g:G.plum,art:'<b>Rs 150</b>',t:'Rs 150 Dialog Pay cashback',s:'On your next partner store payment',pts:120,k:'voucher',tag:'Bonus Rs 30'},
-    {id:'pay3',cat:'pay',g:G.plum,art:'<b>Rs 200</b>',t:'Rs 200 off a Pay in 3 instalment',s:'Used on your next instalment',pts:200,k:'voucher'},
-    {id:'coffee',cat:'partner',g:G.gold,art:'☕',t:'Coffee and cake',s:'At partner cafés · 30 days',pts:250,k:'voucher'},
-    {id:'movie',cat:'partner',g:G.ink,art:'🎬',t:'2-for-1 movie ticket',s:'At partner cinemas · weekdays',pts:180,k:'voucher'},
-    {id:'ride',cat:'partner',g:G.org,art:'🛺',t:'Rs 200 off a tuk ride',s:'With a partner ride app',pts:160,k:'voucher'},
-    {id:'give',cat:'give',g:G.teal,art:'💚',t:'Donate 50 points',s:'Dialog matches it: Rs 100 to school meals',pts:50,k:'give'}];
-  const RD_CATS=[['all','All'],['data','Data'],['bill','Reload & bills'],['pay','Dialog Pay'],['partner','Treats'],['give','Give']];
+    {id:'boost30',cat:'data',g:G.plum,ic:'bolt',val:'30 min',t:'5G Booster',s:'500 MB of 5G, any booster',pts:50,k:'boost'},
+    {id:'data1',cat:'data',g:G.crim,ic:'data',val:'1 GB',t:'Anytime data',s:'Valid 7 days',pts:60,k:'data',v:1},
+    {id:'data3',cat:'data',g:G.crim,ic:'data',val:'3 GB',t:'Anytime data',s:'Valid 30 days',pts:150,k:'data',v:3,tag:'Best value'},
+    {id:'rl50',cat:'bill',g:G.org,ic:'reload',val:'Rs 50',t:'Reload credit',s:'Added to your balance',pts:50,k:'money',v:50},
+    {id:'bill100',cat:'bill',g:G.org,ic:'bill',val:'Rs 100',t:'Off your next bill',s:'Postpaid or Air Fibre',pts:100,k:'bill',v:100},
+    {id:'min60',cat:'bill',g:G.ink,ic:'call',val:'60 min',t:'Any-network minutes',s:'Valid 14 days',pts:40,k:'mins',v:60},
+    {id:'pay150',cat:'pay',g:G.plum,ic:'pay',val:'Rs 150',t:'Dialog Pay cashback',s:'At partner stores',pts:120,k:'voucher',tag:'Worth Rs 150'},
+    {id:'pay3',cat:'pay',g:G.plum,ic:'split',val:'Rs 200',t:'Off a Pay in 3 instalment',s:'Your next instalment',pts:200,k:'voucher'},
+    {id:'coffee',cat:'treat',g:G.gold,ic:'cup',val:'Free',t:'Coffee and cake',s:'At partner cafés',pts:250,k:'voucher'},
+    {id:'movie',cat:'treat',g:G.ink,ic:'ticket',val:'2 for 1',t:'Movie tickets',s:'Partner cinemas, weekdays',pts:180,k:'voucher'},
+    {id:'ride',cat:'treat',g:G.org,ic:'ride',val:'Rs 200',t:'Off a tuk ride',s:'With a partner ride app',pts:160,k:'voucher'},
+    {id:'give',cat:'give',g:G.teal,ic:'heart',val:'Rs 100',t:'Give to school meals',s:'Dialog matches your 50',pts:50,k:'give',tag:'Matched'}];
+  const RD_CATS=[['all','All'],['data','Data'],['bill','Bills'],['pay','Pay'],['treat','Treats'],['give','Give']];
   let RDM=[];try{RDM=JSON.parse(localStorage.getItem(RDK)||'[]')}catch(_){}
   const rdSave=()=>{try{localStorage.setItem(RDK,JSON.stringify(RDM))}catch(_){}};
   const rdSpent=()=>RDM.reduce((t,r)=>t+r.pts,0);
   if(!REAL&&RDM.length)S.bal-=rdSpent();
-  S.rdCat='all';
+  S.rdCat='all';S.rdTab='rewards';
   const rdCode=()=>'DSP-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
-  const rdDate=d=>{const x=new Date(Date.now()+d*864e5);return x.getDate()+' '+MON[x.getMonth()]};
+  const rdItem=id=>RD.find(x=>x.id===id)||RD[0];
+  function rdCard(i,r){const ok=r>=i.pts,pc=Math.min(100,Math.round(r/i.pts*100));
+    return `<button class="rd-it" data-rd="${i.id}" style="--g:${i.g}">
+      <div class="rd-art">${ri(i.ic)}<b>${i.val}</b>${ok?(i.tag?`<span class="rd-tag">${i.tag}</span>`:''):`<span class="rd-lock">${ri('lock',2.4)}</span>`}</div>
+      <div class="t">${i.t}</div><div class="s">${i.s}</div>
+      <div class="p"><span class="coin"></span>${fmt(i.pts)}${ok?'<em>Redeem</em>':''}</div>
+      ${ok?'':`<div class="go"><i style="width:${pc}%"></i></div><div class="left">${fmt(i.pts-r)} to go</div>`}</button>`}
   function renderRedeem(){
     const v=$('#rdBody');if(!v)return;const r=redeemable(),keep=CFG.starPointsMinimumBalance,need=keep-S.bal;
-    const items=RD.filter(i=>S.rdCat==='all'||i.cat===S.rdCat);
-    v.innerHTML=`<div class="wl-card rd-card">
-        <div class="wl-top"><span class="coin"></span><div><b>${fmt(S.bal)}</b><small>Star Points · 1 point = Rs 1</small></div></div>
-        <div class="wl-bar"><i style="width:${S.bal?Math.min(100,r/S.bal*100):0}%"></i></div>
-        ${need>0?`<p class="wl-lock">🔒 ${fmt(need)} more to start redeeming</p>`
-          :`<div class="wl-split"><div><small>Ready to redeem</small><b>${fmt(r)}</b></div><div><small>Always kept</small><b>${fmt(keep)}</b></div></div>`}
-      </div>
-      <div class="rd-chips">${RD_CATS.map(([k,l])=>`<button data-rdc="${k}" class="${S.rdCat===k?'on':''}">${l}</button>`).join('')}</div>
-      <div class="rd-grid">${items.map(i=>{const ok=r>=i.pts;return `<button class="rd-it${ok?'':' no'}" data-rd="${i.id}" style="--g:${i.g}">
-        ${i.tag?`<span class="rd-tag">${i.tag}</span>`:''}<div class="art">${i.art}</div><div class="t">${i.t}</div><div class="s">${i.s}</div>
-        <div class="p"><span class="coin"></span>${fmt(i.pts)}<em>${ok?spRs(i.pts):`${fmt(i.pts-r)} more`}</em></div></button>`}).join('')}</div>
-      <div class="rd-h"><b>My rewards</b><span class="sub">${RDM.length?RDM.length+' redeemed':''}</span></div>
-      ${RDM.length?`<div class="rd-mine">${RDM.map(m=>{const i=RD.find(x=>x.id===m.id)||{};return `<div class="rd-v" style="--g:${i.g}"><span class="ic">${/^</.test(i.art)?'🎁':i.art}</span>
-        <div><b>${i.t}</b><small>${m.note}</small>${m.code?`<code>${m.code}</code>`:''}</div>${m.code?'':'<span class="st">Done</span>'}</div>`}).join('')}</div>`
-        :`<div class="rd-empty">What you redeem shows up here, with any voucher codes.</div>`}
-      <p class="bs-note">Earn 1 Star Point per Rs ${CFG.earnPerLkr} on reloads, bills, Dialog Pay and 5G boosters, plus Daily Puzzles. ${fmt(keep)} points always stay in your account. Rewards, partners and point prices are placeholders until agreed with Dialog.</p>`;
+    const voucherN=RDM.filter(m=>m.code).length;
+    let html=`<div class="rd-top">
+      <div class="rd-bal"><span class="coin"></span><div><b>${fmt(S.bal)}<small>Star Points</small></b>
+        ${need>0?`<p class="lk">${fmt(need)} more to start redeeming</p>`:`<p>${fmt(r)} ready to use · ${fmt(keep)} always kept</p>`}
+        <div class="rd-meter"><i style="width:${Math.min(100,Math.min(S.bal,keep)/Math.max(S.bal,keep)*100)}%"></i>${r?`<i style="left:${keep/S.bal*100}%;width:${r/S.bal*100}%"></i>`:''}</div></div>
+        <button class="how" data-rdhow aria-label="How Star Points work">?</button></div>
+      <div class="rd-tabs"><button data-rdt="rewards" class="${S.rdTab==='rewards'?'on':''}">Rewards</button><button data-rdt="mine" class="${S.rdTab==='mine'?'on':''}">My rewards${RDM.length?`<em>${RDM.length}</em>`:''}</button></div>
+    </div>`;
+    if(S.rdTab==='mine'){
+      html+=RDM.length?`<div class="rd-mine">${RDM.map((m,ix)=>{const i=rdItem(m.id),days=m.exp?Math.max(0,Math.ceil((m.exp-Date.now())/864e5)):0;
+        return `<div class="rd-v" style="--g:${i.g}"><div class="hd"><span class="ic">${ri(i.ic)}</span><div><b>${i.val} · ${i.t}</b><small>${m.note}</small></div>
+          ${m.code?`<span class="st exp">${days} days left</span>`:`<span class="st">${m.k==='give'?'Given':'Added'}</span>`}</div>
+          ${m.code?`<div class="cd"><code>${m.code}</code><button data-rdcopy="${ix}">Copy</button><button class="pri" data-rdqr="${ix}">Show QR</button></div>`:''}</div>`}).join('')}</div>`
+        :`<div class="rd-none">Nothing redeemed yet.<br>Rewards you redeem and their codes appear here.</div>`;
+    }else{
+      const all=RD.filter(i=>S.rdCat==='all'||i.cat===S.rdCat);
+      const now=all.filter(i=>r>=i.pts).sort((a,b)=>a.pts-b.pts),later=all.filter(i=>r<i.pts).sort((a,b)=>a.pts-b.pts);
+      const next=RD.filter(i=>r<i.pts).sort((a,b)=>a.pts-b.pts)[0];
+      if(need>0)html+=`<div class="rd-nudge"><div><b>${fmt(need)} points to your first reward</b><small>Earn with Daily Puzzles or Dialog Pay</small><div class="bar"><i style="width:${S.bal/keep*100}%"></i></div></div><button data-rdearn>Earn</button></div>`;
+      else if(next)html+=`<div class="rd-nudge"><div><b>${next.val} ${next.t.toLowerCase()} is ${fmt(next.pts-r)} points away</b><small>Earn with Daily Puzzles or Dialog Pay</small><div class="bar"><i style="width:${r/next.pts*100}%"></i></div></div><button data-rdearn>Earn</button></div>`;
+      html+=`<div class="rd-chips">${RD_CATS.map(([k,l])=>`<button data-rdc="${k}" class="${S.rdCat===k?'on':''}">${l}</button>`).join('')}</div>`;
+      if(now.length)html+=`<div class="rd-sec"><b>Redeem now</b><span>${now.length} available</span></div><div class="rd-grid">${now.map(i=>rdCard(i,r)).join('')}</div>`;
+      if(later.length)html+=`<div class="rd-sec"><b>${now.length?'Keep earning':'Your next rewards'}</b><span>Closest first</span></div><div class="rd-grid">${later.map(i=>rdCard(i,r)).join('')}</div>`;
+      html+=`<p class="rd-foot">1 point = Rs 1 · <button data-rdhow>How Star Points work</button></p>`;
+    }
+    v.innerHTML=html;
   }
-  Object.assign(TITLES,{redeem:'Redeem Star Points'});
-  function openRedeem(){closeSheet();renderRedeem();if(mini.classList.contains('on')&&S.app==='points')return;openMini('redeem',false,'points')}
+  Object.assign(TITLES,{redeem:'Star Points'});
+  function openRedeem(tab){closeSheet();S.rdTab=tab||'rewards';renderRedeem();$('#v-redeem').scrollTop=0;if(mini.classList.contains('on')&&S.app==='points')return;openMini('redeem',false,'points')}
   $('#rdBody').addEventListener('click',e=>{
+    const t=e.target.closest('[data-rdt]');if(t){S.rdTab=t.dataset.rdt;renderRedeem();return}
     const c=e.target.closest('[data-rdc]');if(c){S.rdCat=c.dataset.rdc;renderRedeem();return}
-    const b=e.target.closest('[data-rd]');if(b)rdAsk(RD.find(x=>x.id===b.dataset.rd))});
+    if(e.target.closest('[data-rdhow]')){rdHow();return}
+    if(e.target.closest('[data-rdearn]')){openGames();return}
+    const cp=e.target.closest('[data-rdcopy]');if(cp){const m=RDM[+cp.dataset.rdcopy];try{navigator.clipboard.writeText(m.code)}catch(_){}cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1500);return}
+    const q=e.target.closest('[data-rdqr]');if(q){rdQr(RDM[+q.dataset.rdqr]);return}
+    const b=e.target.closest('[data-rd]');if(b)rdAsk(rdItem(b.dataset.rd))});
+  const rdArt=i=>`<div class="rd-sh-art" style="--g:${i.g}">${ri(i.ic)}<b>${i.val}</b></div>`;
   function rdAsk(i){
-    const r=redeemable(),ok=r>=i.pts,after=S.bal-i.pts;
+    const r=redeemable(),ok=r>=i.pts;
     if(i.k==='boost'&&ok){closeMini();setTimeout(()=>openBoost(S.bt,'points'),380);return}
-    sheet(`<div class="rd-sh-art" style="--g:${i.g}">${i.art}</div><div class="rd-sh-t">${i.t}</div><div class="sub">${i.s}</div>
-      <div class="sh-rows"><div><span>Cost</span><b>${fmt(i.pts)} Star Points</b></div><div><span>Your balance</span><b>${fmt(S.bal)}</b></div>
-      ${ok?`<div><span>After redeeming</span><b>${fmt(after)}</b></div>`:`<div><span>You need</span><b style="color:var(--crimson)">${fmt(i.pts-r)} more</b></div>`}</div>
-      <p class="pay-fine" style="text-align:left">${ok?`${fmt(CFG.starPointsMinimumBalance)} points always stay in your account.`:`Only points above ${fmt(CFG.starPointsMinimumBalance)} can be redeemed. Earn more with reloads, Dialog Pay and Daily Puzzles.`}</p>`,
-      ok?[[`Redeem for ${fmt(i.pts)} points`,()=>rdDo(i)],['Not now',null,'ghost']]:[['Earn more in Games',()=>{closeMini();setTimeout(openGames,380)}],['OK',null,'ghost']]);
+    sheet(`${rdArt(i)}<div class="rd-sh-t">${i.t}</div><div class="sub">${i.s}</div>
+      <div class="sh-rows"><div><span>Cost</span><b>${fmt(i.pts)} Star Points</b></div>
+      ${ok?`<div><span>Balance after</span><b>${fmt(S.bal-i.pts)}</b></div>`:`<div><span>Ready to use</span><b>${fmt(r)}</b></div><div><span>Still needed</span><b style="color:var(--crimson)">${fmt(i.pts-r)}</b></div>`}</div>`,
+      ok?[[`Redeem for ${fmt(i.pts)} points`,()=>rdDo(i)],['Not now',null,'ghost']]:[['Earn more points',openGames],['OK',null,'ghost']]);
   }
   function rdDo(i){
     if(REAL){toast('Redeeming opens later in the trial. Your test points are safe.');return}
-    if(!spend(i.pts,`Redeemed · ${i.t}`)){toast('Not enough Star Points');return}
-    let note,code=null,title='Redeemed!',sub='';
-    if(i.k==='data'){const d=HCARD.data,gb=(parseFloat(d[1])+i.v).toFixed(1);d[1]=gb+' GB';note=`Added to your anytime data · now ${gb} GB`;sub=`${i.v} GB added to your anytime data.`}
-    else if(i.k==='money'){const m=HCARD.money,rs2=(parseFloat(m[1].replace(/[^\d.]/g,''))+i.v).toFixed(2);m[1]='Rs. '+rs2;note=`Prepaid balance now Rs. ${rs2}`;sub=`Rs ${i.v} added to your prepaid balance.`}
-    else if(i.k==='mins'){const m=HCARD.voice,n=parseInt(m[1])+i.v;m[1]=n+' min';note=`Added to your minutes · now ${n} min`;sub=`${i.v} minutes added.`}
-    else if(i.k==='bill'){note='Comes off your January bill';sub=`Rs ${i.v} will come off your next bill.`}
-    else if(i.k==='give'){note=`Dialog matched it · Rs 100 to school meals`;title='Thank you 💚';sub='Dialog matched your 50 points. Rs 100 goes to school meals.'}
-    else{code=rdCode();note=`Use by ${rdDate(30)} · show this code or scan at checkout`;sub='Your voucher is in My rewards.'}
-    RDM.unshift({id:i.id,pts:i.pts,note,code,at:Date.now()});rdSave();
+    if(!spend(i.pts,`Redeemed · ${i.val} ${i.t.toLowerCase()}`)){toast('Not enough Star Points');return}
+    let note,code=null,exp=null,head='Redeemed',sub;
+    if(i.k==='data'){const d=HCARD.data,gb=(parseFloat(d[1])+i.v).toFixed(1);d[1]=gb+' GB';note=`Anytime data is now ${gb} GB`;sub=`${i.v} GB added. You now have ${gb} GB of anytime data.`}
+    else if(i.k==='money'){const m=HCARD.money,x=(parseFloat(m[1].replace(/[^\d.]/g,''))+i.v).toFixed(2);m[1]='Rs. '+x;note=`Prepaid balance is now Rs. ${x}`;sub=`Rs ${i.v} added. Your balance is now Rs. ${x}.`}
+    else if(i.k==='mins'){const m=HCARD.voice,n=parseInt(m[1])+i.v;m[1]=n+' min';note=`You now have ${n} minutes`;sub=`${i.v} minutes added. You now have ${n}.`}
+    else if(i.k==='bill'){note='Comes off your January bill';sub=`Rs ${i.v} will come off your January bill.`}
+    else if(i.k==='give'){note='Dialog matched it: Rs 100 to school meals';head='Thank you';sub='Dialog matched your 50 points. Rs 100 goes to school meals.'}
+    else{code=rdCode();exp=Date.now()+30*864e5;note='Show the code or QR at checkout';sub='Your voucher is ready. Find it any time in My rewards.'}
+    RDM.unshift({id:i.id,k:i.k,pts:i.pts,note,code,exp,at:Date.now()});rdSave();
     const t=document.querySelector('#hTabs button.on');if(t)t.click(); // refresh the MyDialog balance card
-    renderRedeem();
-    celebrate(i.k==='give'?'💚':'🎁',title,sub+(code?` Code ${code}`:''));
+    renderRedeem();chime();
+    sheet(`<div class="rd-ok"><div class="tick">${ri('tick',2.6)}</div><h3>${head}</h3><div class="sub">${sub}</div></div>
+      ${code?`<div class="sh-rows"><div><span>Code</span><b style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em">${code}</b></div><div><span>Valid for</span><b>30 days</b></div></div>`:''}`,
+      code?[['View voucher',()=>openRedeem('mine')],['Done',null,'ghost']]:[['Done'],['See My rewards',()=>openRedeem('mine'),'ghost']]);
   }
+  function rdQr(m){const i=rdItem(m.id);
+    sheet(`<div class="rd-sh-t" style="margin-top:0;text-align:center">${i.val} · ${i.t}</div><div class="sub" style="text-align:center">Show this at the counter</div>
+      <div class="rd-qr">${document.querySelector('#payFrame .qr').outerHTML.replace('class="qr"','width="146" height="146"')}</div>
+      <p style="text-align:center;font:700 16px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--plum);margin-top:14px">${m.code}</p>`,[['Done']])}
+  function rdHow(){
+    sheet(`<h3>How Star Points work</h3><div class="rd-rules">
+      <div><span>${ri('pay')}</span>Earn 1 point for every Rs ${CFG.earnPerLkr} on reloads, bills, Dialog Pay and 5G boosters.</div>
+      <div><span>${ri('data')}</span>Earn up to ${CFG.monthlyCapPerNic} more a month from Daily Puzzles.</div>
+      <div><span>${ri('lock')}</span>1 point is worth Rs 1. ${fmt(CFG.starPointsMinimumBalance)} points always stay in your account; anything above that you can redeem.</div>
+      <div><span>${ri('ticket')}</span>Vouchers last 30 days. Data, credit and minutes are added straight away.</div></div>`,[['Got it']])}
   // ?open=boosters skips MyDialog and lands straight in the mini program
   const OPEN=new URLSearchParams(location.search).get('open');
   if(OPEN==='boosters')openMini('home',true);

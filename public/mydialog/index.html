@@ -1030,6 +1030,25 @@ h2{font-weight:600;letter-spacing:0}
 @media (prefers-reduced-motion: reduce){.claim-bnr,.h-new.claim{animation:none}}
 /* keyboard focus is visible but quiet */
 .phone button:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+.nt-low{background:#fff4ec}
+.nt-acts{display:flex;gap:8px;margin-top:8px}.nt-acts .btn{margin:0;padding:9px 6px;font-size:12px}
+/* ===== Staff trial (signed in): Trial tab, intro, feedback ===== */
+.tr-tab{position:absolute;right:0;top:44%;z-index:8;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--plum);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 6px;border-radius:0 10px 10px 0;box-shadow:0 6px 16px -6px rgba(40,10,40,.5);opacity:.92}
+.tr-tab[hidden]{display:none}
+.tr-hero{font-size:34px;line-height:1;margin-bottom:6px}
+.tr-list{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:12px 0 4px;font-size:12.5px;line-height:1.4}
+.tr-list b{font-size:12.5px;white-space:nowrap}.tr-list span{color:var(--muted)}
+.tr-f{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12.5px;font-weight:600}
+.tr-f small{font-weight:400;color:var(--muted)}
+.tr-f input,.tr-f textarea{font:inherit;font-weight:400;font-size:14px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+.tr-f input:focus,.tr-f textarea:focus{outline:none;border-color:var(--plum)}
+.tr-seg{display:flex;gap:6px}.tr-seg button{flex:1;padding:9px;border-radius:12px;background:#f7f3f8;font-weight:600;font-size:13px;color:var(--ink)}
+.tr-seg button.on{background:var(--plum);color:#fff}
+.tr-mood button{font-size:22px;padding:6px}
+.tr-more{margin-top:12px;font-size:12.5px}.tr-more summary{font-weight:600;cursor:pointer}.tr-more p{color:var(--muted);margin:6px 0 0;line-height:1.4}
+.tr-more .btn,.tr-more form .btn{margin-top:8px}
+.tr-priv{font-size:11.5px;color:var(--muted);margin-top:12px}.tr-priv a{color:var(--plum);font-weight:600}
+.tr-note{font-size:12px;background:#fff4ec;color:#8a3b12;padding:8px 10px;border-radius:10px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -1361,6 +1380,7 @@ h2{font-weight:600;letter-spacing:0}
   if(Math.abs(P_SUM-1)>1e-9)console.error(`Star Points config: dailyRewardTable probabilities sum to ${P_SUM}, not 1.0`);
   // the customer's Star Points account is linked to their NIC, so the monthly cap is per NIC, not per number
   const ME={nic:'DEMO-NIC-0001',msisdn:'0771234567'}; // same customer as the Air Fibre demo household's owner
+  const payWith=()=>REAL?`Test checkout · nothing is charged`:`Add to Dialog bill · ${billNo()}`;
   function billNo(){const d=(REAL&&fmtMsisdn(ME.msisdn)||ME.msisdn).replace(/\D/g,''); // the tester's own number when signed in
     return d.slice(0,3)+' ••• '+d.slice(-4)}
   const SP_BASE=168; // demo balance before anything is earned in this browser
@@ -1605,7 +1625,7 @@ h2{font-weight:600;letter-spacing:0}
     const t=S.bt,b=BT[t],T=TIERS[tier],coin=!T.price;
     const rows=coin
       ?`<div><span>Price</span><b>${T.coin} Star Points (${spRs(T.coin)})</b></div><div><span>Your balance</span><b>${redeemable()>=T.coin?`${fmt(S.bal)} → ${fmt(S.bal-T.coin)}`:`${fmt(S.bal)} · need ${T.coin-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
-      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · ${billNo()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
+      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
     sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">${T.data} of 5G priority on ${b.apps.map(x=>x[0]).join(', ')}.</p>${S.has5G?'':'<p class=\"n5-warn\">📵 Needs a 5G phone to switch on. Your phone is 4G only.</p>'}<div class="sh-rows">${rows}</div>`,
       [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat(S.has5G?[['Buy and activate now',()=>doBuy(tier,true),'ghost']]:[]),t);
   }
@@ -1628,14 +1648,18 @@ h2{font-weight:600;letter-spacing:0}
   const RECV0=[['Kasun','clutch','m30',1],['Amma','scroll','h1',9]];
   S.gh='sent';S.thanked={};
   // the same people row sits on the home page and in Community
-  document.querySelectorAll('.ppl').forEach(el=>{el.innerHTML=PPL.slice(0,4).map((p,i)=>`<button data-to="${i}"><span style="background:${p[1]}">${p[0][0]}</span>${p[0]}</button>`).join('')+`<button class="add" data-add><span>+</span>Contact</button>`;
-    el.onclick=e=>{const b=e.target.closest('button');if(!b||el.classList.contains('dragging'))return;if(b.dataset.add!=null){toast('Opening your contacts…');return}shareTo(+b.dataset.to)}});
+  function renderPpl(){document.querySelectorAll('.ppl').forEach(el=>{el.innerHTML=PPL.slice(0,4).map((p,i)=>`<button data-to="${i}"><span style="background:${p[1]}">${p[0][0]}</span>${p[0]}</button>`).join('')+`<button class="add" data-add><span>+</span>${REAL?'Number':'Contact'}</button>`;
+    el.onclick=e=>{const b=e.target.closest('button');if(!b||el.classList.contains('dragging'))return;
+      if(b.dataset.add!=null){if(!REAL){toast('Opening your contacts…');return} // signed in: gift to any number from Community's search
+        go('community');setTimeout(()=>$('#gfQ').focus(),400);toast('Type a colleague’s mobile number to gift them a booster');return}
+      shareTo(+b.dataset.to)}})}
+  renderPpl();
   function shareTo(pi){
     const p=typeof pi==='number'?PPL[pi]:[pi,'#8f2a7d','saved contact'],gs=groups();
     if(!gs.length){toast('No boosters to share. Buy one in the Booster shop.');return}
     sheet(`<h3>Gift a booster to ${p[0]}</h3><p class="sub" style="margin-top:2px">${p[2]} · they get it instantly, with the same expiry date.</p>
       <div style="margin-top:6px">${gs.map((g,i)=>`<label class="pick" style="${tc(g.type)}"><input type="radio" name="pk" value="${g.ids[0]}"${i?'':' checked'}>${tile(g.type,g.tier)}<span><b>${BT[g.type].name}</b>${g.ids.length>1?` <span class="qty">×${g.ids.length}</span>`:''}<small>${SRC[g.src]} · use within ${expTxt(g.exp-Date.now())}</small></span></label>`).join('')}</div>`,
-      [[`Send to ${p[0]}`,()=>{const v=+document.querySelector('input[name=pk]:checked').value;send(v,p[0])}],['Cancel',null,'ghost']]);
+      [[`Send to ${p[0]}`,()=>{const v=+document.querySelector('input[name=pk]:checked').value;send(v,p[0],p[4])}],['Cancel',null,'ghost']]);
   }
   function send(id,who){
     const i=S.inv.find(x=>x.id===id);if(!i)return;
@@ -1835,7 +1859,7 @@ h2{font-weight:600;letter-spacing:0}
     if(m==='on'){joinMatch();return}
     if(m==='use'){const g=soonest('binge');if(g&&activate(g.id,true)!==false)joinMatch();return}
     S.bt='binge';
-    sheet(`${banner('binge')}<h3>Join the match with a Binge Booster</h3><p class="sub" style="margin-top:2px">3 hours + 3 GB of 5G on YouTube, Netflix, Dialog Play and Twitch. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · ${billNo()}</b></div><div><span>Match bonus</span><b>+1 GB when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
+    sheet(`${banner('binge')}<h3>Join the match with a Binge Booster</h3><p class="sub" style="margin-top:2px">3 hours + 3 GB of 5G on YouTube, Netflix, Dialog Play and Twitch. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div><span>Match bonus</span><b>+1 GB when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
       [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;joinMatch();setTimeout(()=>earn(spForLkr(149),'Binge Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
   };
   function joinMatch(){
@@ -2061,7 +2085,7 @@ h2{font-weight:600;letter-spacing:0}
   function tickPz(){if(puzzleDay()!==pzDay){pzDay=puzzleDay();renderPz()}const c=clock(resetIn()/1000);['#pzTimer','#hGamesT'].forEach(k=>{const t=$(k);if(t)t.textContent=c})}
   let pzDay=puzzleDay();
   function loadPlay(){renderPz();if(playLoaded)return;playLoaded=true;lsSet('dp:lang',LANG);const th=document.documentElement.dataset.theme;frame.src=playSrc()}
-  function playSrc(){const th=document.documentElement.dataset.theme;return 'puzzles/index.html?skin=dialog&v=8'+(S.sponsor?'&sponsor=1':'')+(th?'&theme='+th:'')}
+  function playSrc(){const th=document.documentElement.dataset.theme;return 'puzzles/index.html?skin=dialog&v=9'+(S.sponsor?'&sponsor=1':'')+(th?'&theme='+th:'')}
   function reloadPlay(){if(playLoaded)frame.src=playSrc()} // bump v= when the puzzle files change
   addEventListener('message',e=>{
     if(!frame.contentWindow||e.source!==frame.contentWindow)return;
@@ -2107,9 +2131,9 @@ h2{font-weight:600;letter-spacing:0}
   // Air Fibre mini programs: the Next.js app on this same site, opened through /demo so it starts in demo mode.
   // Each open starts from its first page, like opening a mini program afresh.
   const afFrame=$('#afFrame');
-  function openAF(app,instant){
-    const a=AF_APPS[app];if(!a)return;
-    afFrame.src=REAL?a.path:'/demo?to='+encodeURIComponent(a.path); // signed in: your own Air Fibre account; demo: the demo household
+  function openAF(app,instant,path){
+    const a=AF_APPS[app];if(!a)return;path=path||a.path;
+    afFrame.src=REAL?path:'/demo?to='+encodeURIComponent(path); // signed in: your own Air Fibre account; demo: the demo household
     openMini('af',instant,app);
   }
   // Back inside Air Fibre goes back a page there; from its first page it closes the mini program.
@@ -2214,6 +2238,7 @@ h2{font-weight:600;letter-spacing:0}
 
   function applyState(st,animate=true){
     REAL.st=st;ME.nic=st.profile.id;ME.msisdn=st.profile.msisdn||ME.msisdn;
+    applyTrial(st);
     // boosters: the server's, plus any local-only ones (Match Day freebies)
     const local=S.inv.filter(i=>!i.sid);
     S.inv=st.boosters.map(b=>({id:lid(b.id),sid:b.id,type:b.type,tier:b.tier,src:b.source,note:b.note||undefined,exp:Date.parse(b.expiresAt)})).concat(local);
@@ -2230,7 +2255,7 @@ h2{font-weight:600;letter-spacing:0}
       days:r.days_left??undefined,pct:r.pct??undefined,soon:r.soon_days??undefined,lock:r.locked??undefined})));
     S.claimed={};Object.entries(st.claimed).forEach(([k,v])=>S.claimed[k]=v?lid(v):-1);
     // puzzle results into the puzzles' own storage, so a phone that signs in shows them solved
-    st.results.forEach(r=>{const k=`dp:res:${r.game}:${dayIdx(r.date)}`;if(!lsGet(k))lsJset(k,r.result&&Object.keys(r.result).length?r.result:{won:r.won,ms:r.ms})});
+    st.results.forEach(r=>{const k=`dp:res:${r.game}:${dayIdx(r.date)}`;if(!lsGet(k))lsJset(k,Object.assign({won:r.won,ms:r.ms},r.result||{}))});
     if(st.balance!==S.bal)setBal(st.balance,animate);
     renderAll();renderNotes();renderPz();sendState();
   }
@@ -2245,7 +2270,7 @@ h2{font-weight:600;letter-spacing:0}
     if(!S.has5G){need5G(i);return false}
     const b=BT[i.type],T=TIERS[i.tier];
     api('activate',{id:i.sid}).then(res=>{if(!res)return;applyState(res.state);const n=running().length;
-      toast(res.extended?`${b.ic} ${b.name} extended · +${T.label} and ${T.data}`:`⚡ ${b.name} is on · ${T.label} of 5G for ${b.cat.toLowerCase()} apps${n>1?` · ${n} boosters running`:''}`);
+      toast((res.extended?`${b.ic} ${b.name} extended · +${T.label} and ${T.data}`:`⚡ ${b.name} is on · ${T.label} of 5G for ${b.cat.toLowerCase()} apps${n>1?` · ${n} boosters running`:''}`)+' · simulated for the trial');
       startClock();done('boost')});
   };
   doBuy=function(tier,now){
@@ -2258,11 +2283,11 @@ h2{font-weight:600;letter-spacing:0}
       if(now)activate(lid(res.boosterId));
       else toast(`🛍️ ${BT[t].name} · ${T.label} added${got}`)});
   };
-  send=function(id,who){
+  send=function(id,who,key){
     if(!REAL)return demo.send(id,who);
     const i=S.inv.find(x=>x.id===id);if(!i)return;
     if(!i.sid)return demo.send(id,who);
-    const msisdn=toMsisdn(who);
+    const msisdn=key&&key.startsWith('member:')?key:toMsisdn(key||who);
     api('gift',{id:i.sid,msisdn,name:String(who)}).then(res=>{if(!res)return;applyState(res.state);
       toast(`🎁 ${BT[i.type].name} · ${TIERS[i.tier].label} sent to ${who}${msisdn&&!res.delivered?' · they get it when they join':''}`);startClock();done('share')});
   };
@@ -2290,10 +2315,132 @@ h2{font-weight:600;letter-spacing:0}
     api('result',{game:p.game,ms:Math.max(0,Math.round(r.ms||0)),won:r.won!==false,result:r}).then(st=>{if(st)applyState(st)});
   });
 
+  // ---- Between colleagues (trial): contacts, notifications, the puzzle leaderboard ----
+  // Signed in, the people rows and Gift a friend list are your Air Fibre household and the people you've swapped
+  // boosters with (a web page can't read phone contacts); gifting to anyone else works by number in Community.
+  let AFN=null; // Air Fibre: { notes, low, isOwner } from /api/mydialog, in demo mode too
+  const PAL=['#e11d48','#0891b2','#7c3aed','#c026d3','#ca8a04','#0e7490','#db2777','#2563eb','#ea580c','#16a34a'];
+  const colorFor=n=>PAL[[...String(n)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%PAL.length];
+  const escH=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  S.seen=lsJ('dp:seen',{});
+
+  function applyTrial(st){
+    S.has5G=st.profile.phone5g!==false;$('#no5gNote').hidden=S.has5G;
+    PPL.splice(0,PPL.length,...(st.contacts||[]).map(c=>[c.name,colorFor(c.name),c.number||c.hint,c.number?c.hint:'',c.key]));
+    renderPpl();
+  }
+
+  // MyDialog's bell: Air Fibre (requests, running low, renewal), boosters colleagues sent you, and vouchers
+  const afAlerts=()=>(AFN&&AFN.notes||[]).filter(n=>n.tone==='action'||n.tone==='warning');
+  const giftsIn=()=>REAL&&REAL.st?REAL.st.giftsReceived.filter(g=>daysAgo(g.at)<=7):[];
+  renderNotes=function(){
+    const n=rwOpen().filter(r=>!S.seen[r.id]).length+afAlerts().filter(x=>!S.seen['af:'+x.id]).length+giftsIn().filter(g=>!S.seen['g:'+g.id]).length;
+    const el=$('#hBellN');if(el){el.hidden=!n;el.textContent=n}$('#hBell').classList.toggle('has',!!n);
+  };
+  const AF_IC={action:'📥',warning:'⚠️',success:'✅',info:'🏠'};
+  openNotes=function(){
+    const af=AFN&&AFN.notes||[],low=AFN&&AFN.isOwner?AFN.low:[],gifts=giftsIn(),list=rwOpen();
+    const row=(attrs,ic,h,s,t,isNew,style)=>`<button class="nt${isNew?' new':''}" ${attrs}${style?` style="${style}"`:''}><span class="nt-ic">${ic}</span><span class="nt-m"><b>${escH(h)}</b>${s?`<small>${escH(s)}</small>`:''}</span><span class="nt-t">${escH(t||'')}</span></button>`;
+    const html=[
+      ...gifts.map(g=>row(`data-ngift="${g.id}"`,'🎁',`${g.name} sent you a ${BT[g.type].name}`,`${TIERS[g.tier].label} + ${TIERS[g.tier].data} · it's in My Boosters`,agoTxt(daysAgo(g.at)),!S.seen['g:'+g.id],tc(g.type))),
+      ...low.map(m=>`<div class="nt nt-low"><span class="nt-ic">📉</span><span class="nt-m"><b>${escH(m.name)} is running low</b><small>${m.left} GB of Air Fibre data left. Give more pool data, or a 5G booster for the apps they use.</small>
+        <span class="nt-acts"><button class="btn ghost" data-afn="/allocate">Give data</button><button class="btn" data-glow="${escH(m.memberId)}" data-gname="${escH(m.name)}">🎁 Gift a booster</button></span></span></div>`),
+      ...af.filter(n=>!low.length||!/running low|used all/.test(n.title)).map(n=>row(`data-afn="${escH(n.href||'/notifications')}"`,AF_IC[n.tone]||'🏠',n.title,n.body?`Air Fibre · ${n.body}`:'Air Fibre',n.when,!S.seen['af:'+n.id])),
+      ...list.map(r=>{const x=noteOf(r);return row(`data-nt="${r.id}"`,x.ic,x.h,x.s,x.t,!S.seen[r.id],tc(r.t))})
+    ].join('');
+    sheet(`<h3>Notifications</h3>${S.has5G?'':'<p class="n5-warn" style="margin-top:6px">📵 Your phone is 4G only. Claim these now and keep them for a 5G phone.</p>'}
+      <div class="nt-list">${html||'<p class="sub" style="margin:10px 0">You’re all caught up.</p>'}</div>`,[['Close',null,'ghost']]);
+    list.forEach(r=>S.seen[r.id]=1);af.forEach(n=>S.seen['af:'+n.id]=1);gifts.forEach(g=>S.seen['g:'+g.id]=1);
+    lsJset('dp:seen',S.seen);setTimeout(renderNotes,400);
+  };
+  $('#shBody').addEventListener('click',e=>{
+    const a=e.target.closest('[data-afn]');if(a){closeSheet();openAF('airfibre',false,a.dataset.afn);return}
+    const g=e.target.closest('[data-ngift]');if(g){closeSheet();openMini('home');go('boost');return}
+    const l=e.target.closest('[data-glow]');if(l){closeSheet();
+      // the household member who's running low: by member id when signed in, by name in the demo
+      const i=PPL.findIndex(p=>p[4]==='member:'+l.dataset.glow||p[0]===l.dataset.gname);
+      openMini('home');setTimeout(()=>i>=0?shareTo(i):shareTo(l.dataset.gname),350)}
+  });
+
+  // the Daily Puzzles leaderboard: today's real testers instead of the simulated contacts
+  const demoSendState=sendState;
+  sendState=function(){demoSendState();
+    if(!REAL||!REAL.st||!playLoaded||!frame.contentWindow)return;
+    try{frame.contentWindow.postMessage(JSON.stringify({source:'mydialog',event:'players',payload:{day:puzzleDay(),players:REAL.st.players||[]}}),'*')}catch(_){}};
+
+  // ---- Running the trial: intro, the Trial tab (feedback and settings), labels, events ----
+  const evt=(name,props)=>{if(REAL)fetch('/api/mydialog/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,props:props||{}})}).catch(()=>{})};
+  const demoOpenMini=openMini;
+  openMini=function(start,instant,app){demoOpenMini(start,instant,app);evt('mini_open',{app:app||'boosters',start:start||'home'})};
+  const demoWallet=openWallet;
+  openWallet=function(){demoWallet();if(!REAL)return;const n=document.createElement('p');n.className='tr-note';
+    n.textContent='Trial: these are test Star Points, not your real Dialog Star Points. Nothing you buy here is charged.';$('#shBody').prepend(n)};
+
+  const trTab=document.createElement('button');trTab.className='tr-tab';trTab.id='trTab';trTab.hidden=true;trTab.textContent='Trial';
+  trTab.setAttribute('aria-label','Trial: feedback and settings');$('.screen').appendChild(trTab);
+  trTab.onclick=()=>openTrial();
+
+  const phoneSeg=on5g=>`<div class="tr-seg" data-seg="ph"><button type="button" data-v="5g"${on5g?' class="on"':''}>5G phone</button><button type="button" data-v="4g"${on5g?'':' class="on"'}>4G only</button></div>`;
+  $('#shBody').addEventListener('click',e=>{const b=e.target.closest('.tr-seg button');if(!b)return;
+    b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  const segVal=k=>{const b=document.querySelector(`#shBody [data-seg="${k}"] .on`);return b&&b.dataset.v};
+
+  function onboard(st){
+    sheet(`<div class="tr-hero">🧪</div><h3>Welcome to the MyDialog trial</h3>
+      <p class="sub" style="margin-top:2px">Thanks for testing. Here’s what’s real and what’s pretend.</p>
+      <div class="tr-list"><b>✅ Real</b><span>Your boosters, Star Points, puzzle results and gifts are saved to your number. Boosters you gift reach colleagues’ phones, the puzzle leaderboard is other testers, and your Air Fibre household is shared with the people you add.</span>
+        <b>🎭 Pretend</b><span>Star Points are test points, not your Dialog balance. Buying never charges you. Boosters don’t really switch on 5G, and Air Fibre data use is simulated, a little more each day.</span></div>
+      <label class="tr-f">Your name on the leaderboard and on gifts<input id="trName" maxlength="40" autocomplete="given-name" value="${escH(st.profile.name)}" placeholder="e.g. Nadeesha"></label>
+      <div class="tr-f">Your phone${phoneSeg(st.profile.phone5g!==false)}<small>Not sure? Look at the top of your screen: if it ever shows 5G, pick 5G phone.</small></div>
+      <details class="tr-more"><summary>Add MyDialog to your home screen</summary><p>iPhone: in Safari, tap Share, then Add to Home Screen. Android: in Chrome, tap ⋮, then Add to Home screen.</p></details>
+      <details class="tr-more"><summary>Camera, location and motion</summary><p>SpotFinder asks for these only when you use it, to point you at the tower and scan your room. Say Allow when it asks.</p></details>
+      <p class="tr-priv">For this trial we store your mobile number, your name and what you do in the app. <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>`,
+      [['Start testing',()=>{const name=$('#trName').value.trim();
+        api('prefs',{name:name||undefined,phone5g:segVal('ph')!=='4g',onboarded:true}).then(s=>{if(!s)return;applyState(s);
+          toast('🧪 You’re in! Tap Trial on the right any time to send feedback.')})}]]);
+  }
+
+  function openTrial(tab){
+    const st=REAL.st,p=st.profile;
+    sheet(`<h3>Trial</h3><p class="sub" style="margin-top:2px">Signed in as ${escH(fmtMsisdn(p.msisdn))}${p.name?` · ${escH(p.name)}`:''}</p>
+      <div class="tr-f">How’s it going?<div class="tr-seg tr-mood" data-seg="mood"><button type="button" data-v="good">😀</button><button type="button" data-v="ok">😐</button><button type="button" data-v="bad">😞</button></div></div>
+      <label class="tr-f">Tell us what you liked, what confused you or what broke<textarea id="trMsg" rows="4" maxlength="2000" placeholder="We read every message. Mention the screen you were on."></textarea></label>
+      <details class="tr-more"${tab==='settings'?' open':''}><summary>Settings</summary>
+        <label class="tr-f">Your name<input id="trName" maxlength="40" value="${escH(p.name)}"></label>
+        <div class="tr-f">Your phone${phoneSeg(p.phone5g!==false)}</div>
+        <button type="button" class="btn ghost" id="trSave">Save settings</button>
+        <button type="button" class="btn ghost" id="trIntro">Show the intro again</button>
+        ${p.isAdmin?'<a class="btn ghost" href="/admin" target="_blank" rel="noopener">Open the admin page</a>':''}
+        <form method="post" action="/signout"><button class="btn ghost">Sign out</button></form>
+      </details>
+      <p class="tr-priv"><a href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>`,
+      [['Send feedback',sendFeedback],['Close',null,'ghost']]);
+    $('#trSave').onclick=()=>{const name=$('#trName').value.trim();closeSheet();
+      api('prefs',{name:name||undefined,phone5g:segVal('ph')!=='4g'}).then(s=>{if(!s)return;applyState(s);toast(S.has5G?'📱 Saved · 5G phone':'📵 Saved · 4G-only phone')})};
+    $('#trIntro').onclick=()=>{closeSheet();setTimeout(()=>onboard(REAL.st),320)};
+  }
+  function sendFeedback(){
+    const message=($('#trMsg').value||'').trim(),mood=segVal('mood')||null;
+    if(!message&&!mood){toast('Write a few words or pick a face first');return}
+    let path=null;try{path=S.app&&AF_APPS[S.app]?afFrame.contentWindow.location.pathname:null}catch(_){}
+    const context={app:mini.classList.contains('on')?S.app:'home',view:S.view,path,w:innerWidth,h:innerHeight,ua:navigator.userAgent.slice(0,160)};
+    api('feedback',{message:message||'(mood only)',mood,context}).then(r=>{if(r)toast('💌 Thanks! Your feedback reached the trial team.')});
+  }
+
+  // first screen for a signed-in tester: the intro once, and boosters colleagues sent since last time
+  function trialStart(st){
+    if(!('onboarded' in st.profile))return; // the database doesn't have the trial migration yet
+    trTab.hidden=false;evt('app_open',{standalone:matchMedia('(display-mode: standalone)').matches});
+    if(!st.profile.onboarded){onboard(st);return}
+    const fresh=st.giftsReceived.filter(g=>!S.seen['g:'+g.id]&&daysAgo(g.at)<=7);
+    if(fresh.length)setTimeout(()=>toast(fresh.length===1?`🎁 ${escH(fresh[0].name)} sent you a ${BT[fresh[0].type].name}`:`🎁 ${fresh.length} boosters from colleagues are waiting in My Boosters`),900);
+  }
+
   (async function boot(){
     let j=null,status=0;
     try{const r=await fetch('/api/mydialog',{cache:'no-store'});status=r.status;j=await r.json()}catch(_){}
     if(status===401){location.replace(LOGIN);return}
+    AFN=j&&j.airfibre||null;renderNotes();
     const html=document.documentElement;
     if(j&&j.mode==='real'&&!j.state){html.classList.remove('booting');toast('⚠️ Couldn’t load your boosters. Pull to refresh.');return}
     if(!j||j.mode!=='real'){
@@ -2308,6 +2455,7 @@ h2{font-weight:600;letter-spacing:0}
     html.classList.add('real');$('#prev').hidden=true;$('#resetBtn').hidden=true;
     $('#realNote').hidden=false;$('#realNote b').textContent=fmtMsisdn(j.state.profile.msisdn)||'your number';
     html.classList.remove('booting');
+    trialStart(j.state);
     // yesterday's chest left unopened pays out quietly, as in the demo
     const y=puzzleDay()-1,yd=dayDate(y);
     if(j.state.results.filter(r=>r.date===yd).length>=CFG.chestAfter&&!REAL.ledger.some(e=>e.entryId===dailyId(y)))

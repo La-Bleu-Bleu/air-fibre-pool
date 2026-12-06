@@ -61,12 +61,33 @@ How Air Fibre fits in:
 Where Supabase is set up, /mydialog works for staff on their own phones. Signed out, it sends them to sign in (same number + 123456 code as Air Fibre, `/login?next=/mydialog`) and back. Signed in, 5G Boosters, Star Points and Daily Puzzles come from the database instead of the browser:
 
 - **Rules in the database:** `supabase/migrations/20261206000000_mydialog.sql`. Each change is one function (`mydialog_buy_booster`, `mydialog_activate`, `mydialog_record_result`, `mydialog_open_chest`, `mydialog_gift`, `mydialog_thank`, `mydialog_claim_reward`) that checks the rules and answers with the new state; people can read only their own rows and can't write tables directly. The Star Points numbers are in the `settings` row `star_points` (same as `puzzle-star-points-economics.md`), so they can be changed without a deploy.
-- **API:** `GET /api/mydialog` (`{mode:"demo"}`, `{mode:"real", state}` or 401) and `POST /api/mydialog/<op>` for `result`, `chest`, `buy`, `activate`, `gift`, `thank`, `claim`.
+- **API:** `GET /api/mydialog` (`{mode:"demo"}`, `{mode:"real", state}` or 401) and `POST /api/mydialog/<op>` for `result`, `chest`, `buy`, `activate`, `gift`, `thank`, `claim`, and for the trial `prefs`, `feedback`, `event`. The GET also carries the viewer's Air Fibre notices (`airfibre`).
 - **Test points, no charges:** each tester starts with 168 Star Points and three welcome boosters. Cash boosters are "added to the bill" but nothing is charged; they still earn 1 point per Rs 100. The side panel says so.
 - **Chest draws on the server**, once per day (today's chest, or yesterday's if it was left unopened). Results and chests can't be paid twice, the 40-point monthly cap and the 100-point minimum hold, and sets under 45 s are flagged.
 - **Gifts reach real colleagues:** gifting to a tester's number puts the booster in their inventory; gifting to a number that hasn't signed up yet waits for them and arrives when they first open MyDialog.
-- **Still in the browser:** leaderboards (simulated players), the presenter loop, preview states and Reset demo (hidden when signed in), and DIA.
+- **Still in the browser:** the presenter loop, preview states and Reset demo (hidden when signed in), and DIA.
 - **Demo mode still works as before** (the `afp-demo` cookie, or no Supabase): data stays in the browser. Switching between a signed-in tester and demo on one phone clears the browser copy.
+
+### Journeys between colleagues
+
+Signed in, MyDialog and Air Fibre share one person and one household (`supabase/migrations/20261207000000_trial.sql`):
+
+- **Gift a friend** lists the tester's own Air Fibre household first (owners see the masked numbers), then colleagues they've gifted with. A household line gets the booster even if it's a number the tester doesn't know.
+- **The MyDialog bell** shows Air Fibre's notices (data requests, running low, renewal) next to boosters received. For an owner, a line at 80% or more of its allowance shows **Give data** (opens Allocate) and **🎁 Gift a booster**.
+- **Air Fibre plans earn Star Points:** 1 point per Rs 100 of the pool's monthly price, added once per pool and topped up if the plan grows.
+- **Daily Puzzles leaderboards** show the real testers who played today, instead of simulated players.
+- **Usage moves every day:** when a household is opened, the days since it was last opened (up to 14) get simulated usage for each line, so "running low" and renewal notices appear during the trial. Switch it off with the `settings` row `daily_usage` (`{"enabled": false}`).
+
+### Running the trial
+
+- **First open:** an intro sheet says it's a prototype with test points, asks for a name (shown on leaderboards) and the phone type (4G phones can't switch boosters on), and explains Add to Home Screen, camera and location. **Trial** (the tab on the right edge) sends feedback with a mood and changes those settings later, and has Sign out.
+- **Events:** the page records when someone opens MyDialog or a mini program (`app_open`, `mini_open`) in `trial_events`; gifts, activations and puzzles are counted from their own tables. Nothing goes to third parties.
+- **Privacy:** `/privacy` says what's kept and that it's deleted when the trial ends. Linked from the intro and the Trial sheet. Open without signing in.
+- **Admin (`/admin`, laptop width):** testers with their activity, the last 14 days, all feedback, CSV exports, campaigns (Star Points or a booster to everyone or one tester), vouchers on the Rewards page (add, change, switch off) and Reset tester. Only numbers in `public.admins` get in; add one in the Supabase SQL editor:
+  ```sql
+  insert into public.admins (msisdn) values ('94771234567');  -- country code, no + or leading 0 (Malaysia: '60123456789')
+  ```
+- **Testers can't** change their own number, read anyone else's rows or write tables directly; every change goes through a function that checks the rules.
 
 ## Ask Dia (assistant)
 
@@ -115,7 +136,8 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 ```
 src/
   app/                 Routes: / (home), /build (Pool tab), /dia, /allocate, /household, /notifications, /spot, /check, /login, /welcome,
-                       /demo (open in demo mode, used by MyDialog), /demo/reset and /demo/viewer
+                       /demo (open in demo mode, used by MyDialog), /demo/reset and /demo/viewer,
+                       /admin (trial runner, admins only), /privacy, /signout
   components/          UI pieces (bottom nav, pool ring, headers)
   lib/
     data.ts            Data access layer: picks the demo or Supabase repo
@@ -196,9 +218,13 @@ Every push to `main` then deploys automatically.
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
 - [x] MyDialog home at /mydialog: 5G Boosters and Games (static) plus Air Fibre and SpotFinder as mini programs, one reset
 - [x] MyDialog for signed-in testers: boosters, Star Points, puzzle chests, gifts and vouchers saved in Supabase
+- [x] Journeys between colleagues: gift to household lines, Air Fibre notices in the MyDialog bell, Star Points for Air Fibre plans, real puzzle leaderboards, daily simulated usage
+- [x] Staff trial: intro, phone type, feedback, events, privacy notice, admin page with campaigns, vouchers, reset and CSV exports
+- [ ] One Dia across MyDialog and Air Fibre (Claude-powered, with booster tools)
+- [ ] Error monitoring for the trial
 - [ ] Real phone OTP (SMS provider or Dialog SMS gateway) instead of the fixed 123456 code
 - [ ] Real usage feed from the network (currently simulated)
-- [ ] Sinhala and Tamil
+- [ ] Sinhala and Tamil (Air Fibre is English only; MyDialog's Sinhala and Tamil need native review)
 
 In demo mode, "Reset demo data" at the bottom of the home screen restores the deck's family-of-five example.
 

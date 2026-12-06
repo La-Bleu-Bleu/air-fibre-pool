@@ -3,7 +3,8 @@
    - a contacts leaderboard (MyDialog contacts) shown on each game's results screen, with Boop! nudges
    - your rank in Sri Lanka and in your district, under See full leaderboard
    Other players are simulated with a seeded generator, so a day's board stays the same across reloads.
-   A real build would fetch these numbers from the server. English only for now. */
+   For signed-in testers, MyDialog sends today's real players (other testers) and they replace the simulated
+   contacts on the board; the Sri Lanka percentile stays simulated. English only for now. */
 (function () {
   var DP = window.DP;
   var GAMES = ['rush', 'mines', 'olinda'];
@@ -69,8 +70,31 @@
     if (r() < 0.2) return null; // hasn't played yet
     return Math.round(median(game, d) * f[2] * Math.exp(gauss(r) * 0.28));
   }
+  /* ---------- real players (signed-in testers), from MyDialog ---------- */
+  var REAL = null; // { day, players: [{ name, you, results: { game: result } }] }
+  var PAL = ['#e11d48', '#0891b2', '#7c3aed', '#c026d3', '#ca8a04', '#0e7490', '#db2777', '#2563eb', '#ea580c', '#16a34a'];
+  function realOn(d) { return REAL && REAL.day === d; }
+  function realTime(p, game) {
+    if (game !== 'all') return DP.score(game, p.results[game]);
+    var tot = 0;
+    for (var i = 0; i < GAMES.length; i++) { var x = DP.score(GAMES[i], p.results[GAMES[i]]); if (x == null) return null; tot += x; }
+    return tot;
+  }
+  /** What the board calls the people on it */
+  DP.peopleWord = function (d) { return realOn(d == null ? DP.today() : d) ? 'testers' : 'contacts'; };
+  window.addEventListener('message', function (e) {
+    var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+    if (!m || m.source !== 'mydialog' || m.event !== 'players' || !m.payload) return;
+    REAL = m.payload;
+    if (DP.refresh) DP.refresh();
+  });
+
   DP.board = function (game, d) {
-    var rows = FRIENDS.map(function (f) { var ms = friendTime(f, game, d); return { name: f[0], color: f[1], ms: ms, streak: ms == null ? Math.max(0, f[3] - 1) : f[3] }; });
+    var rows = realOn(d)
+      ? REAL.players.filter(function (p) { return !p.you; }).map(function (p) {
+          return { name: p.name, color: PAL[hash(p.name) % PAL.length], ms: realTime(p, game), streak: 0 };
+        }).filter(function (r) { return r.ms != null; })
+      : FRIENDS.map(function (f) { var ms = friendTime(f, game, d); return { name: f[0], color: f[1], ms: ms, streak: ms == null ? Math.max(0, f[3] - 1) : f[3] }; });
     rows.push({ name: 'You', color: 'var(--maroon)', ms: myScore(game, d), streak: game === 'all' ? DP.metaStreak() : DP.stats(game).streak, you: true });
     var played = rows.filter(function (r) { return r.ms != null; }).sort(function (a, b) { return a.ms - b.ms; });
     played.forEach(function (r, i) { r.rank = i + 1; });
@@ -96,8 +120,8 @@
   DP.contactsCount = function (game, d) { return contacts(game, d).length; };
   DP.contactsStrip = function (game, d) {
     var c = contacts(game, d), lead = c[0];
-    if (!c.length) return '<div class="ct-strip"><span class="ct-txt">Be the first of your contacts to play today</span></div>';
-    return '<div class="ct-strip"><span class="ct-stack">' + c.slice(0, 4).map(avatar).join('') + '</span><span class="ct-txt"><b>' + c.length + ' contacts</b> played today' +
+    if (!c.length) return '<div class="ct-strip"><span class="ct-txt">Be the first of your ' + DP.peopleWord(d) + ' to play today</span></div>';
+    return '<div class="ct-strip"><span class="ct-stack">' + c.slice(0, 4).map(avatar).join('') + '</span><span class="ct-txt"><b>' + c.length + ' ' + DP.peopleWord(d) + '</b> played today' +
       (lead ? ' · ' + esc(lead.name) + ' leads in ' + DP.fmtTime(lead.ms) : '') + '</span></div>';
   };
 
@@ -129,7 +153,7 @@
         '<button class="res-btn" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share via</button></div></div>' +
       (DP.sponsor ? '<div class="spn-offer" style="--b:' + DP.SPONSOR[game].color + '"><span class="spn-ic">' + DP.SPONSOR[game].icon + '</span><span><small>Presented by ' + esc(DP.SPONSOR[game].brand) + '</small><b>' + esc(DP.SPONSOR[game].offer) + '</b></span><button data-act="coupon">Get coupon</button></div>' : '') +
       '<div class="res-card">' +
-        '<div class="res-ch"><span class="ct-stack">' + others.slice(0, 3).map(avatar).join('') + '</span><span><b>' + others.length + ' contacts</b> played today</span></div>' +
+        '<div class="res-ch"><span class="ct-stack">' + others.slice(0, 3).map(avatar).join('') + '</span><span><b>' + others.length + ' ' + DP.peopleWord(d) + '</b> played today</span></div>' +
         (info ? '' : '<p class="res-note">Revealed solutions aren’t ranked. Solve tomorrow’s to get on the board.</p>') +
         '<div class="res-list">' + rows + '</div>' +
         (info ? '<div class="res-stats more"><span>Top <b>' + info.top + '%</b> of ' + fmt(info.n) + ' in Sri Lanka</span><span><b>#' + fmt(info.dRank) + '</b> in ' + info.district + '</span>' +
@@ -144,5 +168,5 @@
       '<p class="countdown">' + DP.t('nextIn') + ' <b data-countdown>' + DP.fmtCountdown(DP.msToNext()) + '</b></p>' +
       '<div class="res-foot"><button class="btn ghost" data-act="board">View my board</button><a class="btn ghost" href="#/">All puzzles</a></div></section>';
   };
-  DP.rankShareLine = function (game, d) { var i = DP.rankInfo(game, d); return i ? '\n🏆 Top ' + i.top + '% today · #' + i.fRank + ' of ' + i.fTotal + ' contacts' : ''; };
+  DP.rankShareLine = function (game, d) { var i = DP.rankInfo(game, d); return i ? '\n🏆 Top ' + i.top + '% today · #' + i.fRank + ' of ' + i.fTotal + ' ' + DP.peopleWord(d) : ''; };
 })();

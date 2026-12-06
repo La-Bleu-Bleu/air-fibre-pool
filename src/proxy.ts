@@ -34,8 +34,13 @@ export async function proxy(request: NextRequest) {
   // SpotFinder and the pre-sale check work before sign-in (e.g. from the QR code on the box)
   // /demo is how the MyDialog host opens this app inside it, already in demo mode.
   // /api/mydialog answers signed-out callers itself (the MyDialog page then sends them to sign in).
+  // /privacy is linked from the trial intro.
   const isPublic =
-    path.startsWith("/spot") || path.startsWith("/check") || path.startsWith("/demo") || path.startsWith("/api/mydialog");
+    path.startsWith("/spot") ||
+    path.startsWith("/check") ||
+    path.startsWith("/demo") ||
+    path.startsWith("/api/mydialog") ||
+    path === "/privacy";
 
   if (!signedIn && !onLogin && !isPublic) return redirectKeepingCookies(request, response, "/login");
   if (signedIn && onLogin)

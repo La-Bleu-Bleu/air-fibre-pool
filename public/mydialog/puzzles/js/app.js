@@ -308,6 +308,9 @@
     if (DP.GAMES[id]) renderGame(id); else renderHub();
   }
 
+  // redraw the hub when the host sends fresh data (e.g. today's real players); never interrupt a game
+  DP.refresh = function () { if (document.body.dataset.view === 'hub') renderHub(); };
+
   DP.GAME_IDS = ['rush', 'mines', 'olinda'];
   DP.start = function () {
     if (DP.sponsor) DP.GAME_IDS.forEach(function (id) { DP.GAMES[id].icon = DP.SPONSOR[id].icon; }); document.documentElement.lang = DP.lang; window.addEventListener('hashchange', route); route(); };

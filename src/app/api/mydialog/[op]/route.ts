@@ -47,6 +47,34 @@ const OPS = {
     body: z.object({ id: z.string().max(40) }),
     args: (b: { id: string }) => ({ p_reward: b.id }),
   },
+  // trial: name for the leaderboard, 5G or 4G phone, intro seen (leave a field out to keep it)
+  prefs: {
+    fn: "mydialog_set_prefs",
+    body: z.object({ name: z.string().max(40).optional(), phone5g: z.boolean().optional(), onboarded: z.boolean().optional() }),
+    args: (b: { name?: string; phone5g?: boolean; onboarded?: boolean }) => ({
+      p_name: b.name ?? null,
+      p_phone_5g: b.phone5g ?? null,
+      p_onboarded: b.onboarded ?? null,
+    }),
+  },
+  feedback: {
+    fn: "mydialog_feedback",
+    body: z.object({
+      message: z.string().trim().min(1).max(2000),
+      mood: z.enum(["good", "ok", "bad"]).nullable(),
+      context: z.record(z.string(), z.unknown()),
+    }),
+    args: (b: { message: string; mood: string | null; context: Record<string, unknown> }) => ({
+      p_message: b.message,
+      p_mood: b.mood,
+      p_context: b.context,
+    }),
+  },
+  event: {
+    fn: "mydialog_event",
+    body: z.object({ name: z.string().regex(/^[a-z_]{1,40}$/), props: z.record(z.string(), z.unknown()).optional() }),
+    args: (b: { name: string; props?: Record<string, unknown> }) => ({ p_name: b.name, p_props: b.props ?? {} }),
+  },
 } as const;
 
 export async function POST(request: Request, ctx: RouteContext<"/api/mydialog/[op]">) {

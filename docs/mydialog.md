@@ -29,4 +29,11 @@ The MyDialog home also opens this repo's Air Fibre app as two mini programs (see
 
 On load the page asks `/api/mydialog` which mode it's in. In demo mode (or opened on its own) everything above runs from localStorage as before. Signed in, the page keeps its screens but swaps the data: boosters, the Star Points ledger, streak, gifts, vouchers and today's puzzle results come from Supabase, and buy, activate, gift, thanks, claim, puzzle results and the chest go through `POST /api/mydialog/<op>` (the block "Signed-in testers" at the end of the script in `index.html`). The database holds the rules; see the main README. Preview states and Reset demo are hidden when signed in.
 
+Also only when signed in (the trial blocks just before `boot()` in `index.html`):
+- `applyTrial()` takes the phone type from the profile and builds the Gift a friend row from `contacts` (household lines first, keyed `member:<id>`, then gift partners by number).
+- The bell (`renderNotes` / `openNotes`) merges boosters received, Air Fibre notices from `/api/mydialog` (`airfibre.notes` and `airfibre.low`) and vouchers. What's been seen is kept in `dp:seen`.
+- Daily Puzzles get today's real players by `postMessage` (`event: "players"`), and `rank.js` ranks against them instead of the simulated contacts.
+- The intro (`onboard()`), the Trial tab and sheet (`openTrial()`: feedback, name, phone type, sign out) and `evt()` for trial events.
+- With the database before the trial migration, these parts stay off and the rest works.
+
 All names, numbers and scores are placeholders. The Sinhala and Tamil text needs native review.

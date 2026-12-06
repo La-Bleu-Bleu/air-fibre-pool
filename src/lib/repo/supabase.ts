@@ -96,6 +96,11 @@ export const supabaseRepo: Repo = {
     const { supabase, uid } = await session();
     if (!uid) return null;
 
+    // Usage moves on by itself during the trial: fill in the days since the household was last opened
+    // (catch_up_usage() in supabase/migrations; a no-op after the first call each day). Never block the page on it.
+    const caughtUp = await supabase.rpc("catch_up_usage");
+    if (caughtUp.error) console.error("catch_up_usage", caughtUp.error.message);
+
     // One round trip for the whole household (see my_household() in supabase/migrations), plus the cached catalogue.
     const [result, catalogue] = await Promise.all([supabase.rpc("my_household"), loadCatalogue()]);
     if (result.error) throw toUserError(result.error);

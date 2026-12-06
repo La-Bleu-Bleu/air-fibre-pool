@@ -1307,6 +1307,34 @@ html.real .status,html.solo .status{display:none}
 .yr-cta{padding:14px;border-radius:14px;background:#fff;color:var(--crimson);font-weight:700;font-size:15px}
 .yr-cta[disabled]{opacity:.75}
 .yr-ghost{padding:12px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px}
+/* AIR FIBRE GOAL: booster spend counts toward a free Air Fibre setup (router + installation) */
+.afg{margin-top:14px;border-radius:14px;padding:14px;background:#fff;box-shadow:var(--shadow);color:var(--ink);cursor:pointer;position:relative;overflow:hidden}
+.afg-h{display:flex;align-items:center;gap:11px}
+.afg-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#ffc93c,#f37021);color:#fff}
+.afg-ic svg{width:21px;height:21px}
+.afg-h b{display:block;font-size:14.5px;letter-spacing:-.01em}
+.afg-h small{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.3}
+.afg-h .go{margin-left:auto;color:var(--muted);font-size:22px;line-height:1}
+.afg-amt{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.afg-amt b{font-size:19px;color:var(--ink);letter-spacing:-.02em;margin-right:2px}
+.afg-bar{height:10px;border-radius:10px;background:#f3ecf4;margin-top:6px;overflow:hidden}
+.afg-bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--crimson),var(--orange),#ffc93c);width:var(--w);transition:width .9s cubic-bezier(.2,1,.3,1)}
+.afg-tip{margin-top:10px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.afg-tip b{color:var(--crimson)}
+.afg.done{color:#fff;background:var(--tri) right -30px top -24px/150px no-repeat,linear-gradient(140deg,var(--plum),var(--crimson));box-shadow:0 12px 24px -14px var(--crimson)}
+.afg.done .afg-h small,.afg.done .afg-amt,.afg.done .go{color:rgba(255,255,255,.85)}
+.afg.done .afg-amt b{color:#fff}
+.afg.done .afg-bar{background:rgba(255,255,255,.25)}
+.afg.done .afg-bar i{background:#ffc93c}
+.afg-cta{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;background:#fff;color:var(--crimson);font-weight:700;font-size:14px}
+.afg.claimed .afg-ic{background:var(--plum)}
+.afg-row b{color:var(--crimson)}
+.afg-cel{display:grid;place-items:center;margin:4px 0 10px}
+.afg-cel .afg-ic{width:64px;height:64px;border-radius:20px;box-shadow:0 0 0 8px #fff3dc}
+.afg-cel .afg-ic svg{width:34px;height:34px}
+.afg-cel+h3,.afg-cel~.sub{text-align:center}
+.afg-rules{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px;font-size:13px;line-height:1.4}
+.afg-rules li{display:grid;grid-template-columns:22px 1fr;gap:6px}
 .bd-last{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:11px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:12.5px;line-height:1.35}
 .bd-last b{display:block;font-size:13px}
 .bd-last .go{margin-left:auto;color:var(--muted);font-size:18px}
@@ -1558,6 +1586,7 @@ html.real .status,html.solo .status{display:none}
     <div class="prev" id="prev">
       <span>Preview states</span>
       <div><b>Booster</b><button data-pv="none" class="on">None</button><button data-pv="run">Running</button><button data-pv="end">Ending soon</button><button data-pv="many">Used a lot</button><button data-pv="done">Just ended</button><button data-pv="quiet">Ended, barely used</button><button data-pv="year" title="The year's booster recap, as a story">Year in Boosts</button></div>
+      <div><b>Air Fibre goal</b><button data-ag="near" class="on" title="Rs 6,900 of Rs 7,999: one 10-pack away">1 buy away</button><button data-ag="low">Just started</button><button data-ag="done">Reached</button><button data-ag="claimed">Claimed</button></div>
       <div><b>Puzzles</b><button data-pz="live" class="on">Live</button><button data-pz="0">To do</button><button data-pz="3">Done</button></div>
       <div><b>Points</b><button data-sp="normal" class="on">Default</button><button data-sp="low">Below 100</button><button data-sp="near">Near cap</button><button data-sp="cap">Cap hit</button></div>
       <div><b>Phone</b><button data-ph="5g" class="on">5G phone</button><button data-ph="4g">4G phone</button></div>
@@ -1648,6 +1677,9 @@ html.real .status,html.solo .status{display:none}
         <div class="bz">
           <div class="bind none" id="bind" role="status" aria-live="polite"></div>
         </div>
+
+        <!-- Air Fibre goal: what you've spent on boosters, counting toward a free Air Fibre setup -->
+        <div class="afg" id="afGoal" role="button" tabindex="0" aria-label="Boost your way to Air Fibre"></div>
 
 
         <!-- gift a friend: tap someone to send a booster; See all opens Community -->
@@ -2183,7 +2215,7 @@ html.real .status,html.solo .status{display:none}
     const t=S.bt,b=BT[t],T=TIERS[tier],coin=!T.price;
     const rows=coin
       ?`<div><span>Price</span><b>${T.coin} Star Points (${spRs(T.coin)})</b></div><div><span>Your balance</span><b>${redeemable()>=T.coin?`${fmt(S.bal)} → ${fmt(S.bal-T.coin)}`:`${fmt(S.bal)} · need ${T.coin-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
-      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
+      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div>${afRow(T.price)}<div><span>Use within</span><b>30 days</b></div>`;
     sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">${b.cat} apps (${appNames(t)}) at full 5G speed for ${T.label}, with no data cap.</p><div class="sh-rows">${rows}</div>`,
       [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat([['Buy and activate now',()=>doBuy(tier,true),'ghost']]),t);
   }
@@ -2191,7 +2223,7 @@ html.real .status,html.solo .status{display:none}
     const t=S.bt,T=TIERS[tier],coin=!T.price;
     if(coin&&!spend(T.coin,`${BT[t].name} · 30 min`)){const need=T.coin-redeemable();toast(`You need ${need} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
     const it=mk(t,tier,coin?'coins':'paid',coin?7:30);S.inv.push(it);
-    const pts=coin?0:spForLkr(T.price),got=pts?` · you earned ${spTxt(pts)}`:'';done('buy');
+    const pts=coin?0:spForLkr(T.price),got=pts?` · you earned ${spTxt(pts)}`:'';done('buy');if(!coin)afAdd(T.price);
     if(now)activate(it.id);else renderAll();
     toast(now?`⚡ ${BT[t].name} is on${got}`:`🛍️ ${BT[t].name} · ${T.label} added${got}`);
     if(pts)setTimeout(()=>earn(pts,`${BT[t].name} · ${T.label} (Rs ${T.price})`),250);
@@ -2202,15 +2234,66 @@ html.real .status,html.solo .status{display:none}
     if(needBuy5G())return;
     const x=PACKS[i],T=TIERS[x.tier],pts=spForLkr(x.price),t=S.bt,b=BT[t];
     sheet(`${banner(t)}<h3>${x.n} ${b.name}s · ${T.label} each</h3><p class="sub" style="margin-top:2px">${x.n} × ${T.label} of full 5G for ${b.cat.toLowerCase()}, for Rs ${fmt(x.price)} instead of Rs ${fmt(T.price*x.n)}. Use them whenever you like within 90 days, or gift some.</p>
-      <div class="sh-rows"><div><span>Price</span><b>Rs ${fmt(x.price)} + tax · ${x.save}</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(pts)}</b></div><div><span>Use within</span><b>90 days</b></div></div>`,
+      <div class="sh-rows"><div><span>Price</span><b>Rs ${fmt(x.price)} + tax · ${x.save}</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(pts)}</b></div>${afRow(x.price)}<div><span>Use within</span><b>90 days</b></div></div>`,
       [[`Pay Rs ${fmt(x.price)}`,()=>doPack(i)],['Cancel',null,'ghost']],t);
   }
   function doPack(i){
     const x=PACKS[i],T=TIERS[x.tier],pts=spForLkr(x.price),t=S.bt;
     for(let k=0;k<x.n;k++)S.inv.push(mk(t,x.tier,'paid',90,`${x.n}-pack`));
-    S.upSeen=true;done('buy');renderAll();toast(`📦 ${x.n} ${BT[t].name}s added · you earned ${spTxt(pts)}`);
+    S.upSeen=true;done('buy');afAdd(x.price);renderAll();toast(`📦 ${x.n} ${BT[t].name}s added · you earned ${spTxt(pts)}`);
     setTimeout(()=>earn(pts,`${BT[t].name} · ${x.n} × ${T.label} (Rs ${fmt(x.price)})`),250);
   }
+
+
+  // ---- AIR FIBRE GOAL: cash spent on boosters counts toward the Air Fibre setup (5G router + installation).
+  // Spend as much as the setup costs and it's free: someone buying boosters every week is who home 5G suits best,
+  // so their booster habit becomes the way in, not a reason to stay on mobile. Counts boosters paid for in cash
+  // (sizes, packs, extensions) over the last 12 months; Star Points and free boosters don't. One claim per customer.
+  const AFG={cost:7999};
+  S.afSpent=6900;S.afClaimed=false; // demo: a heavy booster user, one 10-pack away
+  const AF_HOUSE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0"/><path d="M11 17.6a1.4 1.4 0 0 1 2 0"/></svg>';
+  const afLeft=()=>Math.max(0,AFG.cost-S.afSpent),afgDone=()=>S.afSpent>=AFG.cost;
+  function afNext(){ // the smallest single buy that finishes the goal
+    const left=afLeft(),opts=['h3','h6','h12'].map(t=>[`One ${TIERS[t].label} booster`,TIERS[t].price]).concat(PACKS.map(x=>[`One ${x.n}-pack`,x.price])).sort((a,b)=>a[1]-b[1]);
+    return opts.find(o=>o[1]>=left);
+  }
+  // a checkout sheet's row: where this buy takes the goal
+  function afRow(price){
+    if(S.afClaimed||afgDone())return '';const b=S.afSpent+price;
+    return `<div class="afg-row"><span>Air Fibre setup</span><b>${b>=AFG.cost?'🎉 This buy pays for it':`Rs ${fmt(S.afSpent)} → ${fmt(b)} of ${fmt(AFG.cost)}`}</b></div>`;
+  }
+  function afAdd(lkr){
+    if(S.afClaimed)return;const was=S.afSpent;S.afSpent+=lkr;renderAfg();
+    if(was<AFG.cost&&afgDone())setTimeout(afReached,1400); // after the purchase toast has been read
+  }
+  function renderAfg(){
+    const el=$('#afGoal');if(!el||S.afSpent==null)return;const done=afgDone(),pct=Math.min(100,S.afSpent/AFG.cost*100);
+    el.className='afg'+(S.afClaimed?' claimed':done?' done':'');
+    if(S.afClaimed){el.innerHTML=`<div class="afg-h"><span class="afg-ic">${AF_HOUSE}</span><span><b>Free Air Fibre setup claimed</b><small>Paid for by your boosters. Pick your router spot</small></span><span class="go">›</span></div>`;return}
+    const n=afNext();
+    el.innerHTML=`<div class="afg-h"><span class="afg-ic">${AF_HOUSE}</span><span><b>${done?'Your boosters paid for Air Fibre':'Boost your way to Air Fibre'}</b><small>${done?'Your 5G router and installation are free':'Booster buys count toward free home 5G setup'}</small></span><span class="go">›</span></div>
+      <div class="afg-amt"><span><b>Rs ${fmt(Math.min(S.afSpent,AFG.cost))}</b> of Rs ${fmt(AFG.cost)}</span><span>${Math.floor(pct)}%</span></div>
+      <div class="afg-bar"><i style="--w:${pct}%"></i></div>
+      ${done?'<button class="afg-cta" data-afg="claim">Claim my free setup</button>':`<div class="afg-tip"><b>Rs ${fmt(afLeft())} to go.</b> ${n?`${n[0]} (Rs ${fmt(n[1])}) gets you there.`:'Keep boosting to get there.'}</div>`}`;
+  }
+  function afHow(){
+    if(S.afClaimed){afSpot();return}
+    const done=afgDone();
+    sheet(`<div class="afg-cel"><span class="afg-ic">${AF_HOUSE}</span></div><h3>Boost your way to Air Fibre</h3><p class="sub" style="margin-top:2px">Every booster you buy counts toward 5G Air Fibre for your home. Spend Rs ${fmt(AFG.cost)} on boosters and your router and installation are free.</p>
+      <div class="sh-rows"><div><span>Spent on boosters</span><b>Rs ${fmt(S.afSpent)}</b></div><div><span>Air Fibre setup</span><b>Rs ${fmt(AFG.cost)}</b></div><div class="afg-row"><span>Left to go</span><b>${done?'Nothing, it’s paid for 🎉':`Rs ${fmt(afLeft())}`}</b></div></div>
+      <ul class="afg-rules"><li><span>✅</span><span>Counts: 3, 6 and 12-hour boosters, bulk packs and extensions you pay for</span></li><li><span>➖</span><span>Doesn’t count: boosters from Star Points, Dialog gifts or friends</span></li><li><span>📅</span><span>Adds up what you spent in the last 12 months</span></li><li><span>📶</span><span>Your home needs 5G coverage. SpotFinder checks it in a minute</span></li><li><span>🧾</span><span>After that you pay just the monthly Air Fibre plan</span></li></ul>`,
+      done?[['Claim my free setup',afClaim],['Later',null,'ghost']]:[['Buy boosters',()=>openBoost(S.bt,'buy')],['Check my home for 5G',()=>openAF('spot',false,'/spot?flow=new'),'ghost']]);
+  }
+  function afReached(){
+    if(S.afClaimed)return;
+    sheet(`<div class="afg-cel"><span class="afg-ic">${AF_HOUSE}</span></div><h3>Your boosters just paid for Air Fibre</h3><p class="sub" style="margin-top:2px">You’ve spent Rs ${fmt(S.afSpent)} on boosters, more than the Rs ${fmt(AFG.cost)} Air Fibre setup. Your 5G router and installation are on us. You pay only the monthly plan.</p>`,
+      [['Claim my free setup',afClaim],['Later',null,'ghost']]);
+  }
+  const afSpot=()=>openAF('spot',false,'/spot?flow=new&setup=paid');
+  function afClaim(){S.afClaimed=true;renderAfg();toast('🏠 Free Air Fibre setup claimed. Now find your router spot');setTimeout(afSpot,600)}
+  $('#afGoal').addEventListener('click',e=>{if(e.target.closest('[data-afg="claim"]')){afClaim();return}afHow()});
+  $('#afGoal').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();afHow()}});
+  renderAfg();
 
   // ---- near the end of a running booster: a push offering more time for less
   const endingSoonest=()=>running().sort((x,y)=>S.act[x].end-S.act[y].end)[0];
@@ -2364,13 +2447,13 @@ html.real .status,html.solo .status{display:none}
     $('#bstPush').classList.remove('show');
     const k=endingSoonest()||S.bt,a=S.act[k],g=groups(k)[0];
     sheet(`${banner(k)}<h3>Keep your 5G going</h3><p class="sub" style="margin-top:2px">${a?`Your booster has ${clock((a.end-Date.now())/1000)} left. `:''}Add 3 hours now for Rs ${EXT.price} instead of Rs ${EXT.was}. This price is only while your booster is running.</p>
-      <div class="sh-rows"><div><span>Add</span><b>3 hours of ${BT[k].name}</b></div><div><span>Price</span><b>Rs ${EXT.price} + tax <s style="color:var(--muted);font-weight:500">Rs ${EXT.was}</s></b></div><div><span>Pay with</span><b>${payWith()}</b></div></div>`,
+      <div class="sh-rows"><div><span>Add</span><b>3 hours of ${BT[k].name}</b></div><div><span>Price</span><b>Rs ${EXT.price} + tax <s style="color:var(--muted);font-weight:500">Rs ${EXT.was}</s></b></div><div><span>Pay with</span><b>${payWith()}</b></div>${afRow(EXT.price)}</div>`,
       [[`Add 3 hours · Rs ${EXT.price}`,()=>doExtend(k)]].concat(g?[[`Use one I own (${TIERS[g.tier].label})`,()=>activate(g.ids[0])]]:[]).concat([['Not now',null,'ghost']]),k);
   }
   function doExtend(k){
     k=isType(k)?k:S.bt;S.bt=k;
     if(REAL){doBuy(EXT.tier,true);return} // signed in: an ordinary 3-hour booster, activated (the discount is shown, not charged)
-    const it=mk(k,EXT.tier,'paid',30,'Extension offer');S.inv.push(it);activate(it.id);
+    const it=mk(k,EXT.tier,'paid',30,'Extension offer');S.inv.push(it);afAdd(EXT.price);activate(it.id);
     setTimeout(()=>earn(spForLkr(EXT.price),`${BT[k].name} · +3 hours (Rs ${EXT.price})`),250);
   }
 
@@ -2530,7 +2613,7 @@ html.real .status,html.solo .status{display:none}
   // ---- Dia's suggestion: use the booster that expires first
   function diaActivate(){const g=soonest();if(!g){openBoost(S.bt,'buy');return null}if(activate(g.id,true)===false)return false;return g}
 
-  function renderAll(){renderInd();renderActs();renderShare();renderMatch();renderRewards();if($('#v-boost').classList.contains('active'))renderBoost();if($('#v-shop').classList.contains('active'))renderShop()}
+  function renderAll(){renderAfg();renderInd();renderActs();renderShare();renderMatch();renderRewards();if($('#v-boost').classList.contains('active'))renderBoost();if($('#v-shop').classList.contains('active'))renderShop()}
 
   // ---- 1s tick: count down; 5 minutes before the end, offer more time; end when the time runs out
   setInterval(()=>{
@@ -2670,7 +2753,7 @@ html.real .status,html.solo .status{display:none}
     if(m==='use'){const g=groups('binge')[0];if(g&&activate(g.ids[0],true)!==false)joinMatch();return}
     S.bt='binge';if(needBuy5G())return;
     sheet(`${banner('binge')}<h3>Join the match with a Stream Booster</h3><p class="sub" style="margin-top:2px">3 hours of HD streaming with no buffering. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div><span>Match bonus</span><b>+1 hour when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
-      [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;joinMatch();setTimeout(()=>earn(spForLkr(149),'Stream Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
+      [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;afAdd(149);joinMatch();setTimeout(()=>earn(spForLkr(149),'Stream Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
   };
   function joinMatch(){
     if(S.joinedMatch)return;S.joinedMatch=true;
@@ -3275,6 +3358,8 @@ html.real .status,html.solo .status{display:none}
         S.lastBoost=boostStats({type:k,end:Date.now(),dur:3*HR},t==='quiet');openSummary()}
       setNet(running().length>0);renderAll();return}
     b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    if(b.dataset.ag){const k=b.dataset.ag;S.afSpent={low:1250,near:6900,done:AFG.cost+150,claimed:AFG.cost+150}[k];S.afClaimed=k==='claimed';
+      inBoosters('home',()=>{renderAfg();$('#afGoal').scrollIntoView({block:'center',behavior:'smooth'});if(k==='done')setTimeout(afReached,500)});return}
     if(b.dataset.pz){S.pzOverride=b.dataset.pz==='live'?null:+b.dataset.pz;renderPz()}
     if(b.dataset.sp)pvPoints(b.dataset.sp);
     if(b.dataset.ph){S.has5G=b.dataset.ph==='5g';if(!S.has5G)S.act={};setNet(running().length>0);$('#no5gNote').hidden=S.has5G;renderAll();renderNotes();toast(S.has5G?'📱 Now on a 5G phone':'📵 Now on a 4G-only phone')}
@@ -3754,7 +3839,7 @@ html.real .status,html.solo .status{display:none}
   // Air Fibre's household is on the server: its page and viewer come back, but a saved change stays saved.
   function gSnap(){
     let afp=null;try{afp=AF_APPS[S.app]&&mini.classList.contains('on')?afFrame.contentWindow.location.pathname+afFrame.contentWindow.location.search:null}catch(_){}
-    return {data:JSON.stringify({inv:S.inv,act:S.act,claimed:S.claimed,sent:S.sent,used:S.used,upSeen:S.upSeen,extOffered:S.extOffered,bt:S.bt,five:S.five}),
+    return {data:JSON.stringify({inv:S.inv,act:S.act,claimed:S.claimed,sent:S.sent,used:S.used,upSeen:S.upSeen,extOffered:S.extOffered,bt:S.bt,five:S.five,afSpent:S.afSpent,afClaimed:S.afClaimed}),
       bal:S.bal,P:JSON.stringify(P),ledger:lsGet(LKEY),mini:mini.classList.contains('on'),app:S.app,view:S.view,stack:S.stack.slice(),afp,av:S.av};
   }
   function gBackTo(){
@@ -3769,7 +3854,7 @@ html.real .status,html.solo .status{display:none}
     gd.step=null;gPaint(null);gTip.hidden=true;gAr.hidden=true;gTip.classList.remove('wide');
     const n=h.snap,d=JSON.parse(n.data);
     closeSheet();$('#celebrate').hidden=true;payPushHide();
-    Object.assign(S,{inv:d.inv,act:d.act,claimed:d.claimed,sent:d.sent,used:d.used,upSeen:d.upSeen,extOffered:d.extOffered,bt:d.bt});
+    Object.assign(S,{inv:d.inv,act:d.act,claimed:d.claimed,sent:d.sent,used:d.used,upSeen:d.upSeen,extOffered:d.extOffered,bt:d.bt,afSpent:d.afSpent??S.afSpent,afClaimed:!!d.afClaimed});
     uid=Math.max(uid,...S.inv.map(i=>i.id),0);
     setNet(!!d.five);setBal(n.bal,false);
     if(n.ledger==null)localStorage.removeItem(LKEY);else lsSet(LKEY,n.ledger);

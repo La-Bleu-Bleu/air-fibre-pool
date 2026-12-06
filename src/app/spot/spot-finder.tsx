@@ -47,7 +47,7 @@ const STEPS: Record<Flow, string[]> = {
   fix: ["Scan", "Best spots"],
 };
 
-export function SpotFinder({ flow: initialFlow }: { flow?: Flow }) {
+export function SpotFinder({ flow: initialFlow, setupPaid = false }: { flow?: Flow; setupPaid?: boolean }) {
   const [flow, setFlow] = useState<Flow | null>(initialFlow ?? null);
   const [step, setStep] = useState<Step>(initialFlow ? "intro" : "choose");
   const [home, setHome] = useState<LatLng>(DEMO_HOME);
@@ -202,7 +202,7 @@ export function SpotFinder({ flow: initialFlow }: { flow?: Flow }) {
       />
     );
 
-  if (step === "next" && chosen) return <Order flow={flow} chosen={chosen} onBack={() => go("results")} onArrived={() => go("install")} />;
+  if (step === "next" && chosen) return <Order flow={flow} setupPaid={setupPaid} chosen={chosen} onBack={() => go("results")} onArrived={() => go("install")} />;
 
   if (step === "install" && chosen)
     return (
@@ -374,7 +374,7 @@ function Intro({
 
 // ─── After the results: upgrade or order (upgrade and new flows) ──────────────
 
-function Order({ flow, chosen, onBack, onArrived }: { flow: Flow; chosen: SpotPrediction; onBack: () => void; onArrived: () => void }) {
+function Order({ flow, setupPaid, chosen, onBack, onArrived }: { flow: Flow; setupPaid: boolean; chosen: SpotPrediction; onBack: () => void; onArrived: () => void }) {
   const [sent, setSent] = useState(false);
   const upgrade = flow === "upgrade";
   const rows = [
@@ -382,6 +382,8 @@ function Order({ flow, chosen, onBack, onArrived }: { flow: Flow; chosen: SpotPr
     { icon: Truck, text: upgrade ? "Your 5G router is delivered free, and we collect the 4G one" : "Free delivery of your 5G router" },
     { icon: MapPin, text: `Put it at your #1 spot: ${chosen.spot.name}` },
   ];
+  // from the MyDialog Air Fibre goal: 5G Booster spend has covered the router and installation
+  if (setupPaid) rows.unshift({ icon: Sparkles, text: "Router and installation free: paid for by your 5G Boosters" });
   return (
     <div className="pb-40">
       <FlowHeader

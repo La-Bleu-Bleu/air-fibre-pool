@@ -1229,9 +1229,9 @@ html.real .status{display:none}
 /* ================= STAR POINTS: redeem catalogue ================= */
 .rd-card{margin-top:4px}
 .rd-card .wl-split b{font-size:20px}
-.rd-chips{display:flex;gap:8px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 2px;scrollbar-width:none}
+.rd-chips{display:flex;gap:6px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 2px;scrollbar-width:none}
 .rd-chips::-webkit-scrollbar{display:none}
-.rd-chips button{flex:none;padding:8px 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.rd-chips button{flex:none;padding:8px 11px;border-radius:99px;background:#fff;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
 .rd-chips button.on{background:var(--plum);color:#fff}
 .rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .rd-it{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow);min-height:168px}
@@ -1705,7 +1705,7 @@ html.real .status{display:none}
         ${need>0?`<p class="wl-lock">🔒 ${fmt(need)} more to start redeeming</p>`
           :`<div class="wl-split"><div><small>Ready to redeem</small><b>${fmt(r)}</b></div><div><small>Always kept</small><b>${fmt(keep)}</b></div></div>`}
       </div>
-      <button class="wl-redeem" data-redeem><span class="ic"><span style="background:#e1195b">📶</span><span style="background:#f37021">💳</span><span style="background:#f5a800">☕</span></span><span><b>Redeem your points</b><small>Data, reload, bill discounts, Dialog Pay and treats</small></span><em>›</em></button>
+      <button class="wl-redeem" data-redeem><span class="ic"><span style="background:#e1195b">📶</span><span style="background:#f37021">💳</span><span style="background:#f5a800">☕</span></span><span><b>Redeem your points</b></span><em>›</em></button>
       <div class="wl-h">Earn 1 point per Rs ${CFG.earnPerLkr}</div>
       <div class="wl-earn">
         <div>${wlIco('reload')}Reloads<br>and bills</div>
@@ -2673,19 +2673,19 @@ html.real .status{display:none}
   const G={plum:'linear-gradient(135deg,#4a1240,#8f2a7d 60%,#e1195b)',crim:'linear-gradient(135deg,#a3123f,#e1195b 60%,#f37021)',org:'linear-gradient(135deg,#d9480f,#f37021 60%,#fbb823)',gold:'linear-gradient(135deg,#b7791f,#f5a800 60%,#ffd45a)',teal:'linear-gradient(135deg,#0b6e66,#14995f 60%,#5fd39a)',ink:'linear-gradient(135deg,#24182a,#5b3a63)'};
   // k: what happens on redeem. boost = the existing 30-min booster flow; data/money/mins = added to the MyDialog balance card; voucher = a code
   const RD=[
-    {id:'boost30',cat:'data',g:G.plum,art:'⚡',t:'5G Booster · 30 min',s:'500 MB of 5G, any type',pts:50,k:'boost'},
-    {id:'data1',cat:'data',g:G.crim,art:'<b>1<small>GB</small></b>',t:'1 GB anytime data',s:'Valid 7 days',pts:60,k:'data',v:1,tag:'Popular'},
-    {id:'data3',cat:'data',g:G.crim,art:'<b>3<small>GB</small></b>',t:'3 GB anytime data',s:'Valid 30 days',pts:150,k:'data',v:3,tag:'Best value'},
-    {id:'rl50',cat:'bill',g:G.org,art:'<b>Rs 50</b>',t:'Rs 50 reload credit',s:'Added to your prepaid balance',pts:50,k:'money',v:50},
-    {id:'bill100',cat:'bill',g:G.org,art:'<b>Rs 100</b>',t:'Rs 100 off your bill',s:'On your next postpaid or Air Fibre bill',pts:100,k:'bill',v:100},
-    {id:'min60',cat:'bill',g:G.ink,art:'📞',t:'60 any-network minutes',s:'Valid 14 days',pts:40,k:'mins',v:60},
-    {id:'pay150',cat:'pay',g:G.plum,art:'<b>Rs 150</b>',t:'Rs 150 Dialog Pay cashback',s:'On your next partner store payment',pts:120,k:'voucher',tag:'Bonus Rs 30'},
-    {id:'pay3',cat:'pay',g:G.plum,art:'<b>Rs 200</b>',t:'Rs 200 off a Pay in 3 instalment',s:'Used on your next instalment',pts:200,k:'voucher'},
-    {id:'coffee',cat:'partner',g:G.gold,art:'☕',t:'Coffee and cake',s:'At partner cafés · 30 days',pts:250,k:'voucher'},
-    {id:'movie',cat:'partner',g:G.ink,art:'🎬',t:'2-for-1 movie ticket',s:'At partner cinemas · weekdays',pts:180,k:'voucher'},
-    {id:'ride',cat:'partner',g:G.org,art:'🛺',t:'Rs 200 off a tuk ride',s:'With a partner ride app',pts:160,k:'voucher'},
-    {id:'give',cat:'give',g:G.teal,art:'💚',t:'Donate 50 points',s:'Dialog matches it: Rs 100 to school meals',pts:50,k:'give'}];
-  const RD_CATS=[['all','All'],['data','Data'],['bill','Reload & bills'],['pay','Dialog Pay'],['partner','Treats'],['give','Give']];
+    {id:'boost30',cat:'data',g:G.plum,art:'⚡',t:'5G Booster',s:'30 min',pts:50,k:'boost'},
+    {id:'data1',cat:'data',g:G.crim,art:'<b>1<small>GB</small></b>',t:'1 GB data',s:'7 days',pts:60,k:'data',v:1,tag:'Popular'},
+    {id:'data3',cat:'data',g:G.crim,art:'<b>3<small>GB</small></b>',t:'3 GB data',s:'30 days',pts:150,k:'data',v:3,tag:'Best value'},
+    {id:'rl50',cat:'bill',g:G.org,art:'<b>Rs 50</b>',t:'Rs 50 reload',s:'To your balance',pts:50,k:'money',v:50},
+    {id:'bill100',cat:'bill',g:G.org,art:'<b>Rs 100</b>',t:'Rs 100 off your bill',s:'Next bill',pts:100,k:'bill',v:100},
+    {id:'min60',cat:'bill',g:G.ink,art:'📞',t:'60 minutes',s:'14 days',pts:40,k:'mins',v:60},
+    {id:'pay150',cat:'pay',g:G.plum,art:'<b>Rs 150</b>',t:'Rs 150 cashback',s:'Dialog Pay',pts:120,k:'voucher',tag:'+Rs 30'},
+    {id:'pay3',cat:'pay',g:G.plum,art:'<b>Rs 200</b>',t:'Rs 200 off Pay in 3',s:'Next instalment',pts:200,k:'voucher'},
+    {id:'coffee',cat:'partner',g:G.gold,art:'☕',t:'Coffee and cake',s:'Partner cafés',pts:250,k:'voucher'},
+    {id:'movie',cat:'partner',g:G.ink,art:'🎬',t:'2-for-1 movie',s:'Weekdays',pts:180,k:'voucher'},
+    {id:'ride',cat:'partner',g:G.org,art:'🛺',t:'Rs 200 off a ride',s:'Tuk rides',pts:160,k:'voucher'},
+    {id:'give',cat:'give',g:G.teal,art:'💚',t:'Donate 50 points',s:'Dialog matches it',pts:50,k:'give'}];
+  const RD_CATS=[['all','All'],['data','Data'],['bill','Bills'],['pay','Pay'],['partner','Treats'],['give','Give']];
   let RDM=[];try{RDM=JSON.parse(localStorage.getItem(RDK)||'[]')}catch(_){}
   const rdSave=()=>{try{localStorage.setItem(RDK,JSON.stringify(RDM))}catch(_){}};
   const rdSpent=()=>RDM.reduce((t,r)=>t+r.pts,0);
@@ -2697,7 +2697,7 @@ html.real .status{display:none}
     const v=$('#rdBody');if(!v)return;const r=redeemable(),keep=CFG.starPointsMinimumBalance,need=keep-S.bal;
     const items=RD.filter(i=>S.rdCat==='all'||i.cat===S.rdCat);
     v.innerHTML=`<div class="wl-card rd-card">
-        <div class="wl-top"><span class="coin"></span><div><b>${fmt(S.bal)}</b><small>Star Points · 1 point = Rs 1</small></div></div>
+        <div class="wl-top"><span class="coin"></span><div><b>${fmt(S.bal)}</b><small>Star Points</small></div></div>
         <div class="wl-bar"><i style="width:${S.bal?Math.min(100,r/S.bal*100):0}%"></i></div>
         ${need>0?`<p class="wl-lock">🔒 ${fmt(need)} more to start redeeming</p>`
           :`<div class="wl-split"><div><small>Ready to redeem</small><b>${fmt(r)}</b></div><div><small>Always kept</small><b>${fmt(keep)}</b></div></div>`}
@@ -2705,12 +2705,12 @@ html.real .status{display:none}
       <div class="rd-chips">${RD_CATS.map(([k,l])=>`<button data-rdc="${k}" class="${S.rdCat===k?'on':''}">${l}</button>`).join('')}</div>
       <div class="rd-grid">${items.map(i=>{const ok=r>=i.pts;return `<button class="rd-it${ok?'':' no'}" data-rd="${i.id}" style="--g:${i.g}">
         ${i.tag?`<span class="rd-tag">${i.tag}</span>`:''}<div class="art">${i.art}</div><div class="t">${i.t}</div><div class="s">${i.s}</div>
-        <div class="p"><span class="coin"></span>${fmt(i.pts)}<em>${ok?spRs(i.pts):`${fmt(i.pts-r)} more`}</em></div></button>`}).join('')}</div>
-      <div class="rd-h"><b>My rewards</b><span class="sub">${RDM.length?RDM.length+' redeemed':''}</span></div>
+        <div class="p"><span class="coin"></span>${fmt(i.pts)}${ok?'':`<em>${fmt(i.pts-r)} more</em>`}</div></button>`}).join('')}</div>
+      <div class="rd-h"><b>My rewards</b></div>
       ${RDM.length?`<div class="rd-mine">${RDM.map(m=>{const i=RD.find(x=>x.id===m.id)||{};return `<div class="rd-v" style="--g:${i.g}"><span class="ic">${/^</.test(i.art)?'🎁':i.art}</span>
         <div><b>${i.t}</b><small>${m.note}</small>${m.code?`<code>${m.code}</code>`:''}</div>${m.code?'':'<span class="st">Done</span>'}</div>`}).join('')}</div>`
-        :`<div class="rd-empty">What you redeem shows up here, with any voucher codes.</div>`}
-      <p class="bs-note">Earn 1 Star Point per Rs ${CFG.earnPerLkr} on reloads, bills, Dialog Pay and 5G boosters, plus Daily Puzzles. ${fmt(keep)} points always stay in your account. Rewards, partners and point prices are placeholders until agreed with Dialog.</p>`;
+        :`<div class="rd-empty">Nothing yet</div>`}
+`;
   }
   Object.assign(TITLES,{redeem:'Redeem Star Points'});
   function openRedeem(){closeSheet();renderRedeem();if(mini.classList.contains('on')&&S.app==='points')return;openMini('redeem',false,'points')}
@@ -2721,25 +2721,24 @@ html.real .status{display:none}
     const r=redeemable(),ok=r>=i.pts,after=S.bal-i.pts;
     if(i.k==='boost'&&ok){closeMini();setTimeout(()=>openBoost(S.bt,'points'),380);return}
     sheet(`<div class="rd-sh-art" style="--g:${i.g}">${i.art}</div><div class="rd-sh-t">${i.t}</div><div class="sub">${i.s}</div>
-      <div class="sh-rows"><div><span>Cost</span><b>${fmt(i.pts)} Star Points</b></div><div><span>Your balance</span><b>${fmt(S.bal)}</b></div>
-      ${ok?`<div><span>After redeeming</span><b>${fmt(after)}</b></div>`:`<div><span>You need</span><b style="color:var(--crimson)">${fmt(i.pts-r)} more</b></div>`}</div>
-      <p class="pay-fine" style="text-align:left">${ok?`${fmt(CFG.starPointsMinimumBalance)} points always stay in your account.`:`Only points above ${fmt(CFG.starPointsMinimumBalance)} can be redeemed. Earn more with reloads, Dialog Pay and Daily Puzzles.`}</p>`,
-      ok?[[`Redeem for ${fmt(i.pts)} points`,()=>rdDo(i)],['Not now',null,'ghost']]:[['Earn more in Games',()=>{closeMini();setTimeout(openGames,380)}],['OK',null,'ghost']]);
+      <div class="sh-rows"><div><span>Cost</span><b>${fmt(i.pts)} points</b></div>
+      ${ok?`<div><span>Left after</span><b>${fmt(after)}</b></div>`:`<div><span>You need</span><b style="color:var(--crimson)">${fmt(i.pts-r)} more</b></div>`}</div>`,
+      ok?[[`Redeem for ${fmt(i.pts)} points`,()=>rdDo(i)],['Not now',null,'ghost']]:[['Earn more',()=>{closeMini();setTimeout(openGames,380)}],['OK',null,'ghost']]);
   }
   function rdDo(i){
     if(REAL){toast('Redeeming opens later in the trial. Your test points are safe.');return}
     if(!spend(i.pts,`Redeemed · ${i.t}`)){toast('Not enough Star Points');return}
     let note,code=null,title='Redeemed!',sub='';
-    if(i.k==='data'){const d=HCARD.data,gb=(parseFloat(d[1])+i.v).toFixed(1);d[1]=gb+' GB';note=`Added to your anytime data · now ${gb} GB`;sub=`${i.v} GB added to your anytime data.`}
-    else if(i.k==='money'){const m=HCARD.money,rs2=(parseFloat(m[1].replace(/[^\d.]/g,''))+i.v).toFixed(2);m[1]='Rs. '+rs2;note=`Prepaid balance now Rs. ${rs2}`;sub=`Rs ${i.v} added to your prepaid balance.`}
-    else if(i.k==='mins'){const m=HCARD.voice,n=parseInt(m[1])+i.v;m[1]=n+' min';note=`Added to your minutes · now ${n} min`;sub=`${i.v} minutes added.`}
-    else if(i.k==='bill'){note='Comes off your January bill';sub=`Rs ${i.v} will come off your next bill.`}
-    else if(i.k==='give'){note=`Dialog matched it · Rs 100 to school meals`;title='Thank you 💚';sub='Dialog matched your 50 points. Rs 100 goes to school meals.'}
-    else{code=rdCode();note=`Use by ${rdDate(30)} · show this code or scan at checkout`;sub='Your voucher is in My rewards.'}
+    if(i.k==='data'){const d=HCARD.data,gb=(parseFloat(d[1])+i.v).toFixed(1);d[1]=gb+' GB';note=`Now ${gb} GB`;sub=`${i.v} GB added.`}
+    else if(i.k==='money'){const m=HCARD.money,rs2=(parseFloat(m[1].replace(/[^\d.]/g,''))+i.v).toFixed(2);m[1]='Rs. '+rs2;note=`Balance now Rs. ${rs2}`;sub=`Rs ${i.v} added.`}
+    else if(i.k==='mins'){const m=HCARD.voice,n=parseInt(m[1])+i.v;m[1]=n+' min';note=`Now ${n} min`;sub=`${i.v} minutes added.`}
+    else if(i.k==='bill'){note='On your January bill';sub=`Rs ${i.v} off your next bill.`}
+    else if(i.k==='give'){note='Matched by Dialog';title='Thank you 💚';sub='Dialog matched it.'}
+    else{code=rdCode();note=`Use by ${rdDate(30)}`;sub='Saved in My rewards.'}
     RDM.unshift({id:i.id,pts:i.pts,note,code,at:Date.now()});rdSave();
     const t=document.querySelector('#hTabs button.on');if(t)t.click(); // refresh the MyDialog balance card
     renderRedeem();
-    celebrate(i.k==='give'?'💚':'🎁',title,sub+(code?` Code ${code}`:''));
+    celebrate(i.k==='give'?'💚':'🎁',title,sub);
   }
   // ?open=boosters skips MyDialog and lands straight in the mini program
   const OPEN=new URLSearchParams(location.search).get('open');

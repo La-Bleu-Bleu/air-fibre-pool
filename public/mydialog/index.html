@@ -1249,6 +1249,7 @@ html.real .status{display:none}
 .pw-sched .hd small{display:block;font-size:12px;color:var(--muted)}.pw-sched .hd b{font-size:18px}
 .pw-sched .hd>span{font-size:12px;font-weight:600;color:var(--good)}
 .pw-tl{margin:14px 0 2px}
+.pay-tl .pw-tl{margin:4px 0 6px}
 .pw-tl>div{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0}
 .pw-tl>div+div::before{content:"";position:absolute;left:11px;top:-13px;height:26px;width:2px;background:var(--line)}
 .pw-tl>div.paid+div::before{background:var(--good)}
@@ -2669,6 +2670,10 @@ html.real .status{display:none}
   let P=Object.assign({},PAY0);try{Object.assign(P,JSON.parse(localStorage.getItem(PAYK)||'{}'))}catch(_){}
   const paySave=()=>{try{localStorage.setItem(PAYK,JSON.stringify(P))}catch(_){}};
   const rs=n=>'Rs. '+fmt(n);
+  const PAY_MON=['December','January','February'];
+  function payTL(paid,each){return `<div class="pw-tl">${[0,1,2].map(i=>{const st=i<paid?'paid':i===paid?'next':'';
+    return `<div class="${st}"><i>${st==='paid'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>
+      <div><b>${PAY_MON[i]}</b><small>${st==='paid'?'Paid':st==='next'?(i?'Due '+PAY_DUE[i]:'Pay today'):PAY_DUE[i]}</small></div><em>${rs(each)}</em></div>`}).join('')}</div>`}
   const PAY_DUE=['Today','5 Jan','4 Feb'],PAY_DAY=['Today','Day 30','Day 60'];
   function payStep(n){if(n>P.step){P.step=n;paySave()}document.querySelectorAll('#payPitch .step').forEach((s,i)=>s.classList.toggle('done',i<P.step))}
   function payUsed(){return P.plan?P.plan.total-P.plan.paid*P.plan.each:0}
@@ -2689,11 +2694,9 @@ html.real .status{display:none}
       <button data-pay="${P.on?'scan':'act'}"><span>${sv('scan')}</span>Scan &amp; pay</button>
       <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
     let due='';
-    if(p){const mon=['December','January','February'],left=p.total-p.paid*p.each;
+    if(p){const left=p.total-p.paid*p.each;
       due=`<div class="pw-sched"><div class="hd"><div><small>${p.store} · Pay in 3</small><b>${rs(left)} left</b></div><span>${p.paid} of 3 paid</span></div>
-      <div class="pw-tl">${[0,1,2].map(i=>{const st=i<p.paid?'paid':i===p.paid?'next':'';
-        return `<div class="${st}"><i>${st==='paid'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>
-          <div><b>${mon[i]}</b><small>${st==='paid'?'Paid':st==='next'?'Due '+PAY_DUE[i]:PAY_DUE[i]}</small></div><em>${rs(p.each)}</em></div>`}).join('')}</div>
+      ${payTL(p.paid,p.each)}
       <button class="pw-paybtn" data-pay="next">Pay ${rs(p.each)} now</button></div>`}
     const rows=[];
     if(p){for(let i=p.paid-1;i>=0;i--)rows.push(['✓',`Payment ${i+1} of 3`,PAY_DUE[i]==='Today'?'Today':PAY_DUE[i],'−'+rs(p.each),'ok']);
@@ -2735,9 +2738,9 @@ html.real .status{display:none}
     const m=S.payMode,room=P.limit-payUsed();
     document.querySelectorAll('#paySeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
     let body,btn='Pay with Face ID';
-    if(m==='full')body=`<div class="pay-tl"><div class="hd"><b>1 payment</b></div><div class="st now"><i></i><span>Today</span><b>${rs(12000)}</b></div></div>`;
+    if(m==='full')body=`<div class="pay-tl"><div class="hd"><b>1 payment</b></div><div class="pw-tl"><div class="next"><i></i><div><b>December</b><small>Pay today</small></div><em>${rs(12000)}</em></div></div></div>`;
     else{body=`<div class="pay-tl"><div class="hd"><b>3 payments</b><span class="pay-chip ok">0% interest</span></div>
-      ${[0,1,2].map(i=>`<div class="st${i?'':' now'}"><i></i><span>${i?PAY_DUE[i]:'Today'}</span><b>${rs(4000)}</b></div>`).join('')}</div>`;
+      ${payTL(0,4000)}</div>`;
       if(!P.on){body+=`<div class="pay-lock">🔓 <span>Turn on Buy Now Pay Later first.</span></div>`;btn='Turn on'}
       else if(room<12000){body+=`<div class="pay-lock">⚠️ <span>Only ${rs(room)} left on your limit.</span></div>`;btn=null}}
     $('#paySplitBody').innerHTML=body;
@@ -2756,7 +2759,8 @@ html.real .status{display:none}
     paySave();renderPay();
     $('#payOkBody').innerHTML=`<div class="pay-ok"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>Paid ${rs(full?12000:4000)}</h2><div class="sub">Nimal Stores</div></div>
-      <div class="sh-rows" style="margin-top:18px">${full?`<div><span>Paid with</span><b>Dialog Pay</b></div>`:`<div><span>Next</span><b>${rs(4000)} · 5 Jan</b></div><div><span>Last</span><b>${rs(4000)} · 4 Feb</b></div>`}
+      ${full?'':`<div class="pay-tl"><div class="hd"><b>Your plan</b><span class="pay-chip ok">1 of 3 paid</span></div>${payTL(1,4000)}</div>`}
+      <div class="sh-rows" style="margin-top:18px">${full?`<div><span>Paid with</span><b>Dialog Pay</b></div>`:''}
       <div><span>Star Points</span><b>+${full?120:40}</b></div></div>
       <div class="pay-cta"><button class="btn" data-pay="home">Done</button></div>`;
     go('payok');S.stack=['pay','payok'];

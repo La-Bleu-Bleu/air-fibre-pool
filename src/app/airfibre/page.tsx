@@ -97,14 +97,14 @@ export default async function HomePage() {
         </Link>
       )}
 
-      {/* SpotFinder entry (PRD: "Find the best spot") */}
-      <Link href="/spot" className="card mt-4 flex items-center gap-3 p-4">
+      {/* SpotFinder entry (PRD: "Find the best spot"), for anyone whose speeds disappoint */}
+      <Link href="/spot?flow=fix" className="card mt-4 flex items-center gap-3 p-4">
         <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-[14px] text-white">
           <Radio size={20} />
         </span>
         <span className="flex-1">
-          <span className="block text-sm font-semibold">Find the best spot for your router</span>
-          <span className="text-xs text-muted">Check signal around your home before you plug in</span>
+          <span className="block text-sm font-semibold">Slow speeds?</span>
+          <span className="text-xs text-muted">Find the best spot for your router</span>
         </span>
         <ChevronRight size={18} className="text-muted" />
       </Link>

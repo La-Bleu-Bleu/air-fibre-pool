@@ -30,6 +30,9 @@ interface Props {
   best: SectorLink;
   floor: number;
   demo: boolean; // demo scenarios use the sample scan
+  step?: { n: number; of: number };
+  /** Shown under the scan screen's title: which way the tower is, and which room to start in */
+  hint?: React.ReactNode;
   room: RoomModel | null;
   onRoom: (r: RoomModel | null) => void;
   manualSpots: SpotInput[];
@@ -52,7 +55,7 @@ export function WalkStep(props: Props) {
 
 // ─── Scan ───────────────────────────────────────────────────────────────────
 
-function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onBack }: Props) {
+function Scan({ best, demo, step, hint, onRoom, heading, compassStatus, onEnableCompass, onBack }: Props) {
   const { videoRef, state: camera } = useCamera(true);
   const scan = useRoomScan(videoRef, heading);
   const [sample, setSample] = useState<{ progress: number; found: string[] } | null>(null);
@@ -99,11 +102,12 @@ function Scan({ best, demo, onRoom, heading, compassStatus, onEnableCompass, onB
   return (
     <div className="pb-48">
       <FlowHeader
-        step={{ n: 3, of: 4 }}
+        step={step}
         title="Scan your room"
         subtitle="Stand in the middle of the room and turn on the spot, all the way round, like filming a 360° video. Any direction is fine to start."
         onBack={onBack}
       />
+      {hint && <div className="mx-4 mb-3">{hint}</div>}
 
       <div className="relative mx-4 aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-brand-900">
         <video ref={videoRef} playsInline muted className={`absolute inset-0 size-full object-cover ${camera === "live" ? "" : "hidden"}`} />
@@ -270,7 +274,7 @@ interface Editable {
   answered: boolean;
 }
 
-function Review({ scenario, best, floor, room, onRoom, manualSpots, onManualSpots, onBack, onDone }: Props & { room: RoomModel }) {
+function Review({ scenario, best, floor, step, room, onRoom, manualSpots, onManualSpots, onBack, onDone }: Props & { room: RoomModel }) {
   const initial = suggestSpots(room, best.bearingDeg, floor);
   const [items, setItems] = useState<Editable[]>(() => initial.suggestions.map((s) => ({ s, include: true, answered: false })));
   const [adding, setAdding] = useState(false);
@@ -281,7 +285,7 @@ function Review({ scenario, best, floor, room, onRoom, manualSpots, onManualSpot
   return (
     <div className="pb-44">
       <FlowHeader
-        step={{ n: 3, of: 4 }}
+        step={step}
         title={items.length ? "Suggested spots" : "Add your spots"}
         subtitle={
           items.length

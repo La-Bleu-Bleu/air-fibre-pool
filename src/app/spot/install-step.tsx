@@ -15,6 +15,7 @@ import { BottomBar, ClassChip, FlowHeader } from "./ui";
 export function InstallStep({
   chosen,
   ranked,
+  moved,
   onBack,
   onTry,
   onScanAgain,
@@ -22,6 +23,8 @@ export function InstallStep({
 }: {
   chosen: SpotPrediction;
   ranked: SpotPrediction[];
+  /** The router was already online and has been moved (slow speeds), rather than plugged in for the first time */
+  moved?: boolean;
   onBack: () => void;
   onTry: (p: SpotPrediction) => void;
   /** Same home and tower, new room scan */
@@ -55,13 +58,13 @@ export function InstallStep({
 
   return (
     <div className="pb-40">
-      <FlowHeader title={measured ? "Your router is online" : "Plug in your router"} subtitle={`At “${chosen.spot.name}”`} onBack={onBack} />
+      <FlowHeader title={measured ? (moved ? "Signal after the move" : "Your router is online") : moved ? "Checking your router" : "Plug in your router"} subtitle={`At “${chosen.spot.name}”`} onBack={onBack} />
       <div className="space-y-4 px-4">
         <section className="card p-5">
           {!measured ? (
             <>
               <p className="flex items-center gap-2 font-semibold">
-                <Loader2 size={18} className="animate-spin text-brand-ink" /> {progress < 50 ? "Waiting for your router to connect…" : "Measuring signal…"}
+                <Loader2 size={18} className="animate-spin text-brand-ink" /> {moved ? "Reading your router's signal…" : progress < 50 ? "Waiting for your router to connect…" : "Measuring signal…"}
               </p>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface-muted">
                 <div className="bg-brand-gradient h-full rounded-full transition-[width]" style={{ width: `${progress}%` }} />

@@ -11,11 +11,16 @@ import { BottomBar, ClassChip, confidenceLabel, FlowHeader, pathSummary, Primary
 export function ResultsStep({
   ranked,
   best,
+  step,
+  cta = "I've placed it at #1",
   onBack,
   onInstall,
 }: {
   ranked: RankedResult;
   best: SectorLink;
+  step?: { n: number; of: number };
+  /** The main button: what happens with the #1 spot in this flow */
+  cta?: string;
   onBack: () => void;
   onInstall: (p: SpotPrediction) => void;
 }) {
@@ -24,7 +29,7 @@ export function ResultsStep({
   return (
     <div className="pb-40">
       <FlowHeader
-        step={{ n: 4, of: 4 }}
+        step={step}
         title={ranked.viable ? "Your best spots" : "No spot here will work well"}
         subtitle={`Tower ${(best.distanceM / 1000).toFixed(1)} km ${compassWord(best.bearingDeg)} · ${pathSummary(best)}`}
         onBack={onBack}
@@ -70,7 +75,7 @@ export function ResultsStep({
       {top && (
         <BottomBar>
           <PrimaryButton onClick={() => onInstall(top)}>
-            <PlugZap size={18} /> {ranked.viable ? `I've placed it at #1` : "Try the best one anyway"}
+            <PlugZap size={18} /> {ranked.viable ? cta : "Try the best one anyway"}
           </PrimaryButton>
         </BottomBar>
       )}

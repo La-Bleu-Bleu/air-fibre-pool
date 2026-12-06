@@ -51,7 +51,7 @@ The static part came from the `dialog-prototype` repo and is described in [docs/
 How Air Fibre fits in:
 - **Only inside MyDialog:** Air Fibre's home is `/airfibre`. Its pages open in MyDialog's frame. Opened on their own (a typed or old link), they go to `/?open=airfibre&path=<page>`, which opens that page inside MyDialog (the script in `src/app/layout.tsx`). Sign-in, `/privacy`, `/admin`, and SpotFinder and the coverage check (public, for the QR code on the box) still open on their own.
 - **Demo mode:** the tiles open `/demo?to=/airfibre` or `/demo?to=/spot`, which keeps demo mode on (and any demo household in progress). **Exit presentation mode** (`POST /demo/exit`) clears it and goes to sign-in.
-- **One look:** one palette across MyDialog, 5G Boosters, Games and Air Fibre: plum `#6d1b5f` (brand), crimson `#e1195b` (actions), orange `#f37021` (warmth), gold `#ffc93c` (highlights), warm neutrals. Booster types stay colour-coded inside it (Scroll pink-crimson, Clutch plum, Binge orange), and so do household members (crimson, orange, orchid, gold, rose; Home is plum). Air Fibre's side is `src/app/globals.css`: Poppins, white cards with a soft shadow (`card`), sentence-case buttons (`btn-primary` crimson, `btn-ghost` soft plum), gradient banners with the triangle motif (`bg-banner`); MyDialog's is the "Harmony pass" block in `public/mydialog/index.html`. There's no Air Fibre tab bar: its home has 5G Boosters-style shortcuts (Pool, Allocate, Household, Alerts), MyDialog's top bar carries the page title (pages don't repeat it), and Back steps back. Star Points show as a gold-to-crimson coin with a star. The Air Fibre tile is highlighted like 5G Boosters'.
+- **One look:** one palette across MyDialog, 5G Boosters, Games and Air Fibre: plum `#6d1b5f` (brand), crimson `#e1195b` (actions), orange `#f37021` (warmth), gold `#ffc93c` (highlights), warm neutrals. Household members are colour-coded inside it (crimson, orange, orchid, gold, rose; Home is plum). Air Fibre's side is `src/app/globals.css`: Poppins, white cards with a soft shadow (`card`), sentence-case buttons (`btn-primary` crimson, `btn-ghost` soft plum), gradient banners with the triangle motif (`bg-banner`); MyDialog's is the "Harmony pass" block in `public/mydialog/index.html`. There's no Air Fibre tab bar: its home has 5G Boosters-style shortcuts (Pool, Allocate, Household), MyDialog's top bar carries the page title (pages don't repeat it), and Back steps back. Star Points show as a gold-to-crimson coin with a star. The Air Fibre tile is highlighted like 5G Boosters'.
 - **Titles:** Air Fibre tells MyDialog which page is showing (`src/components/embed-bridge.tsx`, a `postMessage` to the same site), and MyDialog's top bar shows that page's title.
 - **View as:** the side panel's **Air Fibre** row (Nadeesha, Amma, Malli, Thaththa, Nangi) switches who the demo household is seen as (`POST /demo/viewer`) and reloads the open page.
 - **One persona:** the demo household is Nadeesha's family from 5G Boosters (Amma, Thaththa, Malli, Nangi) with the same numbers, and Nadeesha is 077 123 4567 in both. Member ids still follow the deck (`partner`, `kid1`…). The screenshots in `presentation/` still show the old "Partner / Kid" labels.
@@ -106,22 +106,30 @@ DIA never changes anything itself: for Air Fibre it prepares a **confirm card** 
 
 ## SpotFinder (router placement)
 
-A working prototype of the *AirFiber SpotFinder* PRD: find the best place for the Air Fibre router **before** plugging it in.
-Open it from the Home card **Find the best spot for your router**, or go to `/spot`. It works without signing in, as it would from a QR code on the box.
+A working prototype of the *AirFiber SpotFinder* PRD: find the best place for the Air Fibre router. It works without signing in, as it would from a QR code on the box. Three paths, picked by the link (`/spot?flow=…`):
 
-**The flow:**
-1. **Confirm your home.** Live map (OpenStreetMap) with the phone's GPS, a draggable pin and a floor picker.
-2. **Your best tower.** Ranks nearby towers by *predicted* signal, not distance, and says so when the best isn't the nearest. Shows a live compass arrow to the antenna and its elevation angle.
-3. **Scan your room.** Stand in the middle and turn slowly all the way round with the camera on. A ring fills in as you turn, with the tower marked on it. Everything is processed on the phone (`src/app/spot/room-scan.ts`):
+| Path | Opens from | Steps |
+|---|---|---|
+| **Upgrade** (`upgrade`): Dialog 4G Home Broadband customers moving to 5G | The **Upgrade to 5G Air Fibre** banner on the MyDialog home | Intro with today's 4G service and 5G at their address → confirm the home (address from the account) and floor → scan → best spots → **Request my upgrade** (same account and number, router delivered, 4G router collected) → when it arrives, plug in and check |
+| **New** (`new`): new to Dialog | The coverage check (`/check`), or the first screen | Pin the home and floor, with 5G at that address → scan → best spots → **Order Air Fibre** → when it arrives, plug in and check |
+| **Slow speeds** (`fix`): Air Fibre customers | The Air Fibre home card **Slow speeds? Find the best spot for your router** | Their router's signal now (demo: Marginal, on the floor behind a wall) and floor → scan → best spots → **I've moved it to #1** → signal after the move |
+
+`/spot` with no flow asks "Do you have Dialog 4G Home Broadband today?" and branches to Upgrade or New. The demo account address and router room are constants at the top of `src/app/spot/spot-finder.tsx`; nothing is ordered.
+
+The tower doesn't have its own screen any more: it's worked out from the home pin, and the scan screen says which way it is and which room to start in ("Your best tower is 1.2 km to the west… start in a room on the west side, ideally with a window facing west").
+
+**The steps:**
+1. **Your home.** Live map (OpenStreetMap) with the phone's GPS (new) or the account address (upgrade), a draggable pin, a floor picker and the 5G verdict for that address. The towers are ranked by *predicted* signal, not distance, behind the scenes.
+2. **Scan your room.** Stand in the middle and turn slowly all the way round with the camera on. A ring fills in as you turn, with the tower marked on it. Everything is processed on the phone (`src/app/spot/room-scan.ts`):
    - **compass heading + brightness** of each direction finds bright openings (windows and doorways in daylight)
    - **on-device object recognition** (TensorFlow.js COCO-SSD; the ~5 MB model downloads from Google's TF model storage on first use, and no images are uploaded) finds TVs, sofas and tables, where sockets are likely, and fridges and ovens, which are metal and block signal
    - `src/lib/spotfinder/suggest.ts` turns that into **up to 3 suggested spots**, in this order: windows facing the tower, then socket-friendly spots, then other windows. It also produces cautions ("Keep the router away from the fridge", "too dark", "only part of the room scanned"). Each card has one-tap checks ("Is this a window?", "Socket within reach?") and shows its predicted class.
    - **Add a spot yourself** keeps the manual mode (PRD Tier C) as a fallback.
-   - Demo scenarios, and phones without a compass or camera, get a **sample scan**: a scripted sweep with a typical living room laid out around the tower.
-4. **Your best spots.** The top 2–3, ranked with the PRD's scoring, each with class (Excellent / Good / Marginal / Not viable), confidence %, plain reasons and a trade-off. If nothing reaches Good, it says so and lists alternatives.
-5. **Install check.** A simulated live signal reading (no real router), a "weaker than predicted → try spot #2" path, and placement feedback.
+   - Phones without a compass or camera get a **sample scan**: a scripted sweep with a typical living room laid out around the tower.
+3. **Your best spots.** The top 2–3, ranked with the PRD's scoring, each with class (Excellent / Good / Marginal / Not viable), confidence %, plain reasons and a trade-off. If nothing reaches Good, it says so and lists alternatives.
+4. **Install check.** A simulated live signal reading (no real router), a "weaker than predicted → try spot #2" path, and placement feedback.
 
-**Pre-sale check** (`/check`, e.g. from the QR code on the box; no longer linked from sign-in): drop a pin and get Likely / Possible / Unlikely with a reason.
+**Pre-sale check** (`/check`, e.g. from the QR code on the box; no longer linked from sign-in): drop a pin and get Likely / Possible / Unlikely with a reason, then **Find the best spot inside** opens the New path.
 
 **What's real:**
 - GPS, compass (DeviceOrientation) and camera, all needing HTTPS. iPhone asks for motion permission when you tap "Turn on compass".
@@ -129,8 +137,8 @@ Open it from the Home card **Find the best spot for your router**, or go to `/sp
 - `npm test` checks the engine against the PRD's worked numbers (Fresnel 4.63 / 6.55 / 10.35 m, FSPL 109.34 dB, bulge 0.37 m, RSRP −59.5 dBm) and the standard Vincenty reference.
 
 **What's demo data:**
-- Towers and the obstacles between home and tower are generated per scenario in `scenarios.ts`, shaped like the PRD's tower fields, so a real site list can replace them.
-- Scenarios: *My location* (generated around your GPS), plus fixed places for the PRD edge cases: Nugegoda suburban (best ≠ nearest), Colombo 03 high-rise, Ratnapura monsoon trees, Kandy hill country, and a remote valley with no good spot.
+- Towers and the obstacles between home and tower are generated around the pinned home in `scenarios.ts`, shaped like the PRD's tower fields, so a real site list can replace them.
+- The app always uses *My location* (generated around the pin). The fixed places for the PRD edge cases stay in `scenarios.ts` for the tests: Nugegoda suburban (best ≠ nearest), Colombo 03 high-rise, Ratnapura monsoon trees, Kandy hill country, and a remote valley with no good spot.
 - The ML residual model, the label pipeline and real router readings aren't built. The install step is simulated.
 
 ## Branding

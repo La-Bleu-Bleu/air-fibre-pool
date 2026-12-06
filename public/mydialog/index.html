@@ -1239,7 +1239,7 @@ html.real .status{display:none}
 .pw-bar i{display:block;height:100%;border-radius:inherit;background:#fff;transition:width .8s cubic-bezier(.3,.8,.2,1)}
 .pw-bot{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:10px;letter-spacing:.04em}
 .pw-on{position:absolute;right:16px;top:50%;transform:translateY(-10%);padding:10px 16px;border-radius:10px;background:#fff;color:var(--crimson);font-weight:700;font-size:14px;z-index:1}
-.pw-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+.pw-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 4px}
 .pw-acts button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink)}
 .pw-acts button span{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--card,#fff);color:var(--crimson);box-shadow:0 1px 0 var(--line,#eee),0 6px 14px -10px rgba(0,0,0,.3)}
 .pw-acts button span svg{width:22px;height:22px}
@@ -2618,7 +2618,6 @@ html.real .status{display:none}
   const paySave=()=>{try{localStorage.setItem(PAYK,JSON.stringify(P))}catch(_){}};
   const rs=n=>'Rs. '+fmt(n);
   const PAY_DUE=['Today','5 Jan','4 Feb'],PAY_DAY=['Today','Day 30','Day 60'];
-  const PAY_STORES=[['🛒','Nimal Stores','Kurunegala'],['📱','Lanka Mobile Hub','Colombo 04'],['💊','City Pharmacy','Kandy'],['🛋️','Home Plus','Nugegoda']];
   function payStep(n){if(n>P.step){P.step=n;paySave()}document.querySelectorAll('#payPitch .step').forEach((s,i)=>s.classList.toggle('done',i<P.step))}
   function payUsed(){return P.plan?P.plan.total-P.plan.paid*P.plan.each:0}
   function renderPay(){
@@ -2636,8 +2635,7 @@ html.real .status{display:none}
     const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
     const acts=`<div class="pw-acts">
       <button data-pay="${P.on?'scan':'act'}"><span>${sv('scan')}</span>Scan &amp; pay</button>
-      <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button>
-      <button data-pay="stores"><span>${sv('store')}</span>Stores</button></div>`;
+      <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
     let due='';
     if(p)due=`<div class="pw-due"><div><small>Next payment · ${PAY_DUE[p.paid]}</small><b>${rs(p.each)}</b></div>
       <div class="pw-dots">${[0,1,2].map(i=>`<i class="${i<p.paid?'paid':i===p.paid?'next':''}"></i>`).join('')}</div>
@@ -2649,9 +2647,7 @@ html.real .status{display:none}
     const act=`<div class="sec-h"><b>Activity</b></div>`+(rows.length
       ?`<div class="pw-list">${rows.map(r=>`<div class="pw-tx"><span class="ic ${r[4]}">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><b class="amt">${r[3]}</b></div>`).join('')}</div>`
       :`<div class="pw-empty">No purchases yet</div>`);
-    h.innerHTML=card+acts+due+act+`
-      <div class="sec-h" id="payStoresH"><b>Partner stores</b><span class="sub">0% interest</span></div>
-      <div class="pay-stores">${PAY_STORES.map(s=>`<button class="pay-store" data-pay="scan"><span class="ic">${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('')}</div>`;
+    h.innerHTML=card+acts+due+act;
   }
   Object.assign(TITLES,{pay:'Buy Now Pay Later',payact:'Buy Now Pay Later',payscan:'Scan & pay',paysplit:'Pay',payok:'Buy Now Pay Later',paydone:'Buy Now Pay Later'});
   function openPay(start){payPushHide();renderPay();openMini(start||'pay',false,'pay');if(start==='payscan')payScan()}
@@ -2718,7 +2714,7 @@ html.real .status{display:none}
     const bar=$('#payGrowBar');bar.classList.remove('grown');go('paydone');S.stack=['pay','paydone'];renderPay();setTimeout(()=>bar.classList.add('grown'),100)}
   $('#payShopAgain').onclick=()=>{go('pay','reset');renderPay();go('payscan');payScan()};
   document.addEventListener('click',e=>{const x=e.target.closest('#mini [data-hx]');if(x){hxNote(x.dataset.hx);return}const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
-    if(a==='act')payAct();else if(a==='scan'){go('payscan');payScan()}else if(a==='next')payNext();else if(a==='stores'){const t=$('#payStoresH');t&&t.scrollIntoView({behavior:'smooth',block:'start'})}else if(a==='home'){renderPay();go('pay','pop')}});
+    if(a==='act')payAct();else if(a==='scan'){go('payscan');payScan()}else if(a==='next')payNext();else if(a==='home'){renderPay();go('pay','pop')}});
   // side panel: each step jumps to its touchpoint
   $('#payPitch').onclick=e=>{const s=e.target.closest('[data-pstep]');if(!s)return;const n=+s.dataset.pstep;
     if(n===1){if(mini.classList.contains('on'))closeMini();setTimeout(payPush,mini.classList.contains('on')?0:50);return}

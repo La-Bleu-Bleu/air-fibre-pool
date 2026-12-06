@@ -1231,14 +1231,16 @@ html.real .status,html.solo .status{display:none}
 .bd-hero h2{font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.02em;margin-top:14px}
 .bd-hero p{font-size:13px;opacity:.88;margin-top:8px;line-height:1.45}
 .bd-hero .bd-ic{position:absolute;right:18px;bottom:14px;font-size:38px;opacity:.9;animation:payPop .6s cubic-bezier(.2,1.6,.4,1)}
-.bd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.bd-tiles>div{background:var(--card);border-radius:16px;padding:12px 10px;box-shadow:var(--shadow)}
-.bd-tiles b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--c2)}
-.bd-tiles small{display:block;font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:3px}
 .bd-best{display:flex;gap:12px;align-items:center;margin-top:12px;background:var(--card);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);font-size:13px;line-height:1.4}
 .bd-best .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;background:color-mix(in srgb,var(--c1) 14%,#fff)}
 .bd-best small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .bd-best b{color:var(--c2)}
+.bd-top{margin-top:12px;background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);font-size:13px;line-height:1.45}
+.bd-top-h{display:flex;gap:12px;align-items:center}
+.bd-top-h .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;background:color-mix(in srgb,var(--c1) 14%,#fff)}
+.bd-top-h small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bd-top-h b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--c2)}
+.bd-top p{margin-top:10px;color:var(--ink)}
 .bd-acts{display:grid;gap:8px;margin-top:14px}
 .bd-acts .btn{grid-column:1/-1;margin-top:0}
 .bd-acts .ghost{grid-column:1/-1;padding:13px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:14px;color:var(--ink)}
@@ -2152,44 +2154,35 @@ html.real .status,html.solo .status{display:none}
     $('#bstPushTxt').innerHTML=`Your ${BT[k].name} ends in ${Math.max(1,Math.ceil((a.end-Date.now())/60e3))} min. <b>Add 3 hours for Rs ${EXT.price}</b> (usually Rs ${EXT.was}).`;
     S.pushAct='extend';const n=$('#bstPush');n.classList.add('show');clearTimeout(S.extT);S.extT=setTimeout(()=>n.classList.remove('show'),8000);
   }
-  // ---- Boost summary: when a booster ends, show what it made possible. People remember how something ends, so the
-  // end shows the difference: outcomes in the words of the booster's type, compared with the user's own usual speed,
-  // never against a made-up slow line. No data used or average speed: they read like a bill. A barely used boost gets a
-  // gentle note instead of a celebration. Prototype: the numbers are simulated from the booster's length.
-  const BASE_MBPS=24; // the user's usual 4G speed here (a real build: measured before the boost)
+  // ---- Boost summary: when a booster ends, show what it made possible. People remember how something ends.
+  // It leads with the top speed and what it makes possible, which Dialog's network can measure for a real booster. Nothing it can't see inside encrypted apps (HD, buffering,
+  // reels, matches), and no data used or average speed: they read like a bill. The top speed is turned into something
+  // you'd feel: how long a download would take at it. A barely used boost gets a gentle note instead.
+  // Prototype: the numbers are simulated from the booster's length.
   const hm=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+(m%60)+' min':''}`:`${m} min`;
+  const dlTime=sec=>sec<60?`${Math.max(1,Math.round(sec))} seconds`:sec<600?`${Math.floor(sec/60)} min${Math.round(sec%60)?' '+Math.round(sec%60)+' s':''}`:hm(Math.round(sec/60));
+  // what the top speed means, in the booster's world (GB × 8000 ÷ Mbps = seconds)
+  const BD_DL={binge:['an HD movie',4],clutch:['a big game update',2],scroll:['a 30-minute HD video',1]};
   function boostStats(a,quiet){
     let sd=Math.abs(Math.floor(a.end/1000))%2147483646+1;const r=()=>(sd=sd*16807%2147483647)/2147483647;
     const t=a.type,dur=Math.max(1,Math.round(a.dur/60e3)),used=Math.max(1,Math.round(dur*(quiet?.05:.6+r()*.25)));
-    const avg=Math.round(150+r()*70),top=Math.round(avg*(1.5+r()*.3)),fast=Math.max(2,Math.round(avg/BASE_MBPS));
-    const app=BT[t].apps[Math.floor(r()*2)][0],at=new Date(a.end-a.dur+(.3+r()*.5)*a.dur).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();
-    return {t,dur,used,top,fast,app,at,quiet:!!quiet||used<Math.max(5,dur*.1),r};
+    const top=Math.round(250+r()*150);
+    const at=new Date(a.end-a.dur+(.3+r()*.5)*a.dur).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();
+    return {t,dur,used,top,at,quiet:!!quiet||used<Math.max(5,dur*.1)};
   }
   function boostSummaryHTML(x){
-    const b=BT[x.t],T=hm(x.dur);let head,sub,tiles,best;
+    const b=BT[x.t],T=hm(x.dur);let head,sub,card;
     if(x.quiet){
       head=`A quiet one`;sub=`Your ${T} ${b.name} has ended. You were away for most of it, so it only got ${hm(x.used)} of use.`;
-      tiles='';best=['💡','Next time',`Switch it on right before you ${{binge:'start watching',clutch:'jump into a match',scroll:'start scrolling'}[x.t]}, so every minute counts.`];
-    }else if(x.t==='binge'){
-      const stalls=Math.max(2,Math.round(x.used/15));
-      head=`${hm(x.used)} of HD streaming.<br>Zero buffering.`;
-      tiles=[['HD','the whole time'],['0',`buffering · about ${stalls} on 4G`],[`${x.fast}×`,'faster than your usual 4G']];
-      best=['🚀','Fastest moment',`<b>${x.top} Mbps</b> on ${x.app} at ${x.at}`];
-    }else if(x.t==='clutch'){
-      const games=Math.max(1,Math.round(x.used/20)),ping=14+Math.floor(x.r()*8),usual=56+Math.floor(x.r()*14);
-      head=`${games} match${games>1?'es':''} at ${ping} ms ping.<br>No lag spikes.`;
-      tiles=[[`${ping} ms`,`ping · ${usual} ms usually`],['0',`lag spikes · about ${Math.max(2,Math.round(games*1.5))} on 4G`],[`${x.fast}×`,'faster game downloads']];
-      best=['🏆','Smoothest moment',`<b>${ping-4} ms</b> in ${x.app} at ${x.at}`];
+      card=`<div class="bd-best"><span class="ic">💡</span><span><small>Next time</small>Switch it on right before you ${{binge:'start watching',clutch:'start playing',scroll:'start scrolling'}[x.t]}, so every minute counts.</span></div>`;
     }else{
-      const reels=Math.round(x.used*2.6),calls=1+Math.floor(x.r()*3),saved=Math.max(2,Math.round(x.used*.12));
-      head=`${reels} reels and ${calls} HD video call${calls>1?'s':''}.<br>No waiting.`;
-      tiles=[[`${saved} min`,'of loading saved'],['HD','video calls'],[`${x.fast}×`,'faster than your usual 4G']];
-      best=['🚀','Fastest moment',`<b>${x.top} Mbps</b> on ${x.app} at ${x.at}`];
+      head=`Here’s what your ${b.name} could do.`;
+      const [what,gb]=BD_DL[x.t];
+      card=`<div class="bd-top"><div class="bd-top-h"><span class="ic">🚀</span><span><small>Top speed · ${x.at}</small><b>${x.top} Mbps</b></span></div>
+        <p>At that speed, <b>${what} (${gb} GB)</b> downloads in <b>${dlTime(gb*8000/x.top)}</b>.</p></div>`;
     }
-    if(!sub)sub=`Your ${T} ${b.name} has ended. Here’s what it did.`;
-    return `<div class="bd-hero"><span class="bd-k">⚡ ${x.quiet?'Boost ended':'Boost successful'}</span><h2 id="bdHead">${head}</h2><p>${sub}</p></div>
-      ${tiles?`<div class="bd-tiles">${tiles.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`:''}
-      <div class="bd-best"><span class="ic">${best[0]}</span><span><small>${best[1]}</small>${best[2]}</span></div>
+    return `<div class="bd-hero"><span class="bd-k">⚡ ${x.quiet?'Boost ended':'Boost successful'}</span><h2 id="bdHead">${head}</h2>${sub?`<p>${sub}</p>`:''}</div>
+      ${card}
       <div class="bd-acts"><button class="btn" data-bd="done">Done</button><button class="ghost" data-bd="again">${b.ic} Boost again</button></div>`;
   }
   // a popup over whatever is on screen, with a grey layer behind; Done (or Boost again) closes it

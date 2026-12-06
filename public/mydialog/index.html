@@ -1427,13 +1427,15 @@ html.real .status,html.solo .status{display:none}
 .gd-tip p{font-size:13.5px;line-height:1.5;color:#4b4552;margin:6px 0 0}
 .gd-acts{display:flex;align-items:center;gap:10px;margin-top:14px}
 .gd-acts .gd-go{flex:1;padding:11px 14px;border-radius:12px;background:var(--crimson);color:#fff;font-weight:700;font-size:14px}
-.gd-tap{flex:1;font-size:12.5px;font-weight:700;color:var(--plum)}
-.gd-more{justify-content:center;gap:28px;margin-top:6px}
+.gd-two{display:grid;grid-template-columns:1fr 1fr;gap:10px} /* Back keeps the left half; a main button alone spans both */
+.gd-two>:only-child:not(.gd-back){grid-column:1/-1}
+.gd-wait{display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+.gd-more{justify-content:center;gap:28px;margin-top:8px}
+.gd-acts+.gd-more{margin-top:4px}
 .gd-x{font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 4px}
 .gd-x:hover{color:var(--crimson)}
-.gd-back{font-size:12.5px;font-weight:700;color:var(--plum);padding:8px 10px 8px 4px;margin-right:-4px;flex:none}
-.gd-back:hover{color:var(--crimson)}
-.gd-skip{font-size:12.5px;font-weight:700;color:var(--crimson);padding:8px 4px}
+.gd-back{padding:10px 14px;border-radius:12px;border:1.5px solid #eadde6;background:#fff;color:var(--plum);font-weight:700;font-size:14px}
+.gd-back:hover{border-color:var(--plum)}
 .gd-pills{display:grid;gap:10px;margin-top:14px}
 .gd-pill{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid #eee3ea;background:#fff;transition:border-color .2s,transform .15s}
 .gd-pill:hover{border-color:var(--crimson)}.gd-pill:active{transform:scale(.98)}
@@ -3539,9 +3541,12 @@ html.real .status,html.solo .status{display:none}
     const P_=GP[gd.p],s=gd.step,n=P_.steps.filter(x=>!(x.skip&&x.skip())).length,k=P_.steps.slice(0,gd.i+1).filter(x=>!(x.skip&&x.skip())).length;
     const info=gInfo(s)||gd.soft,txt=typeof s.text==='function'?(gd.el?s.text(gd.el):''):s.text;
     gTip.classList.remove('wide');
+    // Back and the main button side by side; Exit as a quiet link underneath
+    const back=gBackTo()!=null,prim=info||gd.lost?`<button class="gd-go" data-g="next">${info?'Next':'Skip step'}</button>`:s.wait?'<span class="gd-wait">One moment…</span>':'';
     gBody.innerHTML=`<div class="gd-k">${P_.name}<span>${k} of ${n}</span></div><div class="gd-bar"><i style="width:${Math.round(k/n*100)}%"></i></div>
       <h4>${s.title}</h4><p>${txt}</p>
-      <div class="gd-acts">${gBackTo()!=null?'<button class="gd-back" data-g="back" aria-label="Back to the previous step">‹ Back</button>':''}${info?'<button class="gd-go" data-g="next">Next</button>':s.wait?'<span class="gd-tap">One moment…</span>':'<span class="gd-tap"></span>'}${gd.lost?'<button class="gd-skip" data-g="next">Skip step</button>':''}<button class="gd-x" data-g="exit">Exit guided flow</button></div>`;
+      ${back||prim?`<div class="gd-acts gd-two">${back?'<button class="gd-back" data-g="back" aria-label="Back to the previous step">‹ Back</button>':''}${prim}</div>`:''}
+      <div class="gd-acts gd-more"><button class="gd-x" data-g="exit">Exit guided flow</button></div>`;
     gd.html=info+'|'+gd.lost+'|'+txt;
   }
   function gLoop(){
@@ -3644,7 +3649,7 @@ html.real .status,html.solo .status{display:none}
     gCard(`<div class="gd-k">Guided flow</div><h4 style="margin-top:8px;font-size:20px">Pick a pillar to walk through</h4>
       <p>We’ll point at each tap. The rest of the screen is paused, so just follow the highlight. About 2 minutes each.</p>
       <div class="gd-pills">${GORDER.map(k=>{const g=GP[k];return `<button class="gd-pill" data-g="p:${k}"><span class="gi"${k==='pay'?' style="font-size:13px"':''}>${g.ic}</span><span><b>${g.name}</b><small>${g.sub}</small></span>${gd.done[k]?'<em>✓ Done</em>':''}</button>`}).join('')}</div>
-      <div class="gd-acts"><span class="gd-tap"></span><button class="gd-x" data-g="exit">Exit guided flow</button></div>`);
+      <div class="gd-acts gd-more"><button class="gd-x" data-g="exit">Exit guided flow</button></div>`);
   }
   function guidePillar(k){
     const g=GP[k];gd.p=k;gd.i=0;gd.hist=[];

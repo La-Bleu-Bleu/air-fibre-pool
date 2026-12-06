@@ -2817,7 +2817,7 @@ html.real .status,html.solo .status{display:none}
   function payScan(){const f=$('#payFrame'),t=$('#payTag');f.classList.remove('found');t.classList.remove('found');t.textContent='Scanning…';
     $('#payScanChip').textContent=P.on?`✦ ${rs(P.limit-payUsed())} available`:'✦ Pay later available';
     clearTimeout(payScanT);payScanT=setTimeout(()=>{if(S.view!=='payscan')return;f.classList.add('found');t.classList.add('found');t.textContent='✓ LankaQR found';payStep(3);
-      payScanT=setTimeout(()=>{if(S.view==='payscan'){S.payMode=P.on&&P.limit-payUsed()>=12000?'p3':S.payMode||'p3';renderSplit();go('paysplit')}},800)},1600)}
+      payScanT=setTimeout(()=>{if(S.view==='payscan'){S.payMode=P.plan?'full':'p3';renderSplit();go('paysplit');S.stack=S.stack.filter(v=>v!=='payscan')}},800)},1600)}
   // 4 · split preview & Face ID
   S.payMode='p3';
   function renderSplit(){
@@ -2828,9 +2828,10 @@ html.real .status,html.solo .status{display:none}
     else{body=`<div class="pay-tl"><div class="hd"><b>3 payments</b><span class="pay-chip ok">0% interest</span></div>
       ${payTL(0,4000)}</div>`;
       if(!P.on){body+=`<div class="pay-lock">🔓 <span>Turn on Buy Now Pay Later first.</span></div>`;btn='Turn on'}
+      else if(P.plan){body+=`<div class="pay-lock">⏳ <span>Finish your current plan first.</span></div>`;btn=null}
       else if(room<12000){body+=`<div class="pay-lock">⚠️ <span>Only ${rs(room)} left on your limit.</span></div>`;btn=null}}
     $('#paySplitBody').innerHTML=body;
-    const b=$('#payAuth');b.hidden=!btn;if(btn)b.textContent=btn;
+    const b=$('#payAuth');b.hidden=!btn;b.style.display=btn?'':'none';if(btn)b.textContent=btn;
   }
   $('#paySeg').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.payMode=b.dataset.mode;renderSplit()};
   function payFaceId(then){const fx=$('#payFace');fx.classList.remove('ok');fx.querySelector('p').textContent='Face ID';fx.classList.add('show');
@@ -2867,7 +2868,7 @@ html.real .status,html.solo .status{display:none}
     if(n===1){if(mini.classList.contains('on'))closeMini();setTimeout(payPush,mini.classList.contains('on')?0:50);return}
     if(n===2){if(P.on){toast('Already on · Reset demo to try again');openPay();return}openPay();setTimeout(payAct,380);return}
     if(n===3){openPay();setTimeout(()=>{go('payscan');payScan()},380);return}
-    if(n===4){openPay();S.payMode='p3';setTimeout(()=>{renderSplit();go('paysplit')},380);return}
+    if(n===4){openPay();S.payMode=P.plan?'full':'p3';setTimeout(()=>{renderSplit();go('paysplit')},380);return}
     if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
       openPay();setTimeout(payNext,380)}};
   payTile();payStep(P.step);
@@ -3353,9 +3354,10 @@ html.real .status,html.solo .status{display:none}
         {t:'#paySplitBody',info:true,delay:450,title:'Pay in 3, at 0%',text:'Rs 12,000 becomes 3 × Rs 4,000 with no interest: one today, then monthly.'},
         {t:'#payAuth',title:'Pay with Face ID',text:'Approve the first payment with Face ID.'},
         {t:'#payOkBody [data-pay="home"]',delay:1900,title:'Paid',text:'Rs 4,000 today. The other two are on the timeline. Tap Done.'},
-        {t:()=>$('#payHome .pw-paybtn')||$('#payHome [data-pay="next"]'),delay:500,title:'Pay on time',text:'Instalments are paid from the wallet. Tap to pay the second one.'},
-        {t:()=>$('#payHome .pw-paybtn')||$('#payHome [data-pay="next"]'),delay:400,title:'And the last one',text:'Tap to pay the third.'},
-        {t:'#v-paydone .pay-grow',info:true,delay:800,title:'The limit grows',text:'Three payments on time, so the limit rises from Rs 25,000 to Rs 40,000.'}]},
+        {t:()=>$('#payHome .pw-paybtn'),delay:500,title:'Pay on time',text:'Instalments are paid from the wallet. Tap to pay the second one.'},
+        {t:'#payOkBody [data-pay="home"]',delay:2300,title:'Paid on time',text:'2 of 3 paid. Tap Done.'},
+        {t:()=>$('#payHome .pw-paybtn'),delay:500,title:'And the last one',text:'Tap to pay the third.'},
+        {t:'#payOkBody .pw-grow',info:true,delay:2300,title:'The limit grows',text:'Three payments on time, so the limit rises from Rs 25,000 to Rs 40,000.'}]},
   };
   const GORDER=['boosters','airfibre','pay'];
   function gRect(el){

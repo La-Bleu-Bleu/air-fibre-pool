@@ -24,9 +24,10 @@ Both modes start at **/**, the MyDialog home, and have every mini program. Air F
 
 | | Presentation mode (demo) | Functional mode |
 | --- | --- | --- |
-| How | **Presentation mode** on the sign-in screen | Sign in with a mobile number |
+| How | **Presentation mode** on the sign-in screen, or **Guided flow** ("Judges click here!") for a step-by-step tutorial | Sign in with a mobile number |
 | Sign-in | None | Any Sri Lankan (077 123 4567) or Malaysian (012-345 6789) number, code **123456** |
 | Looks like | The phone, fixed in the middle of the window, with a side panel that scrolls (below the phone on a phone): **Exit presentation mode** as a back link at the top, the title, a tab per product (**5G Mobile**, **Air Fibre**, **Dialog Pay**, which is empty for now) with the steps to try (the tab follows the mini program that's open), Reset demo, Preview states (incl. **View as** for Air Fibre) | Just the phone, full screen on a phone. **Menu** in the bottom bar for feedback, name and phone, presentation mode and sign-out |
+| Guided flow | `POST /demo` with next `/?guide=1`: a fresh demo household, the browser's demo data cleared, then a pillar chooser (5G Mobile, Air Fibre, Dialog Pay). Just the app, full screen like functional mode (no side panel or phone frame), with no way out to explore. Each tutorial dims the screen except the one thing to tap and holds other taps back; info steps have Next. Works on a phone (the card sits above or below the highlight) and beside the phone on a laptop. Search "GUIDED FLOW" in `public/mydialog/index.html` | Not offered |
 | Data | Sample data: 5G Boosters and Games in the browser, the Air Fibre family-of-five household in a cookie | Your Supabase project |
 
 Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DEMO_MODE=true` (e.g. a demo-only deployment).
@@ -95,7 +96,7 @@ Signed in, MyDialog and Air Fibre share one person and one household (`supabase/
 
 ## DIA (assistant)
 
-**One DIA for everything:** the round button floating bottom-right on every screen (MyDialog home, 5G Boosters, Air Fibre) opens the same chat, and Back returns to where you were. It hides in DIA itself, Games, SpotFinder and on Air Fibre pages with a save bar (Allocate, Pool editing, setup). It lives in `public/mydialog/index.html` (search "One DIA"):
+**One DIA for everything:** on the MyDialog home it's a bar above the bottom bar ("Ask DIA anything"); everywhere else (5G Boosters, Air Fibre) it shrinks into a round button bottom-right, and grows back into the bar on the way home. Both open the same chat, and Back returns to where you were. It hides in DIA itself, Games, SpotFinder and on Air Fibre pages with a save bar (Allocate, Pool editing, setup). It lives in `public/mydialog/index.html` (search "One DIA"):
 
 - **Booster requests** (switch on a booster, send Amma one, will Netflix buffer, Sinhala and Tamil) are answered in the page, as before.
 - **Air Fibre questions** (who's running low, how much is left, give someone N GB more, what N GB would cost, switch plan, approve or decline a request, ask for more data, renewal) go to `POST /api/dia`:

@@ -7,6 +7,7 @@ import { saveAllocations } from "@/app/actions";
 import { StickyFooter } from "@/components/sticky-footer";
 import { Toast } from "@/components/toast";
 import { formatGb } from "@/lib/format";
+import { tellHost } from "@/lib/host";
 import { allocationStep } from "@/lib/pricing";
 import type { MemberBalance } from "@/lib/types";
 
@@ -45,7 +46,10 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
     startTransition(async () => {
       const result = await saveAllocations(allocs, "stay");
       if (result?.error) setError(result.error);
-      else setSavedAt(Date.now());
+      else {
+        setSavedAt(Date.now());
+        tellHost("allocate");
+      }
     });
   }
 
@@ -92,7 +96,7 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
         </ul>
 
         <div className="mt-4 flex gap-2">
-          <QuickButton onClick={splitEvenly} icon={<Divide size={15} />}>
+          <QuickButton onClick={splitEvenly} icon={<Divide size={15} />} guide="split">
             Split evenly
           </QuickButton>
           <QuickButton onClick={() => setAllocs(initial)} disabled={!changed} icon={<RotateCcw size={15} />}>
@@ -183,6 +187,7 @@ export function Allocator({ poolGb, members, setup = false }: { poolGb: number; 
               type="button"
               onClick={save}
               disabled={pending}
+              data-guide="save"
               className="btn-primary h-12 gap-2 px-5"
             >
               {pending && <Loader2 size={18} className="animate-spin" />}
@@ -224,10 +229,11 @@ function StepButton({ label, onClick, disabled, children }: { label: string; onC
   );
 }
 
-function QuickButton({ onClick, disabled, icon, children }: { onClick: () => void; disabled?: boolean; icon: React.ReactNode; children: React.ReactNode }) {
+function QuickButton({ onClick, disabled, icon, children, guide }: { onClick: () => void; disabled?: boolean; icon: React.ReactNode; children: React.ReactNode; guide?: string }) {
   return (
     <button
       type="button"
+      data-guide={guide}
       onClick={onClick}
       disabled={disabled}
       className="flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-semibold transition hover:border-brand-500 disabled:opacity-40 disabled:hover:border-border"

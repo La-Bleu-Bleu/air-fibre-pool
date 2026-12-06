@@ -442,12 +442,6 @@ body{-webkit-font-smoothing:antialiased}
 .h-ban b{font-size:23px;font-weight:800;line-height:1.02;color:#ffc93c;margin-top:6px;letter-spacing:-.01em}
 .h-ban-s{font-size:11px;opacity:.85;margin-top:6px}
 .h-ban-c{margin-top:auto;background:#ffc93c;color:#4a1240;font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px}
-.h-bal{margin:18px 16px 0;background:#fff;border-radius:16px;padding:4px 14px 18px}
-.h-tabs{display:flex;border-bottom:1px solid #ece9f0}
-.h-tabs button{flex:1;padding:12px 0 10px;font-size:13px;font-weight:600;color:#6b6874;letter-spacing:.05em;border-bottom:3px solid transparent;margin-bottom:-1px}
-.h-tabs button.on{color:#7a1268;border-color:#7a1268}
-.h-card{margin-top:14px;background:#7a1268;color:#fff;border-radius:10px;padding:14px 14px 16px;position:relative}
-.h-card span{font-size:14px;opacity:.92}.h-card b{display:block;font-size:22px;margin:6px 0 4px}.h-card small{font-size:13px;opacity:.9}
 .h-dia{position:absolute;right:-8px;bottom:-16px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#8f2a7d,#e1195b);border:3px solid #fff;display:flex;gap:5px;align-items:center;justify-content:center;box-shadow:0 6px 14px -4px rgba(122,18,104,.5)}
 .h-dia i{width:5px;height:9px;border-radius:3px;background:#fff;animation:eye 4.5s infinite}
 .h-nav{flex:none;height:76px;background:#fff;display:flex;justify-content:space-around;align-items:center;padding-bottom:8px;border-top:1px solid #ece9f0}
@@ -1052,18 +1046,18 @@ h2{font-weight:600;letter-spacing:0}
 
 /* ===== Two modes: presentation (demo) shows the side panel beside the phone; signed in it's just the phone ===== */
 html.booting .side{visibility:hidden}
-html.real .side{display:none!important}
+html.real .side,html.guided .side{display:none!important}
 /* presentation on a wide screen: the side notes scroll, the phone stays centred in the window */
 .pwrap{display:contents}
 @media (min-width:861px){
-  html:not(.real):not(.booting) .stage{align-items:flex-start;padding-top:0;padding-bottom:0}
-  html:not(.real):not(.booting) .side{margin:auto 0;padding:40px 0}
-  html:not(.real):not(.booting) .pwrap{display:flex;align-items:center;position:sticky;top:0;height:100vh;height:100dvh;flex:none}
+  html:not(.real):not(.booting):not(.guided) .stage{align-items:flex-start;padding-top:0;padding-bottom:0}
+  html:not(.real):not(.booting):not(.guided) .side{margin:auto 0;padding:40px 0}
+  html:not(.real):not(.booting):not(.guided) .pwrap{display:flex;align-items:center;position:sticky;top:0;height:100vh;height:100dvh;flex:none}
 }
 /* signed in there's no mock status bar: give the home's header room to breathe */
-html.real .h-top{padding-top:20px;padding-bottom:16px}
+html.real .h-top,html.guided .h-top{padding-top:20px;padding-bottom:16px}
 /* the same room above every inner page's bar (5G Boosters, Games, Air Fibre, DIA): its chips line up with the home's */
-html.real .mp-bar{height:67px;padding-top:15px}
+html.real .mp-bar,html.guided .mp-bar{height:67px;padding-top:15px}
 .pitch[hidden]{display:none}
 /* presentation panel: back link, title, a tab per product */
 .pback{display:inline-flex;align-items:center;gap:4px;margin-left:-4px;padding:6px 8px 6px 4px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--plum)}
@@ -1075,13 +1069,14 @@ html.real .mp-bar{height:67px;padding-top:15px}
 .side .steps{margin-top:16px}
 .side .reset{display:block;margin-top:16px}
 .pitch .steps.info .step .n{background:var(--accent-soft);color:var(--plum)}
+.pitch .steps.info .step.done .n{background:var(--good);color:#fff}
 /* signed in (and while loading): no phone frame, the app fills the screen like a real app: full height,
    phone-width column on a laptop. The phone's own status bar replaces the mock one. */
-html.real body,html.booting body{background:var(--screen)}
-html.real .stage,html.booting .stage{padding:0;gap:0;min-height:100dvh;align-items:stretch}
-html.real .phone,html.booting .phone{width:100%;max-width:440px;height:100dvh;border-radius:0;padding:0;background:var(--screen);box-shadow:0 0 0 1px var(--line)}
-html.real .screen,html.booting .screen{border-radius:0}
-html.real .status{display:none}
+html.real body,html.booting body,html.guided body{background:var(--screen)}
+html.real .stage,html.booting .stage,html.guided .stage{padding:0;gap:0;min-height:100dvh;align-items:stretch}
+html.real .phone,html.booting .phone,html.guided .phone{width:100%;max-width:440px;height:100dvh;border-radius:0;padding:0;background:var(--screen);box-shadow:0 0 0 1px var(--line)}
+html.real .screen,html.booting .screen,html.guided .screen{border-radius:0}
+html.real .status,html.guided .status{display:none}
 
 /* ===== Harmony pass: one palette and rhythm for MyDialog, 5G Boosters and Air Fibre =====
    plum #6d1b5f brand · crimson #e1195b actions · orange #f37021 warmth · gold #ffc93c highlights
@@ -1098,9 +1093,16 @@ html.real .status{display:none}
 .buy-cta,.shopc-cta{background:var(--crimson)!important;color:#fff!important}
 /* gift a friend: avatars in the palette */
 /* DIA: one floating button over every screen (hidden where it would cover a form or the camera) */
-.dia-fab{position:absolute;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#8f2a7d,#e1195b);border:3px solid #fff;display:flex;gap:5px;align-items:center;justify-content:center;box-shadow:0 8px 20px -6px rgba(122,18,104,.55);transition:transform .2s,opacity .2s}
+.dia-fab{position:absolute;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border-radius:28px;background:linear-gradient(135deg,#8f2a7d,#e1195b);border:3px solid #fff;display:flex;align-items:center;justify-content:flex-start;padding:0;overflow:hidden;box-shadow:0 8px 20px -6px rgba(122,18,104,.55);transition:width .5s cubic-bezier(.3,.9,.25,1),transform .2s,opacity .2s}
+.dia-fab .df-face{width:50px;height:50px;flex:none;display:flex;gap:5px;align-items:center;justify-content:center}
+.dia-fab .df-t{display:flex;flex-direction:column;text-align:left;white-space:nowrap;color:#fff;line-height:1.25;opacity:0;transform:translateX(8px);transition:opacity .15s,transform .15s}
+.dia-fab .df-t b{font-size:14px;font-weight:700}.dia-fab .df-t small{font-size:11.5px;opacity:.85}
+/* on the MyDialog home it's a bar; anywhere else it shrinks into the round button (and grows back on the way home) */
+.dia-fab.bar{width:calc(100% - 32px)}
+.dia-fab.bar .df-t{opacity:1;transform:none;transition:opacity .25s .25s,transform .3s .25s}
 .dia-fab i{width:5px;height:9px;border-radius:3px;background:#fff;animation:eye 4.5s infinite}
 .dia-fab:active{transform:scale(.92)}
+.dia-fab.bar:active{transform:scale(.98)}
 .dia-fab.off{opacity:0;transform:scale(.6);pointer-events:none}
 @media (prefers-reduced-motion: reduce){.dia-fab i{animation:none}}
 /* room at the end of each page so the DIA button never covers the last thing */
@@ -1365,6 +1367,40 @@ html.real .status{display:none}
 .wl-redeem b{display:block;font-size:13.5px;color:var(--ink)}
 .wl-redeem small{font-size:11.5px;color:var(--muted)}
 .wl-redeem em{margin-left:auto;font-style:normal;font-size:20px;color:var(--plum)}
+/* ---- guided flow: everything dimmed but the one thing to tap, and a card that explains it */
+.guide{position:fixed;inset:0;z-index:1000;pointer-events:none;font-family:inherit}
+.guide[hidden]{display:none}
+.gd-b{position:fixed;background:rgba(20,8,28,.7);pointer-events:auto}
+.gd-hole{position:fixed;border-radius:14px;pointer-events:none;box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(225,25,91,.55);animation:gdPulse 1.5s ease-in-out infinite}
+.gd-hole.info{animation:none;box-shadow:0 0 0 3px #ffc93c,0 0 0 9px rgba(255,201,60,.3)}
+.gd-hole[hidden],.gd-cap[hidden]{display:none}
+.gd-cap{position:fixed;pointer-events:auto}
+@keyframes gdPulse{50%{box-shadow:0 0 0 3px #fff,0 0 0 15px rgba(225,25,91,.22)}}
+.gd-tip{position:fixed;left:0;top:0;width:330px;max-width:calc(100vw - 24px);background:#fff;color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 24px 60px -12px rgba(0,0,0,.5);pointer-events:auto;transition:opacity .2s}
+.gd-tip[hidden]{display:none}
+.gd-tip.wide{width:380px}
+.gd-ar{position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.gd-ar[hidden]{display:none}
+.gd-k{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--crimson)}
+.gd-k span{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:600}
+.gd-bar{height:4px;border-radius:99px;background:#f1e7ee;margin:8px 0 12px;overflow:hidden}
+.gd-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--crimson),var(--orange));transition:width .3s}
+.gd-tip h4{font-size:17px;line-height:1.3;margin:0}
+.gd-tip p{font-size:13.5px;line-height:1.5;color:#4b4552;margin:6px 0 0}
+.gd-acts{display:flex;align-items:center;gap:10px;margin-top:14px}
+.gd-acts .gd-go{flex:1;padding:11px 14px;border-radius:12px;background:var(--crimson);color:#fff;font-weight:700;font-size:14px}
+.gd-tap{flex:1;font-size:12.5px;font-weight:700;color:var(--plum)}
+.gd-x{font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 4px}
+.gd-x:hover{color:var(--crimson)}
+.gd-skip{font-size:12.5px;font-weight:700;color:var(--crimson);padding:8px 4px}
+.gd-pills{display:grid;gap:10px;margin-top:14px}
+.gd-pill{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid #eee3ea;background:#fff;transition:border-color .2s,transform .15s}
+.gd-pill:hover{border-color:var(--crimson)}.gd-pill:active{transform:scale(.98)}
+.gd-pill .gi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800;flex:none;background:linear-gradient(135deg,var(--plum),var(--crimson))}
+.gd-pill b{display:block;font-size:14.5px}.gd-pill small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.gd-pill em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:var(--good);white-space:nowrap}
+.gd-end{font-size:34px;line-height:1}
+
 </style>
 </head>
 <body>
@@ -1475,14 +1511,10 @@ html.real .status{display:none}
           <button class="h-ban b1" data-hx="Reload offer"><span class="h-ban-k">LIMITED OFFER</span><b>RELOAD Rs 500<br>GET 2GB FREE</b><span class="h-ban-s">Any reload this week</span><span class="h-ban-c">Reload now</span></button>
           <button class="h-ban b2" data-hx="5G coverage"><span class="h-ban-k">NOW LIVE</span><b>5G IN<br>KANDY</b><span class="h-ban-s">146 sites and counting</span><span class="h-ban-c">See map</span></button>
         </div>
-        <div class="h-bal">
-          <div class="h-tabs" id="hTabs"><button class="on" data-t="money">MONEY</button><button data-t="data">DATA</button><button data-t="voice">VOICE</button><button data-t="sms">SMS</button></div>
-          <div class="h-card"><span id="hcL">Prepaid Balance</span><b id="hcV">Rs. 113.88</b><small id="hcS">Valid till 23 Dec 2026</small></div>
-        </div>
       </div>
       <div class="h-toast" id="hToast"></div>
     </div>
-    <button class="dia-fab" id="diaFab" aria-label="Ask DIA"><i></i><i></i></button>
+    <button class="dia-fab bar" id="diaFab" aria-label="Ask DIA"><span class="df-face"><i></i><i></i></span><span class="df-t"><b>Ask DIA anything</b><small>Boosters, Air Fibre, bills and more</small></span></button>
     <div class="mini" id="mini">
     <div class="mp-bar"><button class="mp-back" id="mpBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpTitle">5G Boosters</b><button class="mp-rw" data-go="rewards" aria-label="Rewards: free boosters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5S10.5 4 8 4.5 7.5 8.5 12 8.5zm0 0s1.5-4.5 4-4 .5 4-4 4z"/></svg><em class="mp-rw-n" id="rwBadge" hidden></em></button><button class="curr sp-chip" data-wallet aria-label="Star Points balance"><span class="coin"></span><b class="balv">168</b></button><div class="mp-cap"><button id="mpMore" aria-label="More">•••</button><i></i><button id="mpClose" aria-label="Close mini program"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button></div></div>
     <div class="views">
@@ -1663,8 +1695,13 @@ html.real .status{display:none}
   </div></div></div>
 </div>
 
+<!-- guided flow overlay (see "GUIDED FLOW" in the script) -->
+<div class="guide" id="guide" hidden><div class="gd-b"></div><div class="gd-b"></div><div class="gd-b"></div><div class="gd-b"></div><div class="gd-cap" id="gdCap" hidden></div><div class="gd-hole" id="gdHole" hidden></div><div class="gd-tip" id="gdTip" role="dialog" aria-live="polite" hidden><i class="gd-ar" id="gdAr" hidden></i><div id="gdBody"></div></div></div>
 <script>
 (() => {
+  // the guided flow starts clean: ?guide=1 clears this browser's demo data, then reloads as ?guide=2 to begin
+  if(new URLSearchParams(location.search).get('guide')==='1'){try{Object.keys(localStorage).filter(k=>k.startsWith('dp:')&&k!=='dp:lang').forEach(k=>localStorage.removeItem(k))}catch(_){}location.replace('/?guide=2');return}
+  if(new URLSearchParams(location.search).get('guide')==='2')document.documentElement.classList.add('guided');
   const $ = s => document.querySelector(s);
   const fmt = n => n.toLocaleString('en-US');
   let REAL=null; // signed in: the server's data (see "Signed-in testers" at the end); null in demo mode
@@ -2284,7 +2321,7 @@ html.real .status{display:none}
   const TYPING='<span class="typing" aria-label="DIA is typing"><i></i><i></i><i></i></span>';
   let afTurns=[],afBusy=false;
   async function askAF(text,voice){
-    say('me',(voice?'🎙 ':'')+esc(text));
+    say('me',(voice?'🎙 ':'')+esc(text));afDone(5);
     if(afBusy)return;afBusy=true;
     afTurns.push({role:'user',content:text});
     const m=document.createElement('div');m.className='msg dia';m.innerHTML=TYPING;chat.appendChild(m);scrollChat();
@@ -2377,7 +2414,7 @@ html.real .status{display:none}
   $('#micBtn').onclick=()=>{const f=$('#diaForm');if(f.classList.contains('listening'))return;f.classList.add('listening');tone(880,0,.12,.05);setTimeout(()=>{f.classList.remove('listening');handle('අම්මාට 20GB දෙන්න',true)},1900)};
 
   // ---- fit to screen
-  function fit(){const ph=$('.phone'),c=document.documentElement.classList;if(innerWidth<=430||c.contains('real')||c.contains('booting')){ph.style.zoom='';return}
+  function fit(){const ph=$('.phone'),c=document.documentElement.classList;if(innerWidth<=430||c.contains('real')||c.contains('booting')||c.contains('guided')){ph.style.zoom='';return}
     let s=Math.min((innerHeight-40)/800,1);
     if(innerWidth<=860)s=Math.min(s,(innerWidth-32)/390);
     ph.style.zoom=Math.max(.5,s).toFixed(3)}
@@ -2620,6 +2657,8 @@ html.real .status{display:none}
   // Each open starts from its first page, like opening a mini program afresh.
   const afFrame=$('#afFrame');
   let afStack=[],afBacking=false; // the pages opened in this Air Fibre session, so Back knows when to close
+  // the side panel's Air Fibre steps tick off as they happen (the Air Fibre pages report saves, asks and answers)
+  function afDone(n){const e=$(`#afPitch [data-astep="${n}"]`);if(e)e.classList.add('done')}
   function openAF(app,instant,path){
     const a=AF_APPS[app];if(!a)return;path=path||a.path;afStack=[];afBacking=false;
     afFrame.src=REAL?path:'/demo?to='+encodeURIComponent(path); // signed in: your own Air Fibre account; demo: the demo household
@@ -2641,7 +2680,9 @@ html.real .status{display:none}
       if(afBacking){afBacking=false;afStack.pop()}else if(afStack[afStack.length-1]!==m.path)afStack.push(m.path);
       S.afPath=m.path;syncFab();
       $('#mpTitle').textContent=m.title||AF_APPS[S.app].title;
+      if(m.path==='/airfibre')afDone(1);if(m.path.startsWith('/spot'))afDone(6);
     }
+    if(m.event==='did'){const n={allocate:2,ask:3,approve:4,decline:4}[m.what];if(n)afDone(n);guideSaw('af:'+m.what)}
     if(m.event==='close')closeMini(); // SpotFinder's close and Done
   });
 
@@ -2656,7 +2697,7 @@ html.real .status{display:none}
     S.stack.pop();go(S.stack[S.stack.length-1],'pop');$('#mpTitle').textContent=f.title;syncFab()}
   // hidden in DIA itself, in Games and SpotFinder (full-screen play and camera), and on Air Fibre pages with a save bar
   const AF_NOFAB=/^\/(allocate|build|welcome|spot|check)(\/|\?|$)/;
-  function syncFab(){const on=mini.classList.contains('on');
+  function syncFab(){const on=mini.classList.contains('on');diaFab.classList.toggle('bar',!on);
     diaFab.classList.toggle('off',on&&(S.app==='dia'||S.app==='games'||S.app==='spot'||S.app==='pay'||S.app==='points'||(S.app==='airfibre'&&AF_NOFAB.test(S.afPath||''))))}
   diaFab.onclick=openDia;
   // presentation mode: the side panel tells the story of the mini program that's open
@@ -2677,7 +2718,6 @@ html.real .status{display:none}
     else if(t==='menu')openMenu();
     else hxNote(b.dataset.hx)});
   const HCARD={money:['Prepaid Balance','Rs. 113.88','Valid till 23 Dec 2026'],data:['Anytime Data','8.6 GB','Valid till 12 Dec 2026'],voice:['Any Network Minutes','142 min','Valid till 12 Dec 2026'],sms:['SMS','380 SMS','Valid till 12 Dec 2026']};
-  $('#hTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const c=HCARD[b.dataset.t];$('#hcL').textContent=c[0];$('#hcV').textContent=c[1];$('#hcS').textContent=c[2]};
   // ---- DIALOG PAY: Pay in 3 with Dialog Finance (the five touchpoints from the Dialog Pay deck)
   // 1 proactive credit hook (push + tile) → 2 one-tap master consent → 3 1-tap Quick Scan → 4 split preview & Face ID → 5 habit & limit upgrade.
   // Demo only: kept in localStorage (dp:pay), nothing is charged.
@@ -2813,16 +2853,15 @@ html.real .status{display:none}
     if(n===3)inBoosters('shop',()=>{S.bt='boost';buy('h6')});
     if(n===4)inBoosters('community',()=>{setCt('gift');shareTo(0)})}; // PPL[0] is Amma
   // Air Fibre steps: open Air Fibre at that step's page, seen as the right person (demo household only)
-  async function afAs(av,path){
-    if(!REAL){
-      const post=()=>fetch('/demo/viewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:av})});
-      let r=await post().catch(()=>null);
-      if(r&&r.status===403){await fetch('/demo?to=/').catch(()=>null);r=await post().catch(()=>null)} // demo mode starts on the first Air Fibre open
-      if(r&&r.ok){const b=document.querySelector(`#prev [data-av="${av}"]`);if(b)b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-        toast(`👀 Air Fibre: viewing as ${b?b.textContent:av}`)}
-    }
-    openAF('airfibre',false,path);
+  async function afView(av,quiet){
+    if(REAL)return;
+    const post=()=>fetch('/demo/viewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:av})});
+    let r=await post().catch(()=>null);
+    if(r&&r.status===403){await fetch('/demo?to=/').catch(()=>null);r=await post().catch(()=>null)} // demo mode starts on the first Air Fibre open
+    if(r&&r.ok){const b=document.querySelector(`#prev [data-av="${av}"]`);if(b)b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      if(!quiet)toast(`👀 Air Fibre: viewing as ${b?b.textContent:av}`)}
   }
+  async function afAs(av,path,quiet){await afView(av,quiet);openAF('airfibre',false,path)}
   $('#afPitch').onclick=e=>{const s=e.target.closest('[data-astep]');if(!s)return;const n=+s.dataset.astep;
     if(n===1)openAF('airfibre');
     if(n===2)afAs('me','/allocate');
@@ -2899,7 +2938,6 @@ html.real .status{display:none}
     else if(i.k==='give'){note='Matched by Dialog';title='Thank you 💚';sub='Dialog matched it.'}
     else{code=rdCode();note=`Use by ${rdDate(30)}`;sub='Saved in My rewards.'}
     RDM.unshift({id:i.id,pts:i.pts,note,code,at:Date.now()});rdSave();
-    const t=document.querySelector('#hTabs button.on');if(t)t.click(); // refresh the MyDialog balance card
     renderRedeem();
     celebrate(i.k==='give'?'💚':'🎁',title,sub);
   }
@@ -3218,6 +3256,198 @@ html.real .status{display:none}
     if(fresh.length)setTimeout(()=>toast(fresh.length===1?`🎁 ${escH(fresh[0].name)} sent you a ${BT[fresh[0].type].name}`:`🎁 ${fresh.length} boosters from colleagues are waiting in My Boosters`),900);
   }
 
+
+  // ---- GUIDED FLOW: a tutorial per pillar (the sign-in page's "Guided flow" opens /?guide=1). Everything is dimmed
+  // except the one thing to tap, and taps elsewhere are held back; info steps have a Next button instead.
+  // A step: t (selector or function → element in this page) or f (selector inside Air Fibre's frame), title, text,
+  // info (Next instead of a tap; may be a function of the element), wait (no button: until() moves on), before(),
+  // onNext(), skip(), delay (ms before looking for the target).
+  const GQ=new URLSearchParams(location.search).get('guide');
+  const gEl=$('#guide'),gHole=$('#gdHole'),gCap=$('#gdCap'),gTip=$('#gdTip'),gBody=$('#gdBody'),gAr=$('#gdAr'),gBs=[...gEl.querySelectorAll('.gd-b')];
+  const gd={on:false,p:null,i:0,step:null,el:null,t0:0,since:0,scrolled:false,done:{},seen:{}};
+  function guideSaw(k){gd.seen[k]=Date.now()}
+  const inFrame=sel=>{try{const d=afFrame.contentDocument;return d&&d.querySelector(sel)}catch(_){return null}};
+  const shownBnr=()=>{const b=$('#claimBnr');return b&&!b.hidden?b:$('.mp-rw')};
+  const GP={
+    boosters:{name:'5G Mobile',ic:'⚡',sub:'Claim, switch on, buy and gift a 5G Booster',end:'You claimed a free booster, switched one on, bought one with Star Points earned, and gifted one to Amma.',
+      start(){gd.noClaim=!rwOpen().length},
+      steps:[
+        {t:'#hBoost',title:'Open 5G Boosters',text:'Full-speed 5G on any app, for as long as you need it. Tap the 5G Boosters tile.'},
+        {t:shownBnr,skip:()=>gd.noClaim,delay:600,title:'Free boosters',text:'Dialog and live campaigns give boosters away, and they wait in Rewards. Tap to open them.'},
+        {t:'#v-rewards [data-claim]',skip:()=>gd.noClaim,title:'Claim one',text:'Tap Claim. The booster goes straight into My Boosters.'},
+        {t:'#celOk',skip:()=>gd.noClaim,title:'Claimed!',text:'Free, and yours for 7 days. Tap Brilliant.'},
+        {t:'#mpBack',skip:()=>gd.noClaim,title:'Back to 5G Boosters',text:'Tap back to see your booster status.'},
+        {t:'#bind [data-bgo]',title:'Switch one on',text:'The button counts the boosters you have. Tap it.'},
+        {t:'#inv .inv-go',title:'Activate',text:'Pick a booster. Its time starts now, and activating another adds its time.'},
+        {t:'#bhero .bh-stat',info:true,delay:500,title:'You’re on 5G ⚡',text:'Full 5G speed on every app, and the timer counts down. Near the end, MyDialog offers more time at a discount.'},
+        {t:'#mpBack',title:'Back',text:'Head back to the 5G Boosters home.'},
+        {t:'#bind [data-go="shop"]',title:'Buy boosters',text:'Buy more whenever you need them. Every purchase earns Star Points. Tap Buy boosters.'},
+        {t:'#v-shop [data-sbuy="h6"]',title:'Pick a size',text:'One booster, sold by time. Tap 6 hours, the most popular.'},
+        {t:'#shActs .btn',delay:450,title:'Pay',text:'Pay Rs 249 from your Dialog balance.'},
+        {t:'.mp-bar .sp-chip',info:true,delay:1300,title:'Star Points earned',text:'Points from every purchase land here. Spend them later on boosters, data or bill discounts.'},
+        {t:'#mpBack',title:'One more: gifting',text:'Head back to the 5G Boosters home.'},
+        {t:'#v-home .ppl [data-to="0"]',title:'Gift a booster',text:'Send a booster to family or friends in two taps. Tap Amma.'},
+        {t:'#shActs .btn',delay:450,title:'Send it',text:'Pick a booster and send it. Amma gets it instantly.'}]},
+    airfibre:{name:'Air Fibre',ic:'⌂',sub:'Share the home’s data pool, approve a request, find the best router spot',end:'You shared the pool, saw Malli’s request from both sides, asked DIA who’s running low, and opened SpotFinder.',
+      start(){afView('me',true)},
+      steps:[
+        {t:'#hAirFibre',title:'Open Air Fibre',text:'One Air Fibre plan for the whole home: the router and every family phone share one data pool. Tap Air Fibre.'},
+        {f:'section.bg-banner',info:true,delay:900,title:'The household pool',text:'500 GB a month, shared. The ring shows how much is left and who used it.'},
+        {f:'a[href="/allocate"]',title:'Share it out',text:'Nadeesha owns the plan, so she decides who gets what. Tap Allocate.'},
+        {f:'button[aria-label="Less for Home"]',delay:600,title:'Keep some spare',text:'Every GB is shared out, so there’s nothing left for requests. Tap − on Home to take 5 GB back.'},
+        {f:'button[aria-label="Less for Home"]',delay:200,title:'Once more',text:'Tap − again: 10 GB spare, enough for Malli’s request.'},
+        {f:'[data-guide="save"]',title:'Save',text:'Save the new split. Everyone sees their new allowance.'},
+        {before:()=>afAs('kid1','/household',true),delay:1200,f:'[data-guide="ask"],[data-guide="asked"]',info:el=>el.dataset.guide==='asked',title:'Now as Malli',
+          text:el=>el.dataset.guide==='asked'?'We’ve switched to Malli’s view. He has asked Nadeesha for 10 GB more. Members can ask; only the owner changes the split.':'We’ve switched to Malli’s view. Members can’t change the split, but they can ask. Tap to ask Nadeesha for 10 GB.'},
+        {before:()=>afAs('me','/household',true),delay:1200,f:'[data-guide="approve"]',until:()=>gd.seen['af:approve']>gd.t0,title:'Back as Nadeesha',text:'Malli’s request shows up here and in MyDialog’s bell. Tap Give 10 GB to approve it.'},
+        {t:'#diaFab',delay:900,title:'Ask DIA',text:'DIA, the assistant, looks after the household too. Tap DIA.'},
+        {t:'#diaChips button',delay:500,title:'Ask a question',text:'Tap “Who’s running low on data?”'},
+        {t:()=>{const m=$('#chat .msg.dia:last-child');return m&&!m.querySelector('.typing')?m:null},info:true,delay:900,title:'DIA answers',text:'It reads the pool and answers, and can offer to give Malli more data in one tap.',
+          onNext(){closeMini();setTimeout(()=>openAF('airfibre'),380)}},
+        {f:'a[href^="/spot"]',delay:1200,title:'Slow speeds?',text:'When speeds disappoint, SpotFinder finds the best place for the router. Tap it.'},
+        {none:true,info:true,delay:1400,title:'SpotFinder',text:'It reads the router’s signal where it is now, then you scan rooms with the camera and it ranks the best spots. Try it after the guide.'}]},
+    pay:{name:'Dialog Pay',ic:'Pay',sub:'Unlock Buy Now Pay Later, pay in 3, grow the limit',end:'You unlocked a Rs 25,000 limit, agreed once, paid in 3 at 0% with Face ID, and grew the limit to Rs 40,000.',
+      start(){Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,PAY0);paySave();payTile();renderPay();document.querySelectorAll('#payPitch .step').forEach(x=>x.classList.remove('done'))},
+      steps:[
+        {before(){payPush();clearTimeout(payPushT)},t:'#payPush',delay:500,title:'An offer at the right moment',text:'Nadeesha’s 7 years with Dialog unlocked a Rs 25,000 Buy Now Pay Later limit. Tap the notification.'},
+        {t:'#v-payact .pay-agree',delay:500,title:'One consent',text:'Agree once. No forms or documents: Dialog already knows its customer. Tap to agree.'},
+        {t:'#payActivate',title:'Turn it on',text:'Repay by auto-debit (picked for you) or cash at a Dialog shop. Tap Turn on.'},
+        {t:'#payHome [data-pay="scan"]',delay:500,title:'Shop with it',text:'At a partner shop, tap Scan & pay.'},
+        {t:'#payFrame',wait:true,until:()=>S.view==='paysplit',title:'1-tap Quick Scan',text:'The camera finds the shop’s LankaQR by itself…'},
+        {t:'#paySplitBody',info:true,delay:450,title:'Pay in 3, at 0%',text:'Rs 12,000 becomes 3 × Rs 4,000 with no interest: one today, then monthly.'},
+        {t:'#payAuth',title:'Pay with Face ID',text:'Approve the first payment with Face ID.'},
+        {t:'#payOkBody [data-pay="home"]',delay:1900,title:'Paid',text:'Rs 4,000 today. The other two are on the timeline. Tap Done.'},
+        {t:()=>$('#payHome .pw-paybtn')||$('#payHome [data-pay="next"]'),delay:500,title:'Pay on time',text:'Instalments are paid from the wallet. Tap to pay the second one.'},
+        {t:()=>$('#payHome .pw-paybtn')||$('#payHome [data-pay="next"]'),delay:400,title:'And the last one',text:'Tap to pay the third.'},
+        {t:'#v-paydone .pay-grow',info:true,delay:800,title:'The limit grows',text:'Three payments on time, so the limit rises from Rs 25,000 to Rs 40,000.'}]},
+  };
+  const GORDER=['boosters','airfibre','pay'];
+  function gRect(el){
+    const r=el.getBoundingClientRect();
+    if(el.ownerDocument===document)return r;
+    const fr=afFrame.getBoundingClientRect(),k=fr.width/(afFrame.offsetWidth||fr.width);
+    return {left:fr.left+r.left*k,top:fr.top+r.top*k,width:r.width*k,height:r.height*k};
+  }
+  // on screen and on top: not in a hidden view, under a sheet, or scrolled away
+  function gShown(el){
+    if(!el||!el.isConnected)return false;
+    const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return false;
+    const doc=el.ownerDocument,win=doc.defaultView,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const x=cl(r.left+r.width/2,1,win.innerWidth-2),y=cl(r.top+Math.min(r.height/2,24),1,win.innerHeight-2);
+    const hit=doc.elementsFromPoint(x,y).find(n=>!gEl.contains(n));
+    if(!hit||!(hit===el||el.contains(hit)))return false;
+    if(doc===document)return true;
+    const R=gRect(el),top=document.elementsFromPoint(R.left+R.width/2,R.top+Math.min(R.height/2,24)).find(n=>!gEl.contains(n));
+    return top===afFrame;
+  }
+  function gFind(s){
+    const el=s.f?inFrame(s.f):typeof s.t==='function'?s.t():s.t?$(s.t):null;
+    return el||null;
+  }
+  const gInfo=s=>typeof s.info==='function'?(gd.el?s.info(gd.el):false):!!s.info;
+  function gPaint(R,info){
+    const W=innerWidth,H=innerHeight,set=(b,l,t,w,h)=>Object.assign(b.style,{left:l+'px',top:t+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'});
+    if(!R){set(gBs[0],0,0,W,H);[1,2,3].forEach(i=>set(gBs[i],0,0,0,0));gHole.hidden=true;gCap.hidden=true;return}
+    const p=6,l=R.left-p,t=R.top-p,w=R.width+p*2,h=R.height+p*2;
+    set(gBs[0],0,0,W,t);set(gBs[1],0,t+h,W,H-t-h);set(gBs[2],0,t,l,h);set(gBs[3],l+w,t,W-l-w,h);
+    set(gHole,l,t,w,h);gHole.hidden=false;gHole.classList.toggle('info',!!info);
+    set(gCap,l,t,w,h);gCap.hidden=!info; // info steps: look, don't tap
+    let rad=14;try{const el=gd.el;rad=Math.min(h/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)*(R.width/el.getBoundingClientRect().width||1)+p)||14}catch(_){}
+    gHole.style.borderRadius=Math.max(10,rad)+'px';
+  }
+  function gPlaceTip(R){
+    const W=innerWidth,H=innerHeight,w=gTip.offsetWidth,h=gTip.offsetHeight,ph=$('.phone').getBoundingClientRect(),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    let x,y,side=null;
+    if(!R){x=(W-w)/2;y=(H-h)/2}
+    else if(ph.left-w-44>=12){x=ph.left-w-40;y=R.top+R.height/2-h/2;side='r'}
+    else if(W-ph.right-w-44>=12){x=ph.right+40;y=R.top+R.height/2-h/2;side='l'}
+    else{x=R.left+R.width/2-w/2;if(R.top+R.height+14+h<=H-12){y=R.top+R.height+16;side='t'}else{y=R.top-h-16;side='b'}}
+    x=cl(x,12,W-w-12);y=cl(y,12,H-h-12);
+    gTip.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
+    gAr.hidden=!side;if(!side)return;
+    const cy=cl(R.top+R.height/2-y-8,16,h-32),cx=cl(R.left+R.width/2-x-8,18,w-34);
+    Object.assign(gAr.style,side==='r'?{left:(w-8)+'px',top:cy+'px'}:side==='l'?{left:'-8px',top:cy+'px'}:side==='t'?{left:cx+'px',top:'-8px'}:{left:cx+'px',top:(h-8)+'px'});
+  }
+  function gStepHTML(){
+    const P_=GP[gd.p],s=gd.step,n=P_.steps.filter(x=>!(x.skip&&x.skip())).length,k=P_.steps.slice(0,gd.i+1).filter(x=>!(x.skip&&x.skip())).length;
+    const info=gInfo(s),txt=typeof s.text==='function'?(gd.el?s.text(gd.el):''):s.text;
+    gTip.classList.remove('wide');
+    gBody.innerHTML=`<div class="gd-k">${P_.name}<span>${k} of ${n}</span></div><div class="gd-bar"><i style="width:${Math.round(k/n*100)}%"></i></div>
+      <h4>${s.title}</h4><p>${txt}</p>
+      <div class="gd-acts">${info?'<button class="gd-go" data-g="next">Next</button>':s.wait?'<span class="gd-tap">One moment…</span>':'<span class="gd-tap">👆 Tap the highlighted spot</span>'}${gd.lost?'<button class="gd-skip" data-g="next">Skip step</button>':''}</div>`;
+    gd.html=info+'|'+gd.lost+'|'+txt;
+  }
+  function gLoop(){
+    if(!gd.on)return;requestAnimationFrame(gLoop);
+    const s=gd.step;if(!s)return; // a card (choose a pillar, done) sits centred
+    if(s.until&&s.until()){gNext();return}
+    if(Date.now()<gd.t0){gPaint(null);gTip.hidden=true;return}
+    if(s.none){gd.el=null;gPaint(null);if(gd.html===null)gStepHTML();gTip.hidden=false;gAr.hidden=true;gPlaceTip(null);return} // a centred note over the screen
+    let el=gFind(s);
+    if(el&&!gShown(el)){
+      // scrolled out of its view: bring it in once
+      if(!gd.scrolled){const r=el.getBoundingClientRect();if(r.width&&r.height){const sc=$('.screen').getBoundingClientRect(),R=gRect(el);
+        if(R.top<sc.top+60||R.top+R.height>sc.bottom-70){gd.scrolled=true;el.scrollIntoView({block:'center',behavior:'smooth'})}}}
+      el=null;
+    }
+    gd.el=el;
+    if(!el&&!gd.lost&&Date.now()-gd.since>6000){gd.lost=true;gd.html=null} // stuck: offer to skip
+    if(!el&&!gd.lost){gPaint(null);gTip.hidden=true;return}
+    const R=el?gRect(el):null,info=gInfo(s);
+    gPaint(R,info);
+    const key=info+'|'+gd.lost+'|'+(typeof s.text==='function'?(el?s.text(el):''):s.text);
+    if(gd.html!==key)gStepHTML();
+    gTip.hidden=false;gPlaceTip(R);
+  }
+  function gGo(){
+    const P_=GP[gd.p];
+    for(;;){
+      const s=P_.steps[gd.i];
+      if(!s){gEnd();return}
+      if(s.skip&&s.skip()){gd.i++;continue}
+      gd.step=s;gd.el=null;gd.lost=false;gd.html=null;gd.scrolled=false;
+      if(s.before)s.before();
+      gd.t0=Date.now()+(s.delay??350);gd.since=gd.t0;return;
+    }
+  }
+  function gNext(){const s=gd.step;if(!s)return;gd.step=null;if(s.onNext)s.onNext();gd.i++;gGo()}
+  function gClick(e){
+    const s=gd.step;if(!gd.on||!s||!gd.el||gInfo(s)||s.wait||s.until)return;
+    if(gd.el===e.target||gd.el.contains(e.target))setTimeout(()=>{if(gd.step===s)gNext()},60);
+  }
+  document.addEventListener('click',gClick,true);
+  afFrame.addEventListener('load',()=>{try{afFrame.contentDocument.addEventListener('click',gClick,true)}catch(_){}});
+  addEventListener('keydown',e=>{if(gd.on&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault()}},true);
+  gBody.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
+    if(g==='next')gNext();
+    else if(g==='menu')guideMenu();
+    else if(g.startsWith('p:'))guidePillar(g.slice(2))});
+  function gCard(html){gd.step=null;gPaint(null);gTip.classList.add('wide');gBody.innerHTML=html;gTip.hidden=false;gAr.hidden=true;requestAnimationFrame(()=>gPlaceTip(null))}
+  function guideMenu(){
+    gd.on=true;gEl.hidden=false;closeSheet();
+    gCard(`<div class="gd-k">Guided flow</div><h4 style="margin-top:8px;font-size:20px">Pick a pillar to walk through</h4>
+      <p>We’ll point at each tap. The rest of the screen is paused, so just follow the highlight. About 2 minutes each.</p>
+      <div class="gd-pills">${GORDER.map(k=>{const g=GP[k];return `<button class="gd-pill" data-g="p:${k}"><span class="gi"${k==='pay'?' style="font-size:13px"':''}>${g.ic}</span><span><b>${g.name}</b><small>${g.sub}</small></span>${gd.done[k]?'<em>✓ Done</em>':''}</button>`}).join('')}</div>
+`);
+  }
+  function guidePillar(k){
+    const g=GP[k];gd.p=k;gd.i=0;
+    $('#celebrate').hidden=true;closeSheet();if(mini.classList.contains('on'))closeMini();
+    const hb=$('#host .h-body');if(hb)hb.scrollTop=0;
+    const tab=document.querySelector(`[data-pt="${k}"]`);if(tab)tab.click(); // the presenter panel follows, for after the guide
+    if(g.start)g.start();
+    gd.step=null;gTip.hidden=true;gAr.hidden=true;
+    setTimeout(gGo,60);
+  }
+  function gEnd(){
+    const k=gd.p,g=GP[k];gd.done[k]=true;
+    const nx=GORDER.find(x=>!gd.done[x]);
+    gCard(`<div class="gd-end">🎉</div><h4 style="margin-top:10px;font-size:20px">${g.name}: done</h4><p>${g.end}</p>
+      <div class="gd-acts">${nx?`<button class="gd-go" data-g="p:${nx}">Next: ${GP[nx].name} →</button><button class="gd-x" data-g="menu">All pillars</button>`:'<button class="gd-go" data-g="menu">All pillars</button>'}</div>`);
+  }
+  function guideOpen(){guideMenu();requestAnimationFrame(gLoop)}
+  addEventListener('resize',()=>{if(gd.on&&!gd.step)gPlaceTip(null)});
+
   (async function boot(){
     let j=null,status=0;
     try{const r=await fetch('/api/mydialog',{cache:'no-store'});status=r.status;j=await r.json()}catch(_){}
@@ -3228,7 +3458,7 @@ html.real .status{display:none}
     if(!j||j.mode!=='real'){
       // demo, or this page served on its own: browser data as before. Coming from a signed-in session, start clean.
       if(lsGet('dp:owner')){clearDp();location.reload();return}
-      html.classList.remove('booting');fit();return;
+      html.classList.remove('booting');fit();if(GQ==='2')setTimeout(guideOpen,500);return;
     }
     if(lsGet('dp:owner')!==j.state.profile.id){clearDp();lsSet('dp:owner',j.state.profile.id)}
     REAL={};S.inv=[];S.act={};S.sent=[];

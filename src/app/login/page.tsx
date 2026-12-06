@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { redirect } from "next/navigation";
-import { PlayCircle, Wifi } from "lucide-react";
+import { Compass, PlayCircle, Wifi } from "lucide-react";
 import { DemoResetButton } from "@/components/demo-reset-button";
 import { demoForced } from "@/lib/mode";
 import { safeNext } from "@/lib/safe-path";
@@ -64,6 +64,19 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           </DemoResetButton>
         </form>
         <p className="mt-2 text-center text-xs text-muted">Sample data and a presenter panel. No sign-in needed.</p>
+
+        {/* Guided flow: the same demo, as a step-by-step tutorial per pillar (MyDialog's ?guide=1) */}
+        <form method="post" action="/demo" className="mt-6">
+          <input type="hidden" name="next" value="/?guide=1" />
+          <DemoResetButton className="btn-primary relative h-12 w-full gap-2">
+            <Compass size={18} />
+            Guided flow
+            <span className="absolute -top-2.5 right-3 rotate-2 rounded-full bg-[#ffc93c] px-2.5 py-0.5 text-[11px] font-bold text-[#4a1240] shadow-sm">
+              Judges click here!
+            </span>
+          </DemoResetButton>
+        </form>
+        <p className="mt-2 text-center text-xs text-muted">A step-by-step walkthrough of each pillar.</p>
       </div>
     </div>
   );

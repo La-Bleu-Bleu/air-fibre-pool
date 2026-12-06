@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class="booting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -228,6 +228,9 @@ body.presenter .stage{padding:12px}
 .play-frame{flex:1;min-height:0;background:var(--screen)}
 .play-frame iframe{width:100%;height:100%;border:0;display:block}
 #v-af{display:flex;flex-direction:column;padding:0!important;overflow:hidden}
+/* until /api/mydialog says demo or signed in, keep the phone blank rather than flash demo data */
+html.booting .screen>*{visibility:hidden}
+.real-note{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--ink-2,#5b5563)}
 /* bigger tap targets */
 .chips button,.tip-actions button,.msg .acts button{min-height:40px}
 
@@ -417,6 +420,7 @@ body.presenter .stage{padding:12px}
 .sh-p::-webkit-scrollbar{display:none}
 
 /* side panel: preview states */
+.prev[hidden]{display:none}
 .prev{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:12px;color:var(--muted);display:grid;gap:8px}
 .prev div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .prev div b{width:62px;color:var(--ink)}
@@ -1042,6 +1046,7 @@ h2{font-weight:600;letter-spacing:0}
     </div>
     <div class="timer">Loop time<strong id="timer">0:00</strong></div>
     <button class="presbtn" id="presBtn">▶ Presenter mode <kbd>P</kbd></button><button class="reset" id="resetBtn">↺ Reset demo</button>
+    <p class="real-note" id="realNote" hidden>Signed in as <b></b>. Star Points here are test points, and nothing is charged.</p>
     <div class="prev" id="prev">
       <span>Preview states</span>
       <div><b>Booster</b><button data-pv="none" class="on">None</button><button data-pv="scroll">Scroll</button><button data-pv="clutch">Clutch</button><button data-pv="binge">Binge</button><button data-pv="all">All 3</button></div>
@@ -1281,6 +1286,7 @@ h2{font-weight:600;letter-spacing:0}
 (() => {
   const $ = s => document.querySelector(s);
   const fmt = n => n.toLocaleString('en-US');
+  let REAL=null; // signed in: the server's data (see "Signed-in testers" at the end); null in demo mode
   const S = { bal:168, earned:false, boosted:false, shared:false, paid:false, t0:null, amount:2500, boostCost:150, boostMin:30, pending:null, checkedIn:false, joinedMatch:false, joinedStreet:false, fans:78412, boostTimer:null, matchTimer:null, homesLit:21 };
 
   // ---- navigation
@@ -1355,6 +1361,8 @@ h2{font-weight:600;letter-spacing:0}
   if(Math.abs(P_SUM-1)>1e-9)console.error(`Star Points config: dailyRewardTable probabilities sum to ${P_SUM}, not 1.0`);
   // the customer's Star Points account is linked to their NIC, so the monthly cap is per NIC, not per number
   const ME={nic:'DEMO-NIC-0001',msisdn:'0771234567'}; // same customer as the Air Fibre demo household's owner
+  function billNo(){const d=(REAL&&fmtMsisdn(ME.msisdn)||ME.msisdn).replace(/\D/g,''); // the tester's own number when signed in
+    return d.slice(0,3)+' ••• '+d.slice(-4)}
   const SP_BASE=168; // demo balance before anything is earned in this browser
   const spRs=n=>`Rs ${fmt(n*CFG.starPointValueLkr)}`;
   const spTxt=n=>`+${fmt(n)} Star Point${n===1?'':'s'} (${spRs(n)})`;
@@ -1428,7 +1436,7 @@ h2{font-weight:600;letter-spacing:0}
     h6:{min:360,mb:6144,label:'6 hours',data:'6 GB',price:249,tag:'Popular',save:'Save 16%'},
     h12:{min:720,mb:12288,label:'12 hours',data:'12 GB',price:399,tag:'Best value',save:'Save 33%'}
   };
-  const SRC={gift:'Gift from Dialog',campaign:'Campaign',coins:'Bought with Star Points',paid:'Purchased'};
+  const SRC={gift:'Gift from Dialog',campaign:'Campaign',coins:'Bought with Star Points',paid:'Purchased',friend:'Gift from a friend'};
   const DAY=864e5, HR=36e5, tc=t=>`--c1:${BT[t].c1};--c2:${BT[t].c2}`;
   let uid=0;
   const mk=(type,tier,src,days,note)=>({id:++uid,type,tier,src,note,exp:Date.now()+days*DAY-2*HR});
@@ -1597,7 +1605,7 @@ h2{font-weight:600;letter-spacing:0}
     const t=S.bt,b=BT[t],T=TIERS[tier],coin=!T.price;
     const rows=coin
       ?`<div><span>Price</span><b>${T.coin} Star Points (${spRs(T.coin)})</b></div><div><span>Your balance</span><b>${redeemable()>=T.coin?`${fmt(S.bal)} → ${fmt(S.bal-T.coin)}`:`${fmt(S.bal)} · need ${T.coin-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
-      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 4567</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
+      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · ${billNo()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
     sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">${T.data} of 5G priority on ${b.apps.map(x=>x[0]).join(', ')}.</p>${S.has5G?'':'<p class=\"n5-warn\">📵 Needs a 5G phone to switch on. Your phone is 4G only.</p>'}<div class="sh-rows">${rows}</div>`,
       [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat(S.has5G?[['Buy and activate now',()=>doBuy(tier,true),'ghost']]:[]),t);
   }
@@ -1636,18 +1644,19 @@ h2{font-weight:600;letter-spacing:0}
   }
   // ---- Gift a friend: search, contacts, ask a friend, history
   const agoTxt=n=>n===0?'Just now':n===1?'Yesterday':`${n} days ago`;
-  const sentAll=()=>S.sent.map(([w,i])=>[w,i.type,i.tier,0]).concat(SENT0);
+  const sentAll=()=>REAL?REAL.sent:S.sent.map(([w,i])=>[w,i.type,i.tier,0]).concat(SENT0);
+  const recvAll=()=>REAL?REAL.recv:RECV0;
   const pAv=p=>`<span class="gf-av" style="background:${p[1]}">${p[0][0]}</span>`;
   function renderShare(){
     const sent=sentAll(),by={};sent.forEach(x=>by[x[0]]=(by[x[0]]||0)+1);
     const top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
     $('#gfCount').textContent=`${sent.length} booster${sent.length===1?'':'s'} gifted`;
     $('#gfTop').textContent=top?`${top} got the most · keep the 5G flowing`:'';
-    $('#gfSent').textContent=sent.length;$('#gfRecv').textContent=RECV0.length;$('#gfPpl').textContent=Object.keys(by).length;
+    $('#gfSent').textContent=sent.length;$('#gfRecv').textContent=recvAll().length;$('#gfPpl').textContent=Object.keys(by).length;
     renderGfList();
-    const rows=S.gh==='sent'?sent:RECV0;
-    $('#shareLog').innerHTML=rows.map(([w,t,tier,d])=>{const p=PPL.find(x=>x[0]===w)||[w,'#8f2a7d'];
-      return `<div class="gf-h-row">${pAv(p)}<span class="gf-h-m"><b>${BT[t].ic} ${BT[t].name} · ${TIERS[tier].label}</b><small>${S.gh==='sent'?'to':'from'} ${w} · ${agoTxt(d)}</small></span>${S.gh==='recv'?`<button class="gf-thx" data-thx="${w}"${S.thanked[w]?' disabled':''}>${S.thanked[w]?'Thanked ✓':'Say thanks 💌'}</button>`:''}</div>`}).join('')
+    const rows=S.gh==='sent'?sent:recvAll();
+    $('#shareLog').innerHTML=rows.map(([w,t,tier,d,gid,thx])=>{const p=PPL.find(x=>x[0]===w)||[w,'#8f2a7d'];
+      return `<div class="gf-h-row">${pAv(p)}<span class="gf-h-m"><b>${BT[t].ic} ${BT[t].name} · ${TIERS[tier].label}</b><small>${S.gh==='sent'?'to':'from'} ${w} · ${agoTxt(d)}</small></span>${S.gh==='recv'?`<button class="gf-thx" data-thx="${w}" data-gid="${gid||''}"${S.thanked[w]||thx?' disabled':''}>${S.thanked[w]||thx?'Thanked ✓':'Say thanks 💌'}</button>`:''}</div>`}).join('')
       ||'<p class="sub" style="margin:6px 0">Nothing here yet.</p>';
   }
   function renderGfList(){
@@ -1665,7 +1674,9 @@ h2{font-weight:600;letter-spacing:0}
   $('#gfClr').onclick=()=>{$('#gfQ').value='';renderGfList();$('#gfQ').focus()};
   $('#gfList').onclick=e=>{const b=e.target.closest('[data-to]');if(b){shareTo(+b.dataset.to);return}const n=e.target.closest('[data-gnum]');if(n)shareTo(n.dataset.gnum)};
   $('#gfSeg').onclick=e=>{const b=e.target.closest('[data-gh]');if(!b)return;S.gh=b.dataset.gh;document.querySelectorAll('#gfSeg button').forEach(x=>x.classList.toggle('on',x===b));renderShare()};
-  $('#shareLog').onclick=e=>{const b=e.target.closest('[data-thx]');if(!b)return;S.thanked[b.dataset.thx]=1;toast(`💌 Thank-you sent to ${b.dataset.thx}`);renderShare()};
+  $('#shareLog').onclick=e=>{const b=e.target.closest('[data-thx]');if(!b)return;
+    if(REAL&&b.dataset.gid){api('thank',{id:b.dataset.gid}).then(st=>{if(!st)return;applyState(st);toast(`💌 Thank-you sent to ${b.dataset.thx}`)});return}
+   S.thanked[b.dataset.thx]=1;toast(`💌 Thank-you sent to ${b.dataset.thx}`);renderShare()};
   // ask a friend: they get a notification to gift you a booster
   $('#gfAsk').onclick=()=>{S.asking=1;sheet(`<h3>Ask a friend for a booster</h3><p class="sub" style="margin-top:2px">They get a notification and can gift you one from their inventory.</p><div class="ppl gift-ask">${PPL.slice(0,8).map((p,k)=>`<button data-ask="${k}"><span style="background:${p[1]}">${p[0][0]}</span>${p[0]}</button>`).join('')}</div>`,[['Cancel',()=>{S.asking=0},'ghost']])};
   $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b||!S.asking)return;S.asking=0;closeSheet();toast(`🙏 Request sent to ${PPL[+b.dataset.ask][0]}`)});
@@ -1824,7 +1835,7 @@ h2{font-weight:600;letter-spacing:0}
     if(m==='on'){joinMatch();return}
     if(m==='use'){const g=soonest('binge');if(g&&activate(g.id,true)!==false)joinMatch();return}
     S.bt='binge';
-    sheet(`${banner('binge')}<h3>Join the match with a Binge Booster</h3><p class="sub" style="margin-top:2px">3 hours + 3 GB of 5G on YouTube, Netflix, Dialog Play and Twitch. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 4567</b></div><div><span>Match bonus</span><b>+1 GB when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
+    sheet(`${banner('binge')}<h3>Join the match with a Binge Booster</h3><p class="sub" style="margin-top:2px">3 hours + 3 GB of 5G on YouTube, Netflix, Dialog Play and Twitch. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · ${billNo()}</b></div><div><span>Match bonus</span><b>+1 GB when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
       [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;joinMatch();setTimeout(()=>earn(spForLkr(149),'Binge Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
   };
   function joinMatch(){
@@ -1908,7 +1919,7 @@ h2{font-weight:600;letter-spacing:0}
 
   // ledger: one entry per award, { entryId, nic, msisdn, date, type: daily|streak, points, rewardTier, createdAt }
   const LKEY='dp:sp:ledger',SKEY='dp:sp:streak';
-  const ledger=()=>lsJ(LKEY,[]);
+  const ledger=()=>REAL?REAL.ledger:lsJ(LKEY,[]);
   const monthPts=m=>ledger().filter(e=>e.date.slice(0,7)===m).reduce((t,e)=>t+e.points,0);
   const entry=(type,d,points,tier,extra)=>({entryId:`${type}:${ME.nic}:${dayDate(d)}`,nic:ME.nic,msisdn:ME.msisdn,date:dayDate(d),type,points,rewardTier:tier,...extra});
   const dailyId=d=>`daily:${ME.nic}:${dayDate(d)}`;
@@ -1920,7 +1931,7 @@ h2{font-weight:600;letter-spacing:0}
     L.push(e);lsJset(LKEY,L);return e;
   }
   // the streak counter resets to 0 after the bonus is paid, or after a missed day
-  function streakNow(){const s=lsJ(SKEY,{count:0,last:null});return s.last==null||s.last<puzzleDay()-1?{count:0,last:s.last}:s}
+  function streakNow(){const s=REAL?REAL.streak:lsJ(SKEY,{count:0,last:null});return s.last==null||s.last<puzzleDay()-1?{count:0,last:s.last}:s}
   function drawTier(){
     const T=CFG.dailyRewardTable;
     if(S.forceTier){const f=T.find(x=>x.label===S.forceTier);S.forceTier=null;pvReset('sd');if(f)return f}
@@ -2098,7 +2109,7 @@ h2{font-weight:600;letter-spacing:0}
   const afFrame=$('#afFrame');
   function openAF(app,instant){
     const a=AF_APPS[app];if(!a)return;
-    afFrame.src='/demo?to='+encodeURIComponent(a.path);
+    afFrame.src=REAL?a.path:'/demo?to='+encodeURIComponent(a.path); // signed in: your own Air Fibre account; demo: the demo household
     openMini('af',instant,app);
   }
   // Back inside Air Fibre goes back a page there; from its first page it closes the mini program.
@@ -2175,6 +2186,134 @@ h2{font-weight:600;letter-spacing:0}
     renderPz();
   }
   setBal(S.bal,false); renderAll(); renderNotes(); settleDay(puzzleDay()-1,true); renderPz(); // a chest left unopened yesterday pays out quietly
+
+  // ---- Signed-in testers: the same screens on the server's data ----
+  // /api/mydialog says which mode this is. Demo keeps everything in this browser (all of the above). Signed in,
+  // Star Points, boosters, gifts, vouchers and puzzle results live in Supabase: every change goes through
+  // /api/mydialog/<op>, where the database applies the rules and answers with the new state. Local ids stand in
+  // for the server's, so the screens above work unchanged. Points are test points; nothing is charged.
+  const LOGIN='/login?next=/mydialog';
+  const dayIdx=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.UTC(2026,0,1))/DAY);
+  const daysAgo=at=>Math.max(0,Math.floor((Date.now()-Date.parse(at))/DAY));
+  const sidMap={},lid=sid=>sidMap[sid]||(sidMap[sid]=++uid);
+  const fmtMsisdn=m=>!m?'':m.startsWith('94')?`0${m.slice(2,4)} ${m.slice(4,7)} ${m.slice(7)}`:`0${m.slice(2)}`;
+  // 077 123 4567 → 94771234567, 012-345 6789 → 60123456789; null for names (the sample contacts)
+  function toMsisdn(x){const d=String(x).replace(/[\s().-]/g,'').replace(/^\+/,'');
+    for(const [c,re] of [['94',/^07\d{8}$/],['60',/^01\d{8,9}$/]]){const l=d.startsWith(c)?'0'+d.slice(c.length):d;if(re.test(l))return c+l.slice(1)}return null}
+  // one request at a time, in order, so a finished puzzle is saved before its chest is opened
+  let Q=Promise.resolve();
+  function api(op,body){
+    const p=Q.then(()=>fetch('/api/mydialog/'+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(async r=>{const j=await r.json().catch(()=>({}));
+        if(r.status===401){location.replace(LOGIN);throw new Error('Sign in again')}
+        if(!r.ok)throw new Error(j.error||'Something went wrong. Try again.');return j}));
+    Q=p.catch(()=>{});
+    return p.catch(e=>{toast('⚠️ '+e.message);return null});
+  }
+  function clearDp(){try{Object.keys(localStorage).filter(k=>k.startsWith('dp:')&&k!=='dp:lang').forEach(k=>localStorage.removeItem(k))}catch(_){}}
+
+  function applyState(st,animate=true){
+    REAL.st=st;ME.nic=st.profile.id;ME.msisdn=st.profile.msisdn||ME.msisdn;
+    // boosters: the server's, plus any local-only ones (Match Day freebies)
+    const local=S.inv.filter(i=>!i.sid);
+    S.inv=st.boosters.map(b=>({id:lid(b.id),sid:b.id,type:b.type,tier:b.tier,src:b.source,note:b.note||undefined,exp:Date.parse(b.expiresAt)})).concat(local);
+    const act={};Object.keys(S.act).forEach(k=>{if(!S.act[k].srv)act[k]=S.act[k]});
+    st.running.forEach(r=>{const t0=Date.parse(r.startedAt),end=Date.parse(r.endsAt),rate=r.mbTotal/Math.max(1,(end-t0)/1000)*.7;
+      act[r.type]={type:r.type,end,mbTotal:r.mbTotal,mbLeft:Math.max(1,r.mbTotal-rate*(Date.now()-t0)/1000),rate,srv:true}});
+    S.act=act;setNet(running().length>0);
+    S.ledger=st.ledger.map(e=>[e.label,e.points]);
+    REAL.ledger=st.ledger.filter(e=>e.kind==='daily'||e.kind==='streak').map(e=>({entryId:e.kind==='daily'?dailyId(dayIdx(e.date)):e.key,date:e.date,type:e.kind,points:e.points,requested:e.requested,rewardTier:e.tier}));
+    REAL.streak={count:st.streak.count,last:st.streak.last?dayIdx(st.streak.last):null};
+    REAL.sent=st.giftsSent.map(g=>[g.name,g.type,g.tier,daysAgo(g.at),g.id]);
+    REAL.recv=st.giftsReceived.map(g=>[g.name,g.type,g.tier,daysAgo(g.at),g.id,g.thanked]);
+    RW.splice(0,RW.length,...st.rewards.map(r=>({id:r.id,src:r.source,t:r.type,tier:r.tier,title:r.title,sub:r.subtitle,
+      days:r.days_left??undefined,pct:r.pct??undefined,soon:r.soon_days??undefined,lock:r.locked??undefined})));
+    S.claimed={};Object.entries(st.claimed).forEach(([k,v])=>S.claimed[k]=v?lid(v):-1);
+    // puzzle results into the puzzles' own storage, so a phone that signs in shows them solved
+    st.results.forEach(r=>{const k=`dp:res:${r.game}:${dayIdx(r.date)}`;if(!lsGet(k))lsJset(k,r.result&&Object.keys(r.result).length?r.result:{won:r.won,ms:r.ms})});
+    if(st.balance!==S.bal)setBal(st.balance,animate);
+    renderAll();renderNotes();renderPz();sendState();
+  }
+
+  const demo={activate,doBuy,send,claim,openChest,earn};
+  // points already sit in the server's ledger: here they only count up on screen
+  earn=function(amt,label,anim=true){if(!REAL)return demo.earn(amt,label,anim);if(amt<=0)return;setBal(S.bal+amt,anim);if(anim)spFloat(amt)};
+  activate=function(id){
+    if(!REAL)return demo.activate(id);
+    const i=S.inv.find(x=>x.id===id);if(!i)return;
+    if(!i.sid)return demo.activate(id);
+    if(!S.has5G){need5G(i);return false}
+    const b=BT[i.type],T=TIERS[i.tier];
+    api('activate',{id:i.sid}).then(res=>{if(!res)return;applyState(res.state);const n=running().length;
+      toast(res.extended?`${b.ic} ${b.name} extended · +${T.label} and ${T.data}`:`⚡ ${b.name} is on · ${T.label} of 5G for ${b.cat.toLowerCase()} apps${n>1?` · ${n} boosters running`:''}`);
+      startClock();done('boost')});
+  };
+  doBuy=function(tier,now){
+    if(!REAL)return demo.doBuy(tier,now);
+    const t=S.bt,T=TIERS[tier],coin=!T.price;
+    if(coin&&redeemable()<T.coin){toast(`You need ${T.coin-redeemable()} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
+    api('buy',{type:t,tier}).then(res=>{if(!res)return;applyState(res.state);startClock();done('buy');
+      const got=res.earned?` · you earned ${spTxt(res.earned)}`:'';
+      if(res.earned)spFloat(res.earned);
+      if(now)activate(lid(res.boosterId));
+      else toast(`🛍️ ${BT[t].name} · ${T.label} added${got}`)});
+  };
+  send=function(id,who){
+    if(!REAL)return demo.send(id,who);
+    const i=S.inv.find(x=>x.id===id);if(!i)return;
+    if(!i.sid)return demo.send(id,who);
+    const msisdn=toMsisdn(who);
+    api('gift',{id:i.sid,msisdn,name:String(who)}).then(res=>{if(!res)return;applyState(res.state);
+      toast(`🎁 ${BT[i.type].name} · ${TIERS[i.tier].label} sent to ${who}${msisdn&&!res.delivered?' · they get it when they join':''}`);startClock();done('share')});
+  };
+  claim=function(id){
+    if(!REAL)return demo.claim(id);
+    const r=RW.find(x=>x.id===id);if(!r||S.claimed[id])return;
+    api('claim',{id}).then(res=>{if(!res)return;applyState(res.state);startClock();done('claim');
+      celebrate(BT[r.t].ic,'Claimed!',`Free ${BT[r.t].name} · ${TIERS[r.tier].label} + ${TIERS[r.tier].data}. It's in My Boosters.`,
+        {note:S.has5G?`Use it within 7 days`:`Your phone is 4G only. The booster waits in My Boosters for a 5G phone (use within 7 days).`})});
+  };
+  // the chest: the server draws and pays; the balance counts up as the lid opens, as in the demo
+  const asOpened=o=>({tier:{label:o.tier},daily:{points:o.points,requested:o.requested,capped:o.points<o.requested},bonus:o.bonus,s:{count:o.streak.count,last:dayIdx(o.streak.last)}});
+  openChest=function(auto){
+    if(!REAL)return demo.openChest(auto);
+    const t=puzzleDay();if(ledger().some(e=>e.entryId===dailyId(t))||solvedToday()<CFG.chestAfter)return;
+    api('chest',{day:dayDate(t)}).then(res=>{if(!res)return;const before=S.bal;applyState(res.state,false);
+      if(res.opened){setBal(before,false);showChest(asOpened(res.opened),auto)}});
+  };
+  // a finished puzzle is saved on the server (today's only: that's the day it can pay for)
+  addEventListener('message',e=>{
+    if(!REAL||!frame.contentWindow||e.source!==frame.contentWindow)return;
+    let m;try{m=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
+    if(!m||m.source!=='daily-puzzles'||m.event!=='puzzle_complete')return;
+    const p=m.payload||{},r=p.result||{};if(p.day!==puzzleDay())return;
+    api('result',{game:p.game,ms:Math.max(0,Math.round(r.ms||0)),won:r.won!==false,result:r}).then(st=>{if(st)applyState(st)});
+  });
+
+  (async function boot(){
+    let j=null,status=0;
+    try{const r=await fetch('/api/mydialog',{cache:'no-store'});status=r.status;j=await r.json()}catch(_){}
+    if(status===401){location.replace(LOGIN);return}
+    const html=document.documentElement;
+    if(j&&j.mode==='real'&&!j.state){html.classList.remove('booting');toast('⚠️ Couldn’t load your boosters. Pull to refresh.');return}
+    if(!j||j.mode!=='real'){
+      // demo, or this page served on its own: browser data as before. Coming from a signed-in session, start clean.
+      if(lsGet('dp:owner')){clearDp();location.reload();return}
+      html.classList.remove('booting');return;
+    }
+    if(lsGet('dp:owner')!==j.state.profile.id){clearDp();lsSet('dp:owner',j.state.profile.id)}
+    REAL={};S.inv=[];S.act={};S.sent=[];
+    applyState(j.state,false);
+    // the side panel's preview states and reset are for the demo; signed in, the data is real
+    html.classList.add('real');$('#prev').hidden=true;$('#resetBtn').hidden=true;
+    $('#realNote').hidden=false;$('#realNote b').textContent=fmtMsisdn(j.state.profile.msisdn)||'your number';
+    html.classList.remove('booting');
+    // yesterday's chest left unopened pays out quietly, as in the demo
+    const y=puzzleDay()-1,yd=dayDate(y);
+    if(j.state.results.filter(r=>r.date===yd).length>=CFG.chestAfter&&!REAL.ledger.some(e=>e.entryId===dailyId(y)))
+      api('chest',{day:yd}).then(res=>{if(!res)return;applyState(res.state);const o=res.opened;
+        if(o){const got=o.points+(o.bonus?o.bonus.points:0);if(got)toast(`🎁 Yesterday's puzzle chest · ${spTxt(got)}`)}});
+  })();
 })();
 </script>
 </body>

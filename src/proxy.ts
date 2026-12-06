@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { DEMO_COOKIE, demoForced } from "@/lib/mode";
+import { safeNext } from "@/lib/safe-path";
 import { supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 
 /**
@@ -32,10 +33,13 @@ export async function proxy(request: NextRequest) {
   const onLogin = path === "/login";
   // SpotFinder and the pre-sale check work before sign-in (e.g. from the QR code on the box)
   // /demo is how the MyDialog host opens this app inside it, already in demo mode.
-  const isPublic = path.startsWith("/spot") || path.startsWith("/check") || path.startsWith("/demo");
+  // /api/mydialog answers signed-out callers itself (the MyDialog page then sends them to sign in).
+  const isPublic =
+    path.startsWith("/spot") || path.startsWith("/check") || path.startsWith("/demo") || path.startsWith("/api/mydialog");
 
   if (!signedIn && !onLogin && !isPublic) return redirectKeepingCookies(request, response, "/login");
-  if (signedIn && onLogin) return redirectKeepingCookies(request, response, "/");
+  if (signedIn && onLogin)
+    return redirectKeepingCookies(request, response, safeNext(request.nextUrl.searchParams.get("next")) ?? "/");
   return response;
 }
 

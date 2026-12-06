@@ -6,6 +6,7 @@ import { MapPinned, PlayCircle, Wifi } from "lucide-react";
 import { enterDemo } from "@/app/actions";
 import { DemoResetButton } from "@/components/demo-reset-button";
 import { demoForced } from "@/lib/mode";
+import { safeNext } from "@/lib/safe-path";
 import { LoginForm } from "./login-form";
 
 /**
@@ -29,8 +30,10 @@ function BrandMark() {
   );
 }
 
-export default function LoginPage() {
-  if (demoForced) redirect("/");
+/** ?next=/mydialog: go back there after signing in or choosing the demo. */
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  const next = safeNext((await searchParams).next) ?? undefined;
+  if (demoForced) redirect(next ?? "/");
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -48,13 +51,14 @@ export default function LoginPage() {
       </section>
 
       <div className="flex-1 px-6 pt-8 pb-10">
-        <LoginForm />
+        <LoginForm next={next} />
 
         <div className="my-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted">
           <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
         </div>
 
         <form action={enterDemo}>
+          {next && <input type="hidden" name="next" value={next} />}
           <DemoResetButton className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface font-bold transition hover:border-brand-500">
             <PlayCircle size={18} className="text-brand-ink" />
             Explore the demo

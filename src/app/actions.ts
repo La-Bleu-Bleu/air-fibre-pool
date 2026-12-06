@@ -7,6 +7,7 @@ import { getRepo, isDemo } from "@/lib/data";
 import { resetDemoStore, writeViewerId } from "@/lib/demo-store";
 import { DEMO_COOKIE, demoForced } from "@/lib/mode";
 import { normaliseMsisdn, PHONE_EXAMPLE } from "@/lib/pricing";
+import { safeNext } from "@/lib/safe-path";
 import { UserError, type PlanLine } from "@/lib/repo/types";
 import { createClient } from "@/lib/supabase/server";
 
@@ -196,7 +197,8 @@ const PROTOTYPE_CODE = "123456";
 const accountEmail = (msisdn: string) => `${msisdn}@phone.air-fibre-pool.example`;
 const accountPassword = (msisdn: string) => `air-fibre-pool-prototype-${msisdn}`;
 
-export async function signInWithPhone(number: string, code: string): Promise<ActionResult> {
+/** `next`: where to go once signed in (e.g. "/mydialog"), otherwise Home. */
+export async function signInWithPhone(number: string, code: string, next?: string): Promise<ActionResult> {
   const msisdn = normaliseMsisdn(number);
   if (!msisdn) return { error: `Enter a mobile number, like ${PHONE_EXAMPLE}.` };
   if (code !== PROTOTYPE_CODE) return { error: "That code isn't right. In this prototype the code is always 123456." };
@@ -219,7 +221,7 @@ export async function signInWithPhone(number: string, code: string): Promise<Act
   }
 
   (await cookies()).delete(DEMO_COOKIE);
-  redirect("/");
+  redirect(safeNext(next) ?? "/");
 }
 
 export async function signOut() {
@@ -230,11 +232,11 @@ export async function signOut() {
 
 // ─── Demo controls ───────────────────────────────────────────────────────────
 
-/** Start the demo from the login screen: fresh fake household, no sign-in. */
-export async function enterDemo() {
+/** Start the demo from the login screen: fresh fake household, no sign-in. The form may carry a `next` path. */
+export async function enterDemo(form?: FormData) {
   await resetDemoStore();
   (await cookies()).set(DEMO_COOKIE, "1", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7 });
-  redirect("/");
+  redirect(safeNext(form?.get("next")) ?? "/");
 }
 
 /** Leave the demo and go back to sign-in. */

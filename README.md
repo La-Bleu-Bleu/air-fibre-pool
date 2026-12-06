@@ -56,6 +56,18 @@ How Air Fibre fits in:
 - **Deep links:** `/mydialog/index.html?open=airfibre` or `?open=spot` (also `boosters` and `games`).
 - The frame allows camera, location and motion sensors for SpotFinder. Try the real room scan inside MyDialog on a phone over HTTPS.
 
+### Signed-in testers (real data)
+
+Where Supabase is set up, /mydialog works for staff on their own phones. Signed out, it sends them to sign in (same number + 123456 code as Air Fibre, `/login?next=/mydialog`) and back. Signed in, 5G Boosters, Star Points and Daily Puzzles come from the database instead of the browser:
+
+- **Rules in the database:** `supabase/migrations/20261206000000_mydialog.sql`. Each change is one function (`mydialog_buy_booster`, `mydialog_activate`, `mydialog_record_result`, `mydialog_open_chest`, `mydialog_gift`, `mydialog_thank`, `mydialog_claim_reward`) that checks the rules and answers with the new state; people can read only their own rows and can't write tables directly. The Star Points numbers are in the `settings` row `star_points` (same as `puzzle-star-points-economics.md`), so they can be changed without a deploy.
+- **API:** `GET /api/mydialog` (`{mode:"demo"}`, `{mode:"real", state}` or 401) and `POST /api/mydialog/<op>` for `result`, `chest`, `buy`, `activate`, `gift`, `thank`, `claim`.
+- **Test points, no charges:** each tester starts with 168 Star Points and three welcome boosters. Cash boosters are "added to the bill" but nothing is charged; they still earn 1 point per Rs 100. The side panel says so.
+- **Chest draws on the server**, once per day (today's chest, or yesterday's if it was left unopened). Results and chests can't be paid twice, the 40-point monthly cap and the 100-point minimum hold, and sets under 45 s are flagged.
+- **Gifts reach real colleagues:** gifting to a tester's number puts the booster in their inventory; gifting to a number that hasn't signed up yet waits for them and arrives when they first open MyDialog.
+- **Still in the browser:** leaderboards (simulated players), the presenter loop, preview states and Reset demo (hidden when signed in), and DIA.
+- **Demo mode still works as before** (the `afp-demo` cookie, or no Supabase): data stays in the browser. Switching between a signed-in tester and demo on one phone clears the browser copy.
+
 ## Ask Dia (assistant)
 
 The **Ask Dia** tab is a chat with Dia, Dialog's digital assistant. It runs differently per mode:
@@ -110,6 +122,7 @@ src/
     repo/              demo.ts (cookie) and supabase.ts behind one interface
     demo-data.ts       Demo household, price tiers, packages
     supabase/          Browser + server Supabase clients
+  app/api/mydialog/    MyDialog data for signed-in testers (state + one POST per action)
   proxy.ts             Refreshes the Supabase session; sends signed-out people to /login
 public/mydialog/       MyDialog home, 5G Boosters and Games (static HTML/JS, see docs/mydialog.md)
 docs/                  mydialog.md, puzzle-star-points-economics.md
@@ -182,6 +195,7 @@ Every push to `main` then deploys automatically.
 - [x] SpotFinder room scan: on-device brightness + object recognition suggests spots automatically, with one-tap checks
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
 - [x] MyDialog home at /mydialog: 5G Boosters and Games (static) plus Air Fibre and SpotFinder as mini programs, one reset
+- [x] MyDialog for signed-in testers: boosters, Star Points, puzzle chests, gifts and vouchers saved in Supabase
 - [ ] Real phone OTP (SMS provider or Dialog SMS gateway) instead of the fixed 123456 code
 - [ ] Real usage feed from the network (currently simulated)
 - [ ] Sinhala and Tamil

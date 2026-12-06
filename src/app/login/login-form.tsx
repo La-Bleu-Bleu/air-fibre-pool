@@ -9,7 +9,7 @@ import { formatMsisdn, normaliseMsisdn, PHONE_EXAMPLE } from "@/lib/pricing";
  * Two-step phone sign-in. PROTOTYPE: no SMS is sent and the code is always 123456
  * (see signInWithPhone in app/actions.ts).
  */
-export function LoginForm() {
+export function LoginForm({ next: after }: { next?: string }) {
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [number, setNumber] = useState("");
   const [msisdn, setMsisdn] = useState("");
@@ -32,7 +32,7 @@ export function LoginForm() {
     setError(undefined);
     if (!/^\d{6}$/.test(code)) return setError("Enter the 6-digit code.");
     startTransition(async () => {
-      const result = await signInWithPhone(msisdn, code);
+      const result = await signInWithPhone(msisdn, code, after);
       if (result?.error) setError(result.error);
     });
   }

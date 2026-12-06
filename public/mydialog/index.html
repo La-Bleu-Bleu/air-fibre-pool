@@ -2020,17 +2020,28 @@ html.real .status,html.solo .status{display:none}
   Object.defineProperty(BT,'boost',{value:{name:'5G Booster',short:'Booster',word:'BOOST',cat:'Every app',ic:'⚡',tag:'Full 5G speed for gaming, social media or streaming',c1:'#e1195b',c2:'#6d1b5f',apps:[]},enumerable:false});
   const TYPES=Object.keys(BT),isType=t=>TYPES.includes(t);
   const appNames=t=>BT[t].apps.map(a=>a[0]).join(', ');
-  // 30 min: Star Points only (50 points = Rs 50). 1 hr: Dialog gifts/campaigns only. 3/6/12 hr: cash. (mb: kept for the server only)
-  const TIERS={
-    m30:{min:30,mb:500,label:'30 min',data:'500 MB',coin:50},
+  // Prices by booster type, in Rs. Paid sizes: 1, 3 and 6 hours. 30 min is bought with Star Points only, as many
+  // points as its Rs price (1 point = Rs 1). 12 hours isn't sold any more: the tier stays so older boosters still read right.
+  const PRICES={scroll:{m30:30,h1:55,h3:155,h6:305},clutch:{m30:15,h1:25,h3:65,h6:130},binge:{m30:35,h1:65,h3:185,h6:365}};
+  const SIZES=['h1','h3','h6']; // the paid sizes, in the shop's order
+  const TIERS={ // (mb: kept for the server only)
+    m30:{min:30,mb:500,label:'30 min',data:'500 MB'},
     h1:{min:60,mb:1024,label:'1 hour',data:'1 GB'},
-    h3:{min:180,mb:3072,label:'3 hours',data:'3 GB',price:149},
-    h6:{min:360,mb:6144,label:'6 hours',data:'6 GB',price:249,tag:'Popular',save:'Save 16%'},
-    h12:{min:720,mb:12288,label:'12 hours',data:'12 GB',price:399,tag:'Best value',save:'Save 33%'}
+    h3:{min:180,mb:3072,label:'3 hours',data:'3 GB',tag:'Popular'},
+    h6:{min:360,mb:6144,label:'6 hours',data:'6 GB',tag:'Best value'},
+    h12:{min:720,mb:12288,label:'12 hours',data:'12 GB'}
   };
-  // bulk packs of 3-hour boosters, and the price to extend a booster that's about to end
-  const PACKS=[{n:5,tier:'h3',price:649,save:'Save 13%'},{n:10,tier:'h3',price:1199,save:'Save 20%',tag:'Best value'}];
-  const EXT={tier:'h3',price:119,was:149};
+  const priceOf=(t,tier)=>(PRICES[isType(t)?t:'binge'][tier])||0; // Rs for a paid size, Star Points for 30 min
+  const coinOf=t=>priceOf(t,'m30'),isCoin=tier=>tier==='m30';
+  const minCoin=()=>Math.min(...TYPES.map(coinOf));
+  const round5=n=>Math.round(n/5)*5;
+  const saveTxt=(was,now)=>{const p=Math.round((1-now/was)*100);return p>=5?`Save ${p}%`:''};
+  const sizeSave=(t,tier)=>saveTxt(priceOf(t,'h1')*TIERS[tier].min/60,priceOf(t,tier)); // against buying it an hour at a time
+  // bulk packs of 3-hour boosters, priced from each type's 3-hour price
+  const PACKS=[{n:5,tier:'h3',off:.1},{n:10,tier:'h3',off:.2,tag:'Best value'}];
+  const packPrice=(t,x)=>round5(priceOf(t,x.tier)*x.n*(1-x.off)),packSave=(t,x)=>saveTxt(priceOf(t,x.tier)*x.n,packPrice(t,x));
+  // extending a booster that's about to end: 3 more hours at 20% off that type's 3-hour price
+  const EXT={tier:'h3'},extWas=t=>priceOf(t,'h3'),extPrice=t=>round5(extWas(t)*.8);
   const SRC={gift:'Gift from Dialog',campaign:'Campaign',coins:'Bought with Star Points',paid:'Purchased',friend:'Gift from a friend'};
   const DAY=864e5, HR=36e5, tc=t=>`--c1:${BT[t].c1};--c2:${BT[t].c2}`;
   let uid=0;
@@ -2125,7 +2136,7 @@ html.real .status,html.solo .status{display:none}
       return `<div class="inv-sec" id="inv-${k}" style="${tc(k)}"><div class="shop-h"><span class="run-ic">${B.ic}</span><div><b>${B.name}${a?' <span class="inv-on">On</span>':''}</b><small>${B.cat} · ${appNames(k)}</small></div><span class="inv-n">${gs.reduce((n,g)=>n+g.ids.length,0)}</span></div>
         ${gs.length?gs.map(g=>{const ms=g.exp-Date.now();return `<div class="inv-i${ms<3*DAY?' soon':''}">${tile(k,g.tier)}<div class="inv-m"><b>${TIERS[g.tier].label}</b>${g.ids.length>1?`<span class="qty">×${g.ids.length}</span>`:''}<div><span class="src src-${g.src}">${SRC[g.src]}${g.note?' · '+g.note:''}</span></div><div class="inv-exp">Use within ${expTxt(ms)}</div></div><button class="inv-go${S.has5G?'':' locked'}" data-act="${g.ids[0]}">${S.has5G?(a?'Add time':'Activate'):'🔒 Activate'}</button></div>`}).join('')
           :`<button class="inv-none" data-shop="${k}">No ${B.name}s yet · <b>Buy one</b></button>`}</div>`}).join('');
-    $('#toShop').innerHTML=`<span class="sl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="sl-t"><b>Get more boosters</b><small>From Rs 149, ${TIERS.m30.coin} Star Points, or 10 for Rs ${fmt(PACKS[1].price)}</small></span><svg class="sl-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg>`;
+    $('#toShop').innerHTML=`<span class="sl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="sl-t"><b>Get more boosters</b><small>1, 3 or 6 hours from Rs ${Math.min(...TYPES.map(t=>priceOf(t,'h1')))}, or 30 min with Star Points</small></span><svg class="sl-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg>`;
     tickInd();
   }
   $('#inv').onclick=e=>{const b=e.target.closest('[data-act]');if(b){activate(+b.dataset.act);return}const n=e.target.closest('[data-shop]');if(n)openBoost(n.dataset.shop,'buy')};
@@ -2133,13 +2144,13 @@ html.real .status,html.solo .status{display:none}
 
   // ---- Buy Boosters: every size side by side, then bulk packs
   function renderShop(){
-    const r=redeemable(),c=TIERS.m30.coin;
+    const r=redeemable();
     $('#shopList').classList.toggle('no5g',!S.has5G);
     $('#shopList').innerHTML=(S.has5G?'':`<div class="no5g-note"><span>📵</span><span><b>Your phone is 4G only</b>Boosters need a 5G phone, so buying is off for now.</span></div>`)+TYPES.map(k=>{const b=BT[k];return `<div class="shop-sec" id="shop-${k}" data-t="${k}" style="${tc(k)}">
       <div class="shop-h"><span class="run-ic">${b.ic}</span><div><b>${b.name}</b><small>${b.cat} · ${appNames(k)}</small></div></div>
-      <div class="shop-row">${['h3','h6','h12'].map(tier=>{const T=TIERS[tier],pts=spForLkr(T.price);return `<button class="sc${tier==='h6'?' hot':''}" data-sbuy="${tier}">${T.tag?`<span class="sc-tag">${T.tag}</span>`:''}<b class="sc-h">${T.label}</b><span class="sc-d">${b.cat}</span><span class="sc-p">Rs ${T.price}</span><span class="sc-x">${T.save||'&nbsp;'}</span><span class="sc-v">Valid 30 days</span><span class="sc-e"><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</span><span class="sc-cta">Buy</span></button>`}).join('')}
-        <button class="sc pts" data-sbuy="m30"><span class="sc-tag">Star Points</span><b class="sc-h">30 min</b><span class="sc-d">${b.cat}</span><span class="sc-p"><span class="coin"></span>${c}</span><span class="sc-x">${fmt(r)} you can use</span><span class="sc-v">Valid 7 days</span><span class="sc-e">&nbsp;</span><span class="sc-cta">Use Star Points</span></button>
-        ${PACKS.map((x,i)=>{const T=TIERS[x.tier],pts=spForLkr(x.price);return `<button class="sc pack${x.tag?' hot':''}" data-spack="${i}">${x.tag?`<span class="sc-tag">${x.tag}</span>`:''}<b class="sc-h">${x.n} × ${T.label}</b><span class="sc-d">Rs ${Math.round(x.price/x.n)} each</span><span class="sc-p">Rs ${fmt(x.price)}</span><span class="sc-x">${x.save}</span><span class="sc-v">Valid 90 days</span><span class="sc-e"><span class="coin"></span>+${pts} Star Points</span><span class="sc-cta">Buy pack</span></button>`}).join('')}</div></div>`}).join('');
+      <div class="shop-row">${SIZES.map(tier=>{const T=TIERS[tier],pr=priceOf(k,tier),pts=spForLkr(pr);return `<button class="sc${tier==='h3'?' hot':''}" data-sbuy="${tier}">${T.tag?`<span class="sc-tag">${T.tag}</span>`:''}<b class="sc-h">${T.label}</b><span class="sc-d">${b.cat}</span><span class="sc-p">Rs ${pr}</span><span class="sc-x">${sizeSave(k,tier)||'&nbsp;'}</span><span class="sc-v">Valid 30 days</span><span class="sc-e">${pts?`<span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}`:'&nbsp;'}</span><span class="sc-cta">Buy</span></button>`}).join('')}
+        <button class="sc pts" data-sbuy="m30"><span class="sc-tag">Star Points</span><b class="sc-h">30 min</b><span class="sc-d">${b.cat}</span><span class="sc-p"><span class="coin"></span>${coinOf(k)}</span><span class="sc-x">${fmt(r)} you can use</span><span class="sc-v">Valid 7 days</span><span class="sc-e">&nbsp;</span><span class="sc-cta">Use Star Points</span></button>
+        ${PACKS.map((x,i)=>{const T=TIERS[x.tier],pr=packPrice(k,x),pts=spForLkr(pr);return `<button class="sc pack${x.tag?' hot':''}" data-spack="${i}">${x.tag?`<span class="sc-tag">${x.tag}</span>`:''}<b class="sc-h">${x.n} × ${T.label}</b><span class="sc-d">Rs ${Math.round(pr/x.n)} each</span><span class="sc-p">Rs ${fmt(pr)}</span><span class="sc-x">${packSave(k,x)||'&nbsp;'}</span><span class="sc-v">Valid 90 days</span><span class="sc-e"><span class="coin"></span>+${pts} Star Points</span><span class="sc-cta">Buy pack</span></button>`}).join('')}</div></div>`}).join('');
   }
   $('#v-shop').addEventListener('click',e=>{const sec=e.target.closest('[data-t]');if(sec)S.bt=sec.dataset.t;
     const p=e.target.closest('[data-spack]');if(p){buyPack(+p.dataset.spack);return}
@@ -2212,36 +2223,36 @@ html.real .status,html.solo .status{display:none}
   // ---- buy
   function buy(tier){
     if(needBuy5G())return;
-    const t=S.bt,b=BT[t],T=TIERS[tier],coin=!T.price;
+    const t=S.bt,b=BT[t],T=TIERS[tier],coin=isCoin(tier),c=coinOf(t),pr=priceOf(t,tier);
     const rows=coin
-      ?`<div><span>Price</span><b>${T.coin} Star Points (${spRs(T.coin)})</b></div><div><span>Your balance</span><b>${redeemable()>=T.coin?`${fmt(S.bal)} → ${fmt(S.bal-T.coin)}`:`${fmt(S.bal)} · need ${T.coin-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
-      :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div>${afRow(T.price)}<div><span>Use within</span><b>30 days</b></div>`;
+      ?`<div><span>Price</span><b>${c} Star Points (${spRs(c)})</b></div><div><span>Your balance</span><b>${redeemable()>=c?`${fmt(S.bal)} → ${fmt(S.bal-c)}`:`${fmt(S.bal)} · need ${c-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
+      :`<div><span>Price</span><b>Rs ${pr} + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div>${spForLkr(pr)?`<div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(pr))}</b></div>`:''}${afRow(pr)}<div><span>Use within</span><b>30 days</b></div>`;
     sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">${b.cat} apps (${appNames(t)}) at full 5G speed for ${T.label}, with no data cap.</p><div class="sh-rows">${rows}</div>`,
-      [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat([['Buy and activate now',()=>doBuy(tier,true),'ghost']]),t);
+      [[coin?`Use ${c} Star Points`:`Pay Rs ${pr}`,()=>doBuy(tier,false)]].concat([['Buy and activate now',()=>doBuy(tier,true),'ghost']]),t);
   }
   function doBuy(tier,now){
-    const t=S.bt,T=TIERS[tier],coin=!T.price;
-    if(coin&&!spend(T.coin,`${BT[t].name} · 30 min`)){const need=T.coin-redeemable();toast(`You need ${need} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
+    const t=S.bt,T=TIERS[tier],coin=isCoin(tier),c=coinOf(t),pr=priceOf(t,tier);
+    if(coin&&!spend(c,`${BT[t].name} · 30 min`)){const need=c-redeemable();toast(`You need ${need} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
     const it=mk(t,tier,coin?'coins':'paid',coin?7:30);S.inv.push(it);
-    const pts=coin?0:spForLkr(T.price),got=pts?` · you earned ${spTxt(pts)}`:'';done('buy');if(!coin)afAdd(T.price);
+    const pts=coin?0:spForLkr(pr),got=pts?` · you earned ${spTxt(pts)}`:'';done('buy');if(!coin)afAdd(pr);
     if(now)activate(it.id);else renderAll();
     toast(now?`⚡ ${BT[t].name} is on${got}`:`🛍️ ${BT[t].name} · ${T.label} added${got}`);
-    if(pts)setTimeout(()=>earn(pts,`${BT[t].name} · ${T.label} (Rs ${T.price})`),250);
+    if(pts)setTimeout(()=>earn(pts,`${BT[t].name} · ${T.label} (Rs ${pr})`),250);
   }
 
   // ---- bulk packs: several 3-hour boosters for less
   function buyPack(i){
     if(needBuy5G())return;
-    const x=PACKS[i],T=TIERS[x.tier],pts=spForLkr(x.price),t=S.bt,b=BT[t];
-    sheet(`${banner(t)}<h3>${x.n} ${b.name}s · ${T.label} each</h3><p class="sub" style="margin-top:2px">${x.n} × ${T.label} of full 5G for ${b.cat.toLowerCase()}, for Rs ${fmt(x.price)} instead of Rs ${fmt(T.price*x.n)}. Use them whenever you like within 90 days, or gift some.</p>
-      <div class="sh-rows"><div><span>Price</span><b>Rs ${fmt(x.price)} + tax · ${x.save}</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(pts)}</b></div>${afRow(x.price)}<div><span>Use within</span><b>90 days</b></div></div>`,
-      [[`Pay Rs ${fmt(x.price)}`,()=>doPack(i)],['Cancel',null,'ghost']],t);
+    const x=PACKS[i],T=TIERS[x.tier],t=S.bt,b=BT[t],pr=packPrice(t,x),pts=spForLkr(pr);
+    sheet(`${banner(t)}<h3>${x.n} ${b.name}s · ${T.label} each</h3><p class="sub" style="margin-top:2px">${x.n} × ${T.label} of full 5G for ${b.cat.toLowerCase()}, for Rs ${fmt(pr)} instead of Rs ${fmt(priceOf(t,x.tier)*x.n)}. Use them whenever you like within 90 days, or gift some.</p>
+      <div class="sh-rows"><div><span>Price</span><b>Rs ${fmt(pr)} + tax · ${packSave(t,x)}</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(pts)}</b></div>${afRow(pr)}<div><span>Use within</span><b>90 days</b></div></div>`,
+      [[`Pay Rs ${fmt(pr)}`,()=>doPack(i)],['Cancel',null,'ghost']],t);
   }
   function doPack(i){
-    const x=PACKS[i],T=TIERS[x.tier],pts=spForLkr(x.price),t=S.bt;
+    const x=PACKS[i],T=TIERS[x.tier],t=S.bt,pr=packPrice(t,x),pts=spForLkr(pr);
     for(let k=0;k<x.n;k++)S.inv.push(mk(t,x.tier,'paid',90,`${x.n}-pack`));
-    S.upSeen=true;done('buy');afAdd(x.price);renderAll();toast(`📦 ${x.n} ${BT[t].name}s added · you earned ${spTxt(pts)}`);
-    setTimeout(()=>earn(pts,`${BT[t].name} · ${x.n} × ${T.label} (Rs ${fmt(x.price)})`),250);
+    S.upSeen=true;done('buy');afAdd(pr);renderAll();toast(`📦 ${x.n} ${BT[t].name}s added · you earned ${spTxt(pts)}`);
+    setTimeout(()=>earn(pts,`${BT[t].name} · ${x.n} × ${T.label} (Rs ${fmt(pr)})`),250);
   }
 
 
@@ -2254,7 +2265,7 @@ html.real .status,html.solo .status{display:none}
   const AF_HOUSE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0"/><path d="M11 17.6a1.4 1.4 0 0 1 2 0"/></svg>';
   const afLeft=()=>Math.max(0,AFG.cost-S.afSpent),afgDone=()=>S.afSpent>=AFG.cost;
   function afNext(){ // the smallest single buy that finishes the goal
-    const left=afLeft(),opts=['h3','h6','h12'].map(t=>[`One ${TIERS[t].label} booster`,TIERS[t].price]).concat(PACKS.map(x=>[`One ${x.n}-pack`,x.price])).sort((a,b)=>a[1]-b[1]);
+    const t=S.bt,left=afLeft(),opts=SIZES.map(z=>[`One ${TIERS[z].label} ${BT[t].name}`,priceOf(t,z)]).concat(PACKS.map(x=>[`One ${x.n}-pack of ${BT[t].name}s`,packPrice(t,x)])).sort((a,b)=>a[1]-b[1]);
     return opts.find(o=>o[1]>=left);
   }
   // a checkout sheet's row: where this buy takes the goal
@@ -2281,7 +2292,7 @@ html.real .status,html.solo .status{display:none}
     const done=afgDone();
     sheet(`<div class="afg-cel"><span class="afg-ic">${AF_HOUSE}</span></div><h3>Boost your way to Air Fibre</h3><p class="sub" style="margin-top:2px">Every booster you buy counts toward 5G Air Fibre for your home. Spend Rs ${fmt(AFG.cost)} on boosters and your router and installation are free.</p>
       <div class="sh-rows"><div><span>Spent on boosters</span><b>Rs ${fmt(S.afSpent)}</b></div><div><span>Air Fibre setup</span><b>Rs ${fmt(AFG.cost)}</b></div><div class="afg-row"><span>Left to go</span><b>${done?'Nothing, it’s paid for 🎉':`Rs ${fmt(afLeft())}`}</b></div></div>
-      <ul class="afg-rules"><li><span>✅</span><span>Counts: 3, 6 and 12-hour boosters, bulk packs and extensions you pay for</span></li><li><span>➖</span><span>Doesn’t count: boosters from Star Points, Dialog gifts or friends</span></li><li><span>📅</span><span>Adds up what you spent in the last 12 months</span></li><li><span>📶</span><span>Your home needs 5G coverage. SpotFinder checks it in a minute</span></li><li><span>🧾</span><span>After that you pay just the monthly Air Fibre plan</span></li></ul>`,
+      <ul class="afg-rules"><li><span>✅</span><span>Counts: 1, 3 and 6-hour boosters, bulk packs and extensions you pay for</span></li><li><span>➖</span><span>Doesn’t count: boosters from Star Points, Dialog gifts or friends</span></li><li><span>📅</span><span>Adds up what you spent in the last 12 months</span></li><li><span>📶</span><span>Your home needs 5G coverage. SpotFinder checks it in a minute</span></li><li><span>🧾</span><span>After that you pay just the monthly Air Fibre plan</span></li></ul>`,
       done?[['Claim my free setup',afClaim],['Later',null,'ghost']]:[['Buy boosters',()=>openBoost(S.bt,'buy')],['Check my home for 5G',()=>openAF('spot',false,'/spot?flow=new'),'ghost']]);
   }
   function afReached(){
@@ -2299,7 +2310,7 @@ html.real .status,html.solo .status{display:none}
   const endingSoonest=()=>running().sort((x,y)=>S.act[x].end-S.act[y].end)[0];
   function extPush(){
     const k=endingSoonest(),a=k&&S.act[k];if(!a)return;
-    $('#bstPushTxt').innerHTML=`Your ${BT[k].name} ends in ${Math.max(1,Math.ceil((a.end-Date.now())/60e3))} min. <b>Add 3 hours for Rs ${EXT.price}</b> (usually Rs ${EXT.was}).`;
+    $('#bstPushTxt').innerHTML=`Your ${BT[k].name} ends in ${Math.max(1,Math.ceil((a.end-Date.now())/60e3))} min. <b>Add 3 hours for Rs ${extPrice(k)}</b> (usually Rs ${extWas(k)}).`;
     S.pushAct='extend';const n=$('#bstPush');n.classList.add('show');clearTimeout(S.extT);S.extT=setTimeout(()=>n.classList.remove('show'),8000);
   }
   // ---- Boost summary: when a booster ends, show what it made possible. People remember how something ends.
@@ -2391,7 +2402,7 @@ html.real .status,html.solo .status{display:none}
         ${a(4,`💝 ${YR.buddy[0]} got the most: ${YR.buddy[1]} boosters`,'span','yr-chip')}`},
       {bg:yrGrad('#a86a00','#e1195b'),html:`${a(0,'Rewards','div','yr-k')}${a(1,'Boosts on the house','h2')}
         <div class="yr-pair">${a(2,`<b>${YR.free}</b><small>free boosters claimed from Dialog gifts and campaigns</small>`)}${a(3,`<b>${YR.points}</b><small>Star Points earned buying boosters</small>`)}</div>
-        ${a(4,'Every Rs 100 on boosters earned you a Star Point, and 50 points buys a 30-minute booster.','p')}`},
+        ${a(4,'Every Rs 100 on boosters earned you a Star Point, and ${minCoin()} to ${Math.max(...TYPES.map(coinOf))} points buys a 30-minute booster.','p')}`},
       {bg:yrGrad(tb.c1,tb.c2),html:`<div class="yr-mid" style="text-align:center">${a(0,'Your booster personality','div','yr-k')}<div class="a yr-badge" style="--i:1">${tb.ic}</div>${a(2,pName,'h2')}${a(3,pLine,'p')}
         <div class="a" style="--i:4"><span class="yr-chip" style="align-self:center">🏆 Top ${YR.rank}% of ${tb.name} fans in Sri Lanka</span></div></div>`},
       {bg:yrGrad('#2b0d2a','#4a1240'),last:true,html:`${a(0,`That was your ${Y}`,'div','yr-k')}${a(1,'Thanks for boosting with Dialog','h2')}
@@ -2446,15 +2457,15 @@ html.real .status,html.solo .status{display:none}
   function openExtend(){
     $('#bstPush').classList.remove('show');
     const k=endingSoonest()||S.bt,a=S.act[k],g=groups(k)[0];
-    sheet(`${banner(k)}<h3>Keep your 5G going</h3><p class="sub" style="margin-top:2px">${a?`Your booster has ${clock((a.end-Date.now())/1000)} left. `:''}Add 3 hours now for Rs ${EXT.price} instead of Rs ${EXT.was}. This price is only while your booster is running.</p>
-      <div class="sh-rows"><div><span>Add</span><b>3 hours of ${BT[k].name}</b></div><div><span>Price</span><b>Rs ${EXT.price} + tax <s style="color:var(--muted);font-weight:500">Rs ${EXT.was}</s></b></div><div><span>Pay with</span><b>${payWith()}</b></div>${afRow(EXT.price)}</div>`,
-      [[`Add 3 hours · Rs ${EXT.price}`,()=>doExtend(k)]].concat(g?[[`Use one I own (${TIERS[g.tier].label})`,()=>activate(g.ids[0])]]:[]).concat([['Not now',null,'ghost']]),k);
+    sheet(`${banner(k)}<h3>Keep your 5G going</h3><p class="sub" style="margin-top:2px">${a?`Your booster has ${clock((a.end-Date.now())/1000)} left. `:''}Add 3 hours now for Rs ${extPrice(k)} instead of Rs ${extWas(k)}. This price is only while your booster is running.</p>
+      <div class="sh-rows"><div><span>Add</span><b>3 hours of ${BT[k].name}</b></div><div><span>Price</span><b>Rs ${extPrice(k)} + tax <s style="color:var(--muted);font-weight:500">Rs ${extWas(k)}</s></b></div><div><span>Pay with</span><b>${payWith()}</b></div>${afRow(extPrice(k))}</div>`,
+      [[`Add 3 hours · Rs ${extPrice(k)}`,()=>doExtend(k)]].concat(g?[[`Use one I own (${TIERS[g.tier].label})`,()=>activate(g.ids[0])]]:[]).concat([['Not now',null,'ghost']]),k);
   }
   function doExtend(k){
     k=isType(k)?k:S.bt;S.bt=k;
     if(REAL){doBuy(EXT.tier,true);return} // signed in: an ordinary 3-hour booster, activated (the discount is shown, not charged)
-    const it=mk(k,EXT.tier,'paid',30,'Extension offer');S.inv.push(it);afAdd(EXT.price);activate(it.id);
-    setTimeout(()=>earn(spForLkr(EXT.price),`${BT[k].name} · +3 hours (Rs ${EXT.price})`),250);
+    const it=mk(k,EXT.tier,'paid',30,'Extension offer');S.inv.push(it);afAdd(extPrice(k));activate(it.id);
+    setTimeout(()=>earn(spForLkr(extPrice(k)),`${BT[k].name} · +3 hours (Rs ${extPrice(k)})`),250);
   }
 
   // ---- after a few boosters: suggest longer boosters (cheaper per hour) or a bulk pack
@@ -2463,12 +2474,12 @@ html.real .status,html.solo .status{display:none}
     if(S.used>=3&&!S.upSeen){S.upSeen=true;setTimeout(()=>{if(!$('#sheet').classList.contains('show'))openUpsell()},1600)}
   }
   function openUpsell(){
-    const h=TIERS.h12,x=PACKS[1];
-    sheet(`${banner(S.bt)}<h3>You’ve used ${S.used} boosters this week</h3><p class="sub" style="margin-top:2px">Boost for less: a 12-hour booster works out at Rs ${Math.round(h.price/12)} an hour instead of Rs ${Math.round(TIERS.h3.price/3)}, or stock up with ${x.n} boosters and save 20%.</p>
-      <div class="up-opts"><button class="up-o" data-up="pack"><b>${x.n} × 3 hours</b><span>Rs ${fmt(x.price)} · ${x.save}</span></button><button class="up-o" data-up="h12"><b>12 hours</b><span>Rs ${h.price} · ${h.save}</span></button></div>`,
+    const t=S.bt,x=PACKS[1],h6=priceOf(t,'h6'),h1=priceOf(t,'h1'),px=packPrice(t,x);
+    sheet(`${banner(t)}<h3>You’ve used ${S.used} boosters this week</h3><p class="sub" style="margin-top:2px">Boost for less: 6 hours works out at Rs ${Math.round(h6/6)} an hour instead of Rs ${h1}, or stock up with ${x.n} boosters of 3 hours at Rs ${Math.round(px/x.n)} each.</p>
+      <div class="up-opts"><button class="up-o" data-up="pack"><b>${x.n} × 3 hours</b><span>Rs ${fmt(px)} · ${packSave(t,x)}</span></button><button class="up-o" data-up="h6"><b>6 hours</b><span>Rs ${h6}${sizeSave(t,'h6')?' · '+sizeSave(t,'h6'):''}</span></button></div>`,
       [['Not now',null,'ghost']],S.bt);
   }
-  $('#shBody').addEventListener('click',e=>{const u=e.target.closest('[data-up]');if(!u)return;closeSheet();setTimeout(()=>u.dataset.up==='pack'?buyPack(1):buy('h12'),320)});
+  $('#shBody').addEventListener('click',e=>{const u=e.target.closest('[data-up]');if(!u)return;closeSheet();setTimeout(()=>u.dataset.up==='pack'?buyPack(1):buy('h6'),320)});
 
   // ---- share a booster
   // contacts on Dialog (demo data): name, colour, masked number, a hint about what they use
@@ -2538,11 +2549,11 @@ html.real .status,html.solo .status{display:none}
 
   // ---- booster deals on home: promo banners that open checkout for that exact booster
   const PROMOS=[
-    {t:'binge',tier:'h6',k:'Most popular',h:'Binge all weekend',s:'6 hours of HD streaming with no buffering',ic:'🍿',c1:'#f7941e',c2:'#e2382a'},
-    {t:'clutch',pack:1,k:'Bulk pack · save 20%',h:'Ranked season pack',s:'10 Play Boosters of 3 hours, Rs 120 each',ic:'🎮',c1:'#9a3b8e',c2:'#4a1240'},
-    {t:'scroll',tier:'h12',k:'Best value · save 33%',h:'Scroll all day',s:'12 hours of reels and calls in HD, Rs 33 an hour',ic:'💬',c1:'#ef4f86',c2:'#c2185b'}
+    {t:'binge',tier:'h3',k:'Most popular',h:'Catch the whole match',s:'3 hours of HD streaming with no buffering',ic:'🍿',c1:'#f7941e',c2:'#e2382a'},
+    {t:'clutch',pack:1,k:'Bulk pack · save 20%',h:'Ranked season pack',s:`10 Play Boosters of 3 hours, Rs ${packPrice('clutch',PACKS[1])/10} each`,ic:'🎮',c1:'#9a3b8e',c2:'#4a1240'},
+    {t:'scroll',tier:'h6',k:'Longest boost',h:'Scroll all evening',s:`6 hours of reels and calls in HD, about Rs ${Math.round(priceOf('scroll','h6')/6)} an hour`,ic:'💬',c1:'#ef4f86',c2:'#c2185b'}
   ];
-  const promoHTML=PROMOS.map((p,i)=>{const price=p.pack!=null?PACKS[p.pack].price:TIERS[p.tier].price,pts=spForLkr(price);return `<button class="promo" data-promo="${i}" style="--c1:${p.c1};--c2:${p.c2}"><span class="pr-art">${p.ic}</span><span class="pr-k">${BT[p.t].name} · ${p.k}</span><b class="pr-h">${p.h}</b><span class="pr-s">${p.s}</span><span class="pr-f"><span class="pr-p">Rs ${fmt(price)}<small><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</small></span><span class="pr-cta">Buy now</span></span></button>`}).join('');
+  const promoHTML=PROMOS.map((p,i)=>{const price=p.pack!=null?packPrice(p.t,PACKS[p.pack]):priceOf(p.t,p.tier),pts=spForLkr(price);return `<button class="promo" data-promo="${i}" style="--c1:${p.c1};--c2:${p.c2}"><span class="pr-art">${p.ic}</span><span class="pr-k">${BT[p.t].name} · ${p.k}</span><b class="pr-h">${p.h}</b><span class="pr-s">${p.s}</span><span class="pr-f"><span class="pr-p">Rs ${fmt(price)}<small><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</small></span><span class="pr-cta">Buy now</span></span></button>`}).join('');
   // the same deals sit on the home page and at the top of Buy Boosters
   [['#promos','#promoDots'],['#shopPromos','#shopDots']].forEach(([r,d])=>{
     const row=$(r),dots=$(d);row.innerHTML=promoHTML;dots.innerHTML=PROMOS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
@@ -2743,17 +2754,17 @@ html.real .status,html.solo .status{display:none}
     if(S.matchDone){el.innerHTML=`<button class="btn" disabled>🎉 Goal reached · +1 hour added</button>`;return}
     if(S.joinedMatch){el.innerHTML=`<button class="btn" disabled>You’re in with your 5G Booster. Fans are piling on…</button>`;return}
     const g=groups('binge')[0],on=!!S.act.binge;
-    el.innerHTML=on?`<button class="btn" data-mj="on">Join with my active booster</button><button class="btn ghost" data-mj="buy">Top up · 3 hours · Rs 149</button>`
-      :g?`<button class="btn" data-mj="use">Join · activate my ${TIERS[g.tier].label} Stream Booster</button><button class="btn ghost" data-mj="buy">Buy 3 hours · Rs 149</button>`
-      :`<button class="btn" data-mj="buy">Join · buy 3 hours · Rs 149</button>`;
+    el.innerHTML=on?`<button class="btn" data-mj="on">Join with my active booster</button><button class="btn ghost" data-mj="buy">Top up · 3 hours · Rs ${priceOf('binge','h3')}</button>`
+      :g?`<button class="btn" data-mj="use">Join · activate my ${TIERS[g.tier].label} Stream Booster</button><button class="btn ghost" data-mj="buy">Buy 3 hours · Rs ${priceOf('binge','h3')}</button>`
+      :`<button class="btn" data-mj="buy">Join · buy 3 hours · Rs ${priceOf('binge','h3')}</button>`;
   }
   $('#matchJoin').onclick=e=>{
     const b=e.target.closest('[data-mj]');if(!b)return;const m=b.dataset.mj;
     if(m==='on'){joinMatch();return}
     if(m==='use'){const g=groups('binge')[0];if(g&&activate(g.ids[0],true)!==false)joinMatch();return}
-    S.bt='binge';if(needBuy5G())return;
-    sheet(`${banner('binge')}<h3>Join the match with a Stream Booster</h3><p class="sub" style="margin-top:2px">3 hours of HD streaming with no buffering. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div><span>Match bonus</span><b>+1 hour when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
-      [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;afAdd(149);joinMatch();setTimeout(()=>earn(spForLkr(149),'Stream Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
+    S.bt='binge';if(needBuy5G())return;const pr=priceOf('binge','h3'),pts=spForLkr(pr);
+    sheet(`${banner('binge')}<h3>Join the match with a Stream Booster</h3><p class="sub" style="margin-top:2px">3 hours of HD streaming with no buffering. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs ${pr} + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div><span>Match bonus</span><b>+1 hour when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(pts)}</b></div></div>`,
+      [[`Pay Rs ${pr} and join`,()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;afAdd(pr);joinMatch();setTimeout(()=>earn(pts,`Stream Booster · 3 hours (Rs ${pr})`),250)}],['Cancel',null,'ghost']],'binge');
   };
   function joinMatch(){
     if(S.joinedMatch)return;S.joinedMatch=true;
@@ -2949,7 +2960,7 @@ html.real .status,html.solo .status{display:none}
       }
       const note=mb||(m>=CFG.monthlyCapPerNic?'Monthly Star Points limit reached · resets on the 1st':'');
       if(note){$('#cfNote').textContent=note;$('#cfNote').hidden=false}
-      $('#cfSpend').hidden=redeemable()<TIERS.m30.coin;
+      $('#cfSpend').hidden=redeemable()<minCoin();
     },550);
   }
   $('#cfDone').onclick=()=>{$('#chestfx').hidden=true;renderPz()};
@@ -3225,7 +3236,7 @@ html.real .status,html.solo .status{display:none}
   $('#bzPitch').onclick=e=>{const s=e.target.closest('[data-bstep]');if(!s)return;const n=+s.dataset.bstep;
     if(n===1)inBoosters('rewards');
     if(n===2)inBoosters('boost',()=>{const g=soonest();if(g)activate(g.id);else toast('No boosters left · claim one in Rewards, or Reset demo')});
-    if(n===3)inBoosters('shop',()=>{S.bt='binge';buy('h6')});
+    if(n===3)inBoosters('shop',()=>{S.bt='binge';buy('h3')});
     if(n===4)inBoosters('community',()=>{setCt('gift');shareTo(0)}); // PPL[0] is Amma
     if(n===5)inBoosters('boost',endNow)};
   // the Summary step: end the running booster now (or show a 3-hour Stream Booster's) to bring up its summary
@@ -3257,7 +3268,7 @@ html.real .status,html.solo .status{display:none}
   const G={plum:'linear-gradient(135deg,#4a1240,#8f2a7d 60%,#e1195b)',crim:'linear-gradient(135deg,#a3123f,#e1195b 60%,#f37021)',org:'linear-gradient(135deg,#d9480f,#f37021 60%,#fbb823)',gold:'linear-gradient(135deg,#b7791f,#f5a800 60%,#ffd45a)',teal:'linear-gradient(135deg,#0b6e66,#14995f 60%,#5fd39a)',ink:'linear-gradient(135deg,#24182a,#5b3a63)'};
   // k: what happens on redeem. boost = the existing 30-min booster flow; data/money/mins = added to the MyDialog balance card; voucher = a code
   const RD=[
-    {id:'boost30',cat:'data',g:G.plum,art:'⚡',t:'5G Booster',s:'30 min',pts:50,k:'boost'},
+    {id:'boost30',cat:'data',g:G.plum,art:'⚡',t:'5G Booster',s:'30 min · from, by type',pts:minCoin(),k:'boost'}, // 15 to 35 points by type; opens that type's 30 min
     {id:'data1',cat:'data',g:G.crim,art:'<b>1<small>GB</small></b>',t:'1 GB data',s:'7 days',pts:60,k:'data',v:1,tag:'Popular'},
     {id:'data3',cat:'data',g:G.crim,art:'<b>3<small>GB</small></b>',t:'3 GB data',s:'30 days',pts:150,k:'data',v:3,tag:'Best value'},
     {id:'rl50',cat:'bill',g:G.org,art:'<b>Rs 50</b>',t:'Rs 50 reload',s:'To your balance',pts:50,k:'money',v:50},
@@ -3455,8 +3466,8 @@ html.real .status,html.solo .status{display:none}
   };
   doBuy=function(tier,now){
     if(!REAL)return demo.doBuy(tier,now);
-    const t=S.bt,T=TIERS[tier],coin=!T.price;
-    if(coin&&redeemable()<T.coin){toast(`You need ${T.coin-redeemable()} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
+    const t=S.bt,T=TIERS[tier],coin=isCoin(tier),c=coinOf(t);
+    if(coin&&redeemable()<c){toast(`You need ${c-redeemable()} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
     api('buy',{type:t,tier}).then(res=>{if(!res)return;applyState(res.state);done('buy');
       const got=res.earned?` · you earned ${spTxt(res.earned)}`:'';
       if(res.earned)spFloat(res.earned);
@@ -3675,8 +3686,8 @@ html.real .status,html.solo .status{display:none}
         {t:'#bhero .bh-stat',info:true,delay:500,title:'You’re on 5G ⚡',text:'Those apps now get full 5G speed, and the timer counts down. Activating another of the same kind adds its time.'},
         {t:'#mpBack',title:'Back',text:'Head back to the 5G Boosters home.'},
         {t:'#bind [data-go="shop"]',title:'Buy boosters',text:'Buy more whenever you need them. Tap Buy boosters.'},
-        {t:'#shop-binge [data-sbuy="h6"]',delay:450,title:'Pick one',text:'Each booster has its own row of sizes: Play, Scroll and Stream. Tap 6 hours of Stream Booster, the most popular.'},
-        {t:'#shActs .btn',noBack:true,delay:450,title:'Pay',text:'Pay Rs 249 from your Dialog balance.'},
+        {t:'#shop-binge [data-sbuy="h3"]',delay:450,title:'Pick one',text:'Each booster has its own row of sizes: Play, Scroll and Stream. Tap 3 hours of Stream Booster, the most popular.'},
+        {t:'#shActs .btn',noBack:true,delay:450,title:'Pay',text:'Pay Rs 185 from your Dialog balance.'},
         {t:'#mpBack',delay:1100,title:'One more: gifting',text:'Head back to the 5G Boosters home.'},
         {t:'#v-home .ppl [data-to="0"]',title:'Gift a booster',text:'Send a booster to family or friends in two taps. Tap Amma.'},
         {t:'#shActs .btn',noBack:true,delay:450,title:'Send it',text:'Pick a booster and send it. Amma gets it instantly.'}]},

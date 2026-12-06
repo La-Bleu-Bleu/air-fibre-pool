@@ -225,7 +225,6 @@ html.booting .screen>*{visibility:hidden}
 .toast{z-index:14}
 .hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
 .hdr-r{display:flex;align-items:center;gap:8px}
-.langbtn{min-height:34px;min-width:40px;padding:0 9px;border-radius:10px;background:var(--line);font-size:12px;font-weight:700;color:var(--muted)}
 .curr{display:flex;align-items:center;gap:6px;height:34px;padding:0 4px 0 3px;border-radius:99px;background:linear-gradient(180deg,#2c2266,#17123d);border:1px solid rgba(255,211,107,.5);color:#ffc93c;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 14px -8px rgba(255,190,40,.7)}
 .curr .coin{width:27px;height:27px;filter:drop-shadow(0 0 6px rgba(255,200,60,.5))}
 .curr i{font-style:normal;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#ffd76a,#f2a900);color:#3a2700;display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1}
@@ -250,10 +249,6 @@ html.booting .screen>*{visibility:hidden}
 .bi-art{position:absolute;right:-10px;bottom:-16px;font-size:72px;opacity:.14;transform:rotate(-12deg);pointer-events:none}
 .bi-4g{margin-top:12px;font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--muted);line-height:1}
 .bi-4g small{font-size:12px;font-weight:700;letter-spacing:0;margin-left:4px}
-.bi-ready{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.4}
-.bi-ready b{color:var(--ink)}
-.bi-dots{display:flex;gap:4px;margin-top:6px}
-.bi-dots span{font-size:11px;font-weight:700;padding:2px 6px;border-radius:7px;background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--ink)}
 .apps{display:flex;gap:4px;margin-top:8px;position:relative}
 .apps i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:800;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)}
 
@@ -416,10 +411,10 @@ body{-webkit-font-smoothing:antialiased}
 .host.away{transform:translateX(-28%);opacity:0;pointer-events:none}
 .h-status{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:700;background:#fff}
 .h-top{background:#fff;display:flex;align-items:center;gap:10px;padding:4px 14px 14px 18px;flex:none}
-.h-logo{width:38px;height:38px;border-radius:50%;background:#7a1268;display:grid;place-items:center;color:#fff;flex:none}
 /* greeting: the signed-in tester's first name (Nadeesha in presentation mode) */
 .h-acc{min-width:0}
 .h-acc b{display:block;font-size:19px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-acc small{display:block;font-size:12px;font-weight:500;color:#6b6874;margin-top:2px;font-variant-numeric:tabular-nums} /* a made-up account number */
 .h-bell{margin-left:auto;position:relative;width:42px;height:42px;display:grid;place-items:center;color:#55525c}
 .h-bell::after{content:"";position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:#e1195b;border:1.5px solid #fff}
 .h-body{flex:1;overflow-y:auto;padding:16px 0 22px;scrollbar-width:none}
@@ -497,7 +492,6 @@ h2{font-weight:600;letter-spacing:0}
 .celebrate{background:linear-gradient(170deg,rgba(74,18,64,.97),rgba(123,31,110,.97))}
 
 /* header: coin chip on the light canvas */
-.langbtn{background:#fff;box-shadow:var(--shadow);color:var(--plum)}
 .curr{background:#fff;color:var(--ink);border:1px solid #f3dc9c;box-shadow:var(--shadow)}
 .curr i{background:var(--orange);color:#fff}
 
@@ -510,7 +504,6 @@ h2{font-weight:600;letter-spacing:0}
 .bi-live::before{background:#fff;box-shadow:none}
 .bi-bar{background:rgba(255,255,255,.28)}
 .bi-bar i{background:#fff}
-.bi-dots span{background:color-mix(in srgb,var(--c1) 12%,#fff)}
 
 /* banner = MyDialog promo card: brand gradient, white caps, triangle motif */
 .bnr{background:var(--tri) right -16px center/140px no-repeat,var(--tri) left -40px top -50px/120px no-repeat,linear-gradient(120deg,var(--c2),var(--c1));gap:7px}
@@ -805,11 +798,13 @@ h2{font-weight:600;letter-spacing:0}
 .promo-h .sub{font-size:11.5px}
 /* 5G Boosters home: the status card spans the width, one button under it, two shortcuts, the deals line under its title */
 #v-home .bz{grid-template-columns:1fr;gap:10px}
-#v-home .bind.none{min-height:0}
-#v-home .bind.none .bi-ready{margin-top:14px}
-#v-home .bind.on:not(.multi){min-height:150px}
-.bz-go{margin-top:0}
-#v-home .qlinks{display:flex;justify-content:space-around}
+#v-home .bind{min-height:0}
+.bi-acts{display:flex;gap:8px;margin-top:14px;position:relative}
+.bi-acts .btn{width:auto;margin-top:0;min-height:44px;padding:10px 12px;font-size:14px;white-space:nowrap;flex:0 0 auto}
+.bi-acts .btn:first-child{flex:1 1 auto}
+.bind.on .bi-acts .btn{background:#fff;color:var(--c2)}
+.bind.on .bi-acts .btn.ghost{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+#v-home .qlinks{display:flex;justify-content:flex-start}
 #v-home .qlinks button{width:96px}
 .promo-h{display:block!important}
 .promo-h .sub{display:block;margin-top:2px}
@@ -1096,8 +1091,6 @@ html.real .status{display:none}
 /* home toast: just above the bottom bar, beside the DIA button */
 .h-toast{bottom:20px;right:84px;z-index:4}
 /* language switch: a small pill in the app bar, for the mini programs it applies to */
-.mp-bar .langbtn{min-height:30px;min-width:38px;padding:0 9px;border-radius:99px;background:#f4eef4;box-shadow:none;color:var(--plum);font-size:11px;font-weight:700}
-#mini:not([data-app=boosters]):not([data-app=games]):not([data-app=dia]) .mp-bar .langbtn{display:none}
 /* buttons: one primary (crimson), one secondary (soft plum) */
 .buy-cta,.shopc-cta{background:var(--crimson)!important;color:#fff!important}
 /* gift a friend: avatars in the palette */
@@ -1363,8 +1356,7 @@ html.real .status{display:none}
     <!-- MyDialog host home: the 5G Boosters mini program opens from the "5G Boosters" tile -->
     <div class="host" id="host">
       <div class="h-top">
-        <div class="h-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
-        <div class="h-acc"><b id="hHi">Hi, Nadeesha</b></div>
+        <div class="h-acc"><b id="hHi">Hi, Nadeesha</b><small id="hAcc">Account no. 3104 2871 56</small></div>
         <button class="curr sp-chip" data-wallet aria-label="Star Points balance"><span class="coin"></span><b class="balv">168</b></button>
         <button class="h-bell" id="hBell" aria-label="Notifications"><em class="h-bell-n" id="hBellN" hidden></em><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 20a2 2 0 0 0 4 0"/></svg></button>
       </div>
@@ -1395,7 +1387,7 @@ html.real .status{display:none}
     </div>
     <button class="dia-fab" id="diaFab" aria-label="Ask DIA"><i></i><i></i></button>
     <div class="mini" id="mini">
-    <div class="mp-bar"><button class="mp-back" id="mpBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpTitle">5G Boosters</b><button class="langbtn" id="lang" aria-label="Change language">EN</button><button class="curr sp-chip" data-wallet aria-label="Star Points balance"><span class="coin"></span><b class="balv">168</b></button><div class="mp-cap"><button id="mpMore" aria-label="More">•••</button><i></i><button id="mpClose" aria-label="Close mini program"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button></div></div>
+    <div class="mp-bar"><button class="mp-back" id="mpBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpTitle">5G Boosters</b><button class="curr sp-chip" data-wallet aria-label="Star Points balance"><span class="coin"></span><b class="balv">168</b></button><div class="mp-cap"><button id="mpMore" aria-label="More">•••</button><i></i><button id="mpClose" aria-label="Close mini program"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button></div></div>
     <div class="views">
 
       <!-- HOME -->
@@ -1405,14 +1397,12 @@ html.real .status{display:none}
         <button class="claim-bnr" id="claimBnr" data-go="rewards" hidden></button>
         <div class="no5g-note" id="no5gNote" hidden><span>📵</span><span><b>Your phone is 4G only</b>You can still claim, buy and gift boosters. They switch on with a 5G phone.</span></div>
 
-        <!-- booster status, full width, and one button into My Boosters (its tabs pick the type) -->
+        <!-- booster status, full width, with Activate (into My Boosters; its tabs pick the type) and Buy boosters inside -->
         <div class="bz">
           <div class="bind none" id="bind" role="status" aria-live="polite"></div>
-          <button class="btn bz-go" id="bzGo"></button>
         </div>
 
         <div class="qlinks">
-          <button data-go="shop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy Boosters</button>
           <button data-go="rewards"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5S10.8 4 8.3 4a2.2 2.2 0 0 0 0 4.5H12M12 8.5S13.2 4 15.7 4a2.2 2.2 0 0 1 0 4.5H12"/></svg><em class="ql-badge" id="rwBadge" hidden></em></span>Rewards</button>
         </div>
 
@@ -1783,15 +1773,12 @@ html.real .status{display:none}
   // ---- home: status card + one Activate button per booster.
   // Scroll, Clutch and Binge cover different apps, so they can run at once; the card then combines them.
   const running=()=>Object.keys(BT).filter(k=>S.act[k]);
-  const dots=()=>`<div class="bi-dots">${Object.keys(BT).filter(k=>count(k)).map(k=>`<span style="${tc(k)}">${BT[k].ic} ${count(k)} ${BT[k].short}</span>`).join('')}</div>`;
   function renderInd(){
     const el=$('#bind'),on=running();
     if(!on.length){
       el.className='bind none';el.style.cssText='';delete el.dataset.lane;
-      el.innerHTML=S.has5G?`<div class="bi-lbl">No booster active</div><div class="bi-4g">4G<small>standard</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">Busy cells may buffer</div>
-        <div class="bi-ready"><b>${count()} boosters</b> ready to use${dots()}</div>`:`<div class="bi-lbl">4G phone</div><div class="bi-4g">4G<small>only</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">5G boosters need a 5G phone</div>
-        <div class="bi-ready"><b>${count()} boosters</b> saved for 5G${dots()}</div>`;
-      return;
+      el.innerHTML=S.has5G?`<div class="bi-lbl">No booster active</div><div class="bi-4g">4G<small>standard</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">Busy cells may buffer</div>`:`<div class="bi-lbl">4G phone</div><div class="bi-4g">4G<small>only</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">5G boosters need a 5G phone</div>`;
+      renderActs();return;
     }
     if(on.length===1){
       const k=on[0],b=BT[k];
@@ -1800,14 +1787,14 @@ html.real .status{display:none}
         <div class="bi-time" data-k="time" data-t="${k}"></div><div class="bi-s">time left</div>
         <div class="bi-bar" style="margin-top:12px"><i data-k="bar" data-t="${k}"></i></div><div class="bi-s"><b data-k="mb" data-t="${k}"></b> of <span data-k="mbt" data-t="${k}"></span> left</div>
         <div class="apps">${appDots(k)}</div>`;
-      tickInd();return;
+      renderActs();tickInd();return;
     }
     // several at once: one card in a blend of their colours, a compact timer row for each
     const cols=on.map(k=>BT[k].c1);
     el.className='bind on multi'+(on.length>2?' m3':'');el.style.cssText=tc(on[0])+`;--blend:linear-gradient(140deg,${cols.join(',')})`;delete el.dataset.lane;
     el.innerHTML=`<span class="bi-art">${on.map(k=>BT[k].ic).join('')}</span><div class="bi-lbl"><span>${on.map(k=>BT[k].short).join(' + ')}</span><span class="bi-live">5G</span></div><div class="bi-tag">${on.length} boosters running together</div>
       <div class="bi-multi">${on.map(k=>`<div class="bi-row" data-lane="${k}" style="${tc(k)}"><span class="bi-ric">${BT[k].ic}</span><div class="bi-rm"><div class="bi-rn"><b>${BT[k].short}</b><small data-k="mb" data-t="${k}"></small></div><div class="bi-bar"><i data-k="bar" data-t="${k}"></i></div></div><span class="bi-rtime" data-k="time" data-t="${k}"></span></div>`).join('')}</div>`;
-    tickInd();
+    renderActs();tickInd();
   }
   function tickInd(){
     for(const k of running()){
@@ -1818,18 +1805,26 @@ html.real .status{display:none}
       q('mbt').forEach(e=>e.textContent=mbTxt(a.mbTotal));
     }
   }
-  // one button under the card: it opens My Boosters on the type you'd most likely want, and the tabs there do the rest
+  // the card's buttons: Activate opens My Boosters on the type you'd most likely want (its tabs do the rest), with how many
+  // boosters you can switch on in brackets; Buy boosters opens the shop. With no boosters, Buy boosters is the only one.
   function goTarget(){
-    const on=running(),idle=Object.keys(BT).filter(k=>!S.act[k]&&count(k));
-    if(!count())return {t:S.bt,to:'buy',l:'Get a booster'};
+    const on=running(),idle=Object.keys(BT).filter(k=>!S.act[k]&&count(k)),n=idle.reduce((a,k)=>a+count(k),0);
+    if(!count())return null;
     if(!S.has5G)return {t:S.bt,l:'See my boosters'};
-    if(!on.length){const s1=S.inv.slice().sort((a,b)=>a.exp-b.exp)[0];return {t:s1.type,l:'Activate a booster'}}
-    return idle.length?{t:idle[0],l:'Activate another booster'}:{t:on[0],l:'See my boosters'};
+    if(!on.length){const s1=S.inv.slice().sort((a,b)=>a.exp-b.exp)[0];return {t:s1.type,l:`Activate a booster (${n})`}}
+    return idle.length?{t:idle[0],l:`Activate another (${n})`}:{t:on[0],l:'See my boosters'};
   }
-  function renderActs(){$('#bzGo').textContent=goTarget().l}
-  $('#bzGo').onclick=()=>{const g=goTarget();openBoost(g.t,g.to)};
+  function renderActs(){
+    const el=$('#bind');let a=el.querySelector('.bi-acts');
+    if(!a){a=document.createElement('div');a.className='bi-acts';el.appendChild(a)}
+    const g=goTarget();
+    a.innerHTML=(g?`<button class="btn" data-bgo>${g.l}</button>`:'')+`<button class="btn${g?' ghost':''}" data-go="shop">Buy boosters</button>`;
+  }
   // tapping the card (or one of its rows) opens that booster's page
-  $('#bind').onclick=e=>{const l=e.target.closest('[data-lane]');openBoost(l?l.dataset.lane:(running()[0]||S.bt))};
+  $('#bind').onclick=e=>{
+    if(e.target.closest('[data-bgo]')){const g=goTarget();if(g)openBoost(g.t);return}
+    if(e.target.closest('[data-go]'))return; // Buy boosters: the shared [data-go] handler opens the shop
+    const l=e.target.closest('[data-lane]');openBoost(l?l.dataset.lane:(running()[0]||S.bt))};
 
   // ---- booster screen
   // My Boosters = what you own, one type at a time under its banner; Buy Boosters = the shop.
@@ -2271,7 +2266,7 @@ html.real .status{display:none}
   const EN={};document.querySelectorAll('[data-i18n]').forEach(el=>EN[el.dataset.i18n]=el.textContent);
   let LANG='en';
   function T(k){return (I18N[LANG]&&I18N[LANG][k])||EN[k]}
-  function setLang(l){LANG=l;document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=T(el.dataset.i18n));$('#lang').textContent={en:'EN',si:'සිං',ta:'தமிழ்'}[l];document.documentElement.lang=l==='en'?'en':l}
+  function setLang(l){LANG=l;document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=T(el.dataset.i18n));document.documentElement.lang=l==='en'?'en':l}
 
   // ---- celebrations
   function celebrate(emoji,title,sub,o){
@@ -2470,8 +2465,6 @@ html.real .status{display:none}
     if(m.event==='hub_ready')sendState();
   });
   // keep the game's language in step with the app's switch
-  $('#lang').onclick=()=>{const L=['en','si','ta'],l=L[(L.indexOf(LANG)+1)%3];setLang(l);lsSet('dp:lang',l);
-    if(playLoaded){try{const w=frame.contentWindow;w.DP.setLang(l);w.dispatchEvent(new HashChangeEvent('hashchange'))}catch(_){}}};
 
   // ---- reset (also clears today's puzzle progress so the demo can be re-run)
   $('#resetBtn').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('dp:')&&k!=='dp:lang').forEach(k=>localStorage.removeItem(k))}catch(e){}
@@ -2832,6 +2825,8 @@ html.real .status{display:none}
   function applyState(st,animate=true){
     REAL.st=st;ME.nic=st.profile.id;ME.msisdn=st.profile.msisdn||ME.msisdn;
     const first=(st.profile.name||'').trim().split(/\s+/)[0];$('#hHi').textContent=first?'Hi, '+first:'Hi there';
+    // a made-up account number, the same for this tester every time (not a real Dialog account)
+    const acc=String([...String(st.profile.id)].reduce((h,c)=>(h*31+c.charCodeAt(0))%1e10,7)).padStart(10,'3');$('#hAcc').textContent=`Account no. ${acc.slice(0,4)} ${acc.slice(4,8)} ${acc.slice(8)}`;
     applyTrial(st);
     // boosters: the server's, plus any local-only ones (Match Day freebies)
     const local=S.inv.filter(i=>!i.sid);

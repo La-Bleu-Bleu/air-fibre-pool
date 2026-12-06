@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open <http://localhost:3000>, or <http://localhost:3000/mydialog> for the MyDialog home with every mini program.
 
 ### Two modes, one deployment
 
@@ -31,6 +31,27 @@ Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DE
 > **⚠️ Prototype sign-in is not secure.** No SMS is sent and the code is always 123456, so anyone can sign in as any number.
 > Each number becomes an ordinary Supabase email/password account behind the scenes (`signInWithPhone` in `src/app/actions.ts`).
 > Before real users, replace it with Supabase phone OTP and an SMS provider, or Dialog's own SMS gateway via Supabase's Send SMS hook.
+
+## MyDialog home (5G Boosters, Games and Air Fibre together)
+
+**/mydialog** is the front door for demos: a MyDialog home in a phone frame, with a presenter side panel, that opens four mini programs:
+
+| Tile | What opens | Where it lives |
+| --- | --- | --- |
+| **5G Boosters** | Boosters, Star Points, Rewards, Community, DIA | `public/mydialog/index.html` (static) |
+| **Games** | Daily Puzzles | `public/mydialog/puzzles/` (static, in a frame) |
+| **Air Fibre** | This app's Home, Pool, Ask Dia, Allocate, Household | This Next.js app, in a frame |
+| **SpotFinder** | `/spot` | This Next.js app, in a frame |
+
+The static part came from the `dialog-prototype` repo and is described in [docs/mydialog.md](docs/mydialog.md). It's served as-is (`/mydialog` redirects to `/mydialog/index.html`, which loads Games by a relative path), the proxy doesn't touch it, and ESLint skips it.
+
+How Air Fibre fits in:
+- **Demo mode:** the tiles open `/demo?to=/` or `/demo?to=/spot`, which switches on demo mode (keeping any demo household in progress) and goes to that page, so it works without signing in even where Supabase is set up. A visitor who opened it stays in demo mode on this device until they exit the demo.
+- **Embedded look:** inside the frame, the "Viewing as" bar is hidden (`html[data-embed]`), because MyDialog's own bar sits on top. Air Fibre keeps its tab bar.
+- **Back:** MyDialog's back button goes back a page inside Air Fibre and closes it from the first page. Closing unloads it, so SpotFinder's camera and compass switch off.
+- **Reset demo** in the side panel also resets the Air Fibre demo household (`POST /demo/reset`).
+- **Deep links:** `/mydialog/index.html?open=airfibre` or `?open=spot` (also `boosters` and `games`).
+- The frame allows camera, location and motion sensors for SpotFinder. Try the real room scan inside MyDialog on a phone over HTTPS.
 
 ## Ask Dia (assistant)
 
@@ -78,7 +99,8 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 
 ```
 src/
-  app/                 Routes: / (home), /build (Pool tab), /dia, /allocate, /household, /notifications, /spot, /check, /login, /welcome
+  app/                 Routes: / (home), /build (Pool tab), /dia, /allocate, /household, /notifications, /spot, /check, /login, /welcome,
+                       /demo (open in demo mode, used by MyDialog) and /demo/reset
   components/          UI pieces (bottom nav, pool ring, headers)
   lib/
     data.ts            Data access layer: picks the demo or Supabase repo
@@ -86,6 +108,8 @@ src/
     demo-data.ts       Demo household, price tiers, packages
     supabase/          Browser + server Supabase clients
   proxy.ts             Refreshes the Supabase session; sends signed-out people to /login
+public/mydialog/       MyDialog home, 5G Boosters and Games (static HTML/JS, see docs/mydialog.md)
+docs/                  mydialog.md, puzzle-star-points-economics.md
 supabase/
   migrations/          Database schema + security rules
   seed.sql             Price tiers and packages (PLACEHOLDER prices)
@@ -154,6 +178,7 @@ Every push to `main` then deploys automatically.
 - [x] SpotFinder: guided router placement with live GPS, compass and camera, PRD signal engine, ranking, install check; plus a pre-sale address check
 - [x] SpotFinder room scan: on-device brightness + object recognition suggests spots automatically, with one-tap checks
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
+- [x] MyDialog home at /mydialog: 5G Boosters and Games (static) plus Air Fibre and SpotFinder as mini programs, one reset
 - [ ] Real phone OTP (SMS provider or Dialog SMS gateway) instead of the fixed 123456 code
 - [ ] Real usage feed from the network (currently simulated)
 - [ ] Sinhala and Tamil

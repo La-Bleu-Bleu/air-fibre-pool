@@ -26,7 +26,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${jakarta.variable} ${sinhala.variable} ${tamil.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Inside the MyDialog host app (an iframe), the host's own bar and side panel take over, so mark it before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(self!==top)document.documentElement.dataset.embed='mydialog'}catch(e){}" }} />
+      </head>
       <body className="min-h-full font-sans">
         {/* Phone-width column: the product is a mobile app, shown as a web app for now. */}
         <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col bg-background sm:shadow-[0_0_0_1px_var(--border)]">

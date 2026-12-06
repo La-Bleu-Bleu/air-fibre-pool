@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#7B1E3A">
+  <title>Daily Puzzles</title>
+  <link rel="stylesheet" href="css/styles.css?v=8">
+  <link rel="stylesheet" href="css/dialog-theme.css?v=8">
+  <script>
+    // ?skin=dialog: match the DIALOG app this runs inside (fonts, colours, light/dark)
+    (function () {
+      var q = new URLSearchParams(location.search), r = document.documentElement;
+      if (q.get('skin') !== 'dialog') return;
+      r.classList.add('dialog');
+      if (q.get('theme') === 'light' || q.get('theme') === 'dark') r.dataset.theme = q.get('theme');
+      var f = document.createElement('link'); f.rel = 'stylesheet';
+      f.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500&family=Noto+Sans+Tamil:wght@500&display=swap';
+      document.head.appendChild(f);
+    })();
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>Please enable JavaScript to play.</noscript>
+  <script src="js/i18n.js?v=8"></script>
+  <script src="js/sponsor-art.js?v=8"></script>
+  <script src="js/sponsor.js?v=8"></script>
+  <script src="js/engines/rushhour-engine.js?v=8"></script>
+  <script src="js/engines/minesweeper-engine.js?v=8"></script>
+  <script src="js/engines/olinda-engine.js?v=8"></script>
+  <script src="js/data/puzzles.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
+  <script src="js/rank.js?v=8"></script>
+  <script src="js/games/rush.js?v=8"></script>
+  <script src="js/games/mines.js?v=8"></script>
+  <script src="js/games/olinda.js?v=8"></script>
+  <script>DP.start();</script>
+</body>
+</html>

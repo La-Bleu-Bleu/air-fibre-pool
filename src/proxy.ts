@@ -31,7 +31,8 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const onLogin = path === "/login";
   // SpotFinder and the pre-sale check work before sign-in (e.g. from the QR code on the box)
-  const isPublic = path.startsWith("/spot") || path.startsWith("/check");
+  // /demo is how the MyDialog host opens this app inside it, already in demo mode.
+  const isPublic = path.startsWith("/spot") || path.startsWith("/check") || path.startsWith("/demo");
 
   if (!signedIn && !onLogin && !isPublic) return redirectKeepingCookies(request, response, "/login");
   if (signedIn && onLogin) return redirectKeepingCookies(request, response, "/");
@@ -47,6 +48,7 @@ function redirectKeepingCookies(request: NextRequest, from: NextResponse, path: 
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    // mydialog/: the static MyDialog host app, open to everyone
+    "/((?!_next/static|_next/image|favicon.ico|mydialog/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

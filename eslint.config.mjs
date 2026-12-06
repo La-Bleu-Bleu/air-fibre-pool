@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The MyDialog host app: plain static HTML/JS served as-is, not part of the Next.js code.
+    "public/mydialog/**",
   ]),
 ]);
 

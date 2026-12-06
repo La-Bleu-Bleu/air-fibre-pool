@@ -9,7 +9,7 @@ export function DemoBar({ people, current }: { people: { id: string; label: stri
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="sticky top-0 z-30 flex items-center gap-2 border-b border-brand-500/20 bg-brand-100/95 px-4 py-2 pt-[max(env(safe-area-inset-top),8px)] text-xs backdrop-blur">
+    <div data-demo-bar className="sticky top-0 z-30 flex items-center gap-2 border-b border-brand-500/20 bg-brand-100/95 px-4 py-2 pt-[max(env(safe-area-inset-top),8px)] text-xs backdrop-blur">
       <span className="flex shrink-0 items-center gap-1.5 font-bold uppercase tracking-wide text-brand-ink">
         {pending ? <Loader2 size={13} className="animate-spin" /> : <Eye size={13} aria-hidden />}
         Demo

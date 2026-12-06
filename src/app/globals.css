@@ -132,3 +132,8 @@ body {
     transform: translateY(12px);
   }
 }
+
+/* Inside the MyDialog host app: the host's side panel plays the demo roles, so the "Viewing as" bar goes. */
+html[data-embed] [data-demo-bar] {
+  display: none;
+}

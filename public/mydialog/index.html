@@ -1046,18 +1046,18 @@ h2{font-weight:600;letter-spacing:0}
 
 /* ===== Two modes: presentation (demo) shows the side panel beside the phone; signed in it's just the phone ===== */
 html.booting .side{visibility:hidden}
-html.real .side{display:none!important}
+html.real .side,html.guided .side{display:none!important}
 /* presentation on a wide screen: the side notes scroll, the phone stays centred in the window */
 .pwrap{display:contents}
 @media (min-width:861px){
-  html:not(.real):not(.booting) .stage{align-items:flex-start;padding-top:0;padding-bottom:0}
-  html:not(.real):not(.booting) .side{margin:auto 0;padding:40px 0}
-  html:not(.real):not(.booting) .pwrap{display:flex;align-items:center;position:sticky;top:0;height:100vh;height:100dvh;flex:none}
+  html:not(.real):not(.booting):not(.guided) .stage{align-items:flex-start;padding-top:0;padding-bottom:0}
+  html:not(.real):not(.booting):not(.guided) .side{margin:auto 0;padding:40px 0}
+  html:not(.real):not(.booting):not(.guided) .pwrap{display:flex;align-items:center;position:sticky;top:0;height:100vh;height:100dvh;flex:none}
 }
 /* signed in there's no mock status bar: give the home's header room to breathe */
-html.real .h-top{padding-top:20px;padding-bottom:16px}
+html.real .h-top,html.guided .h-top{padding-top:20px;padding-bottom:16px}
 /* the same room above every inner page's bar (5G Boosters, Games, Air Fibre, DIA): its chips line up with the home's */
-html.real .mp-bar{height:67px;padding-top:15px}
+html.real .mp-bar,html.guided .mp-bar{height:67px;padding-top:15px}
 .pitch[hidden]{display:none}
 /* presentation panel: back link, title, a tab per product */
 .pback{display:inline-flex;align-items:center;gap:4px;margin-left:-4px;padding:6px 8px 6px 4px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--plum)}
@@ -1072,11 +1072,11 @@ html.real .mp-bar{height:67px;padding-top:15px}
 .pitch .steps.info .step.done .n{background:var(--good);color:#fff}
 /* signed in (and while loading): no phone frame, the app fills the screen like a real app: full height,
    phone-width column on a laptop. The phone's own status bar replaces the mock one. */
-html.real body,html.booting body{background:var(--screen)}
-html.real .stage,html.booting .stage{padding:0;gap:0;min-height:100dvh;align-items:stretch}
-html.real .phone,html.booting .phone{width:100%;max-width:440px;height:100dvh;border-radius:0;padding:0;background:var(--screen);box-shadow:0 0 0 1px var(--line)}
-html.real .screen,html.booting .screen{border-radius:0}
-html.real .status{display:none}
+html.real body,html.booting body,html.guided body{background:var(--screen)}
+html.real .stage,html.booting .stage,html.guided .stage{padding:0;gap:0;min-height:100dvh;align-items:stretch}
+html.real .phone,html.booting .phone,html.guided .phone{width:100%;max-width:440px;height:100dvh;border-radius:0;padding:0;background:var(--screen);box-shadow:0 0 0 1px var(--line)}
+html.real .screen,html.booting .screen,html.guided .screen{border-radius:0}
+html.real .status,html.guided .status{display:none}
 
 /* ===== Harmony pass: one palette and rhythm for MyDialog, 5G Boosters and Air Fibre =====
    plum #6d1b5f brand · crimson #e1195b actions · orange #f37021 warmth · gold #ffc93c highlights
@@ -1701,6 +1701,7 @@ html.real .status{display:none}
 (() => {
   // the guided flow starts clean: ?guide=1 clears this browser's demo data, then reloads as ?guide=2 to begin
   if(new URLSearchParams(location.search).get('guide')==='1'){try{Object.keys(localStorage).filter(k=>k.startsWith('dp:')&&k!=='dp:lang').forEach(k=>localStorage.removeItem(k))}catch(_){}location.replace('/?guide=2');return}
+  if(new URLSearchParams(location.search).get('guide')==='2')document.documentElement.classList.add('guided');
   const $ = s => document.querySelector(s);
   const fmt = n => n.toLocaleString('en-US');
   let REAL=null; // signed in: the server's data (see "Signed-in testers" at the end); null in demo mode
@@ -2413,7 +2414,7 @@ html.real .status{display:none}
   $('#micBtn').onclick=()=>{const f=$('#diaForm');if(f.classList.contains('listening'))return;f.classList.add('listening');tone(880,0,.12,.05);setTimeout(()=>{f.classList.remove('listening');handle('අම්මාට 20GB දෙන්න',true)},1900)};
 
   // ---- fit to screen
-  function fit(){const ph=$('.phone'),c=document.documentElement.classList;if(innerWidth<=430||c.contains('real')||c.contains('booting')){ph.style.zoom='';return}
+  function fit(){const ph=$('.phone'),c=document.documentElement.classList;if(innerWidth<=430||c.contains('real')||c.contains('booting')||c.contains('guided')){ph.style.zoom='';return}
     let s=Math.min((innerHeight-40)/800,1);
     if(innerWidth<=860)s=Math.min(s,(innerWidth-32)/390);
     ph.style.zoom=Math.max(.5,s).toFixed(3)}
@@ -3261,7 +3262,6 @@ html.real .status{display:none}
   // info (Next instead of a tap; may be a function of the element), wait (no button: until() moves on), before(),
   // onNext(), skip(), delay (ms before looking for the target).
   const GQ=new URLSearchParams(location.search).get('guide');
-  if(GQ)history.replaceState(null,'',location.pathname);
   const gEl=$('#guide'),gHole=$('#gdHole'),gCap=$('#gdCap'),gTip=$('#gdTip'),gBody=$('#gdBody'),gAr=$('#gdAr'),gBs=[...gEl.querySelectorAll('.gd-b')];
   const gd={on:false,p:null,i:0,step:null,el:null,t0:0,since:0,scrolled:false,done:{},seen:{}};
   function guideSaw(k){gd.seen[k]=Date.now()}
@@ -3278,7 +3278,7 @@ html.real .status{display:none}
         {t:'#mpBack',skip:()=>gd.noClaim,title:'Back to 5G Boosters',text:'Tap back to see your booster status.'},
         {t:'#bind [data-bgo]',title:'Switch one on',text:'The button counts the boosters you have. Tap it.'},
         {t:'#inv .inv-go',title:'Activate',text:'Pick a booster. Its time starts now, and activating another adds its time.'},
-        {t:'#netBadge',info:true,delay:500,title:'You’re on 5G ⚡',text:'The status bar shows the boost and My Boosters counts down. Near the end, MyDialog offers more time at a discount.'},
+        {t:'#bhero .bh-stat',info:true,delay:500,title:'You’re on 5G ⚡',text:'Full 5G speed on every app, and the timer counts down. Near the end, MyDialog offers more time at a discount.'},
         {t:'#mpBack',title:'Back',text:'Head back to the 5G Boosters home.'},
         {t:'#bind [data-go="shop"]',title:'Buy boosters',text:'Buy more whenever you need them. Every purchase earns Star Points. Tap Buy boosters.'},
         {t:'#v-shop [data-sbuy="h6"]',title:'Pick a size',text:'One booster, sold by time. Tap 6 hours, the most popular.'},
@@ -3373,7 +3373,7 @@ html.real .status{display:none}
     gTip.classList.remove('wide');
     gBody.innerHTML=`<div class="gd-k">${P_.name}<span>${k} of ${n}</span></div><div class="gd-bar"><i style="width:${Math.round(k/n*100)}%"></i></div>
       <h4>${s.title}</h4><p>${txt}</p>
-      <div class="gd-acts">${info?'<button class="gd-go" data-g="next">Next</button>':s.wait?'<span class="gd-tap">One moment…</span>':'<span class="gd-tap">👆 Tap the highlighted spot</span>'}${gd.lost?'<button class="gd-skip" data-g="next">Skip step</button>':''}<button class="gd-x" data-g="exit">Exit guide</button></div>`;
+      <div class="gd-acts">${info?'<button class="gd-go" data-g="next">Next</button>':s.wait?'<span class="gd-tap">One moment…</span>':'<span class="gd-tap">👆 Tap the highlighted spot</span>'}${gd.lost?'<button class="gd-skip" data-g="next">Skip step</button>':''}</div>`;
     gd.html=info+'|'+gd.lost+'|'+txt;
   }
   function gLoop(){
@@ -3419,7 +3419,6 @@ html.real .status{display:none}
   addEventListener('keydown',e=>{if(gd.on&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault()}},true);
   gBody.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
     if(g==='next')gNext();
-    else if(g==='exit')guideExit();
     else if(g==='menu')guideMenu();
     else if(g.startsWith('p:'))guidePillar(g.slice(2))});
   function gCard(html){gd.step=null;gPaint(null);gTip.classList.add('wide');gBody.innerHTML=html;gTip.hidden=false;gAr.hidden=true;requestAnimationFrame(()=>gPlaceTip(null))}
@@ -3428,7 +3427,7 @@ html.real .status{display:none}
     gCard(`<div class="gd-k">Guided flow</div><h4 style="margin-top:8px;font-size:20px">Pick a pillar to walk through</h4>
       <p>We’ll point at each tap. The rest of the screen is paused, so just follow the highlight. About 2 minutes each.</p>
       <div class="gd-pills">${GORDER.map(k=>{const g=GP[k];return `<button class="gd-pill" data-g="p:${k}"><span class="gi"${k==='pay'?' style="font-size:13px"':''}>${g.ic}</span><span><b>${g.name}</b><small>${g.sub}</small></span>${gd.done[k]?'<em>✓ Done</em>':''}</button>`}).join('')}</div>
-      <div class="gd-acts"><span class="gd-tap"></span><button class="gd-x" data-g="exit">Explore on my own</button></div>`);
+`);
   }
   function guidePillar(k){
     const g=GP[k];gd.p=k;gd.i=0;
@@ -3443,10 +3442,8 @@ html.real .status{display:none}
     const k=gd.p,g=GP[k];gd.done[k]=true;
     const nx=GORDER.find(x=>!gd.done[x]);
     gCard(`<div class="gd-end">🎉</div><h4 style="margin-top:10px;font-size:20px">${g.name}: done</h4><p>${g.end}</p>
-      <div class="gd-acts">${nx?`<button class="gd-go" data-g="p:${nx}">Next: ${GP[nx].name} →</button>`:'<button class="gd-go" data-g="exit">Explore on my own</button>'}<button class="gd-x" data-g="menu">All pillars</button></div>
-      ${nx?'<div class="gd-acts" style="margin-top:4px"><span class="gd-tap"></span><button class="gd-x" data-g="exit">Explore on my own</button></div>':''}`);
+      <div class="gd-acts">${nx?`<button class="gd-go" data-g="p:${nx}">Next: ${GP[nx].name} →</button><button class="gd-x" data-g="menu">All pillars</button>`:'<button class="gd-go" data-g="menu">All pillars</button>'}</div>`);
   }
-  function guideExit(){gd.on=false;gd.step=null;gEl.hidden=true;toast('Guide closed · explore freely, or use the steps on the left')}
   function guideOpen(){guideMenu();requestAnimationFrame(gLoop)}
   addEventListener('resize',()=>{if(gd.on&&!gd.step)gPlaceTip(null)});
 

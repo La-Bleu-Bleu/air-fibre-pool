@@ -2,16 +2,17 @@
 
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { Compass, Crosshair, Footprints, Info, Loader2, MapPin, Radio, Sparkles } from "lucide-react";
-import { angleDiff, compassWord, type LatLng } from "@/lib/spotfinder/geo";
-import { nearestSector, predictSpot, rankSectors, rankSpots, rxHeight } from "@/lib/spotfinder/predict";
-import { buildScenario, DEMO_HOME, SCENARIOS, scenarioHome } from "@/lib/spotfinder/scenarios";
+import Link from "next/link";
+import { ArrowUpCircle, CheckCircle2, Crosshair, Footprints, Home, Info, Loader2, MapPin, PackageCheck, Radio, Router, Sparkles, Truck } from "lucide-react";
+import { compassWord, type LatLng } from "@/lib/spotfinder/geo";
+import { CLASS_LABEL, eligibility, nearestSector, predictSpot, rankSectors, rankSpots, rxHeight } from "@/lib/spotfinder/predict";
+import { buildScenario, DEMO_HOME } from "@/lib/spotfinder/scenarios";
 import type { RoomModel } from "@/lib/spotfinder/suggest";
-import type { ScenarioId, SectorLink, SpotInput, SpotPrediction } from "@/lib/spotfinder/types";
+import type { SectorLink, SpotInput, SpotPrediction } from "@/lib/spotfinder/types";
 import { InstallStep } from "./install-step";
 import { ResultsStep } from "./results-step";
 import { useCompass, useGeolocation } from "./sensors";
-import { BottomBar, FlowHeader, pathSummary, PrimaryButton, TowerArrow, turnHint } from "./ui";
+import { BottomBar, ClassChip, FlowHeader, PrimaryButton } from "./ui";
 import { WalkStep } from "./walk-step";
 
 const MapView = dynamic(() => import("./map-view"), {
@@ -19,12 +20,35 @@ const MapView = dynamic(() => import("./map-view"), {
   loading: () => <div className="h-[300px] animate-pulse rounded-[var(--radius-card)] bg-surface-muted" />,
 });
 
-type Step = "intro" | "locate" | "tower" | "walk" | "results" | "install";
+/**
+ * Three ways in, picked by the link that opens SpotFinder (`/spot?flow=…`):
+ * - upgrade: a Dialog 4G Home Broadband customer moving to 5G Air Fibre (MyDialog home banner). We know their address
+ *   and their 4G router, so: confirm the home → scan → best spots → request the upgrade (then place the new router).
+ * - new: someone new to Dialog (the coverage check, the QR code on the box). Pin the home and see if 5G reaches it →
+ *   scan → best spots → get Air Fibre (then place the router when it arrives).
+ * - fix: an Air Fibre customer with slow speeds (the Air Fibre home card). Their router's signal now → scan →
+ *   best spots → move it and check.
+ * With no flow, the first screen asks whether they have Dialog 4G Home Broadband.
+ *
+ * The tower no longer has its own screen: it's worked out from the home pin, and the scan screen says which way it is.
+ */
+export type Flow = "upgrade" | "new" | "fix";
+type Step = "choose" | "intro" | "home" | "walk" | "results" | "next" | "install";
 
-/** SpotFinder: find the best place for the Air Fibre router before plugging it in (see the SpotFinder PRD). */
-export function SpotFinder() {
-  const [step, setStep] = useState<Step>("intro");
-  const [scenarioId, setScenarioId] = useState<ScenarioId>("auto");
+// Demo account details (the customer's registered address and router room), standing in for Dialog's records.
+// The slow-speeds router "now" sits on the floor behind a wall, which reads as Marginal in the demo towers.
+const ACCOUNT_ADDRESS = "No. 24, Lauries Road, Colombo 04";
+const ROUTER_ROOM = "Living room";
+
+const STEPS: Record<Flow, string[]> = {
+  upgrade: ["Your home", "Scan", "Best spots"],
+  new: ["Your home", "Scan", "Best spots"],
+  fix: ["Scan", "Best spots"],
+};
+
+export function SpotFinder({ flow: initialFlow }: { flow?: Flow }) {
+  const [flow, setFlow] = useState<Flow | null>(initialFlow ?? null);
+  const [step, setStep] = useState<Step>(initialFlow ? "intro" : "choose");
   const [home, setHome] = useState<LatLng>(DEMO_HOME);
   const [floor, setFloor] = useState(0);
   const [manualSpots, setManualSpots] = useState<SpotInput[]>([]); // added by hand
@@ -34,15 +58,22 @@ export function SpotFinder() {
   const compass = useCompass();
   const geo = useGeolocation();
 
-  const scenario = useMemo(() => buildScenario(scenarioId, home), [scenarioId, home]);
+  // demo towers placed around wherever the home is pinned (the fixed demo scenarios are only used by the tests now)
+  const scenario = useMemo(() => buildScenario("auto", home), [home]);
   const links = useMemo(() => rankSectors(scenario, rxHeight(floor)), [scenario, floor]);
   const best = links[0];
   const nearest = nearestSector(scenario);
   const ranked = useMemo(() => rankSpots(spots.map((s) => predictSpot(scenario, s))), [scenario, spots]);
+  const coverage = useMemo(() => eligibility(scenario), [scenario]);
 
   const go = (s: Step) => {
     setStep(s);
     window.scrollTo({ top: 0 });
+  };
+  const stepOf = (label: string) => (flow ? { n: STEPS[flow].indexOf(label) + 1, of: STEPS[flow].length } : undefined);
+  const startScan = () => {
+    if (compass.status === "idle") void compass.start();
+    go("walk");
   };
 
   /** Clear the scan and results, keeping the home and tower, e.g. to check another room. */
@@ -53,82 +84,77 @@ export function SpotFinder() {
     setChosen(null);
   };
 
-  if (step === "intro")
+  if (step === "choose" || !flow)
     return (
-      <Intro
-        scenarioId={scenarioId}
-        onScenario={setScenarioId}
-        onStart={() => {
-          go("locate");
-          if (scenarioId === "auto") geo.locate(setHome);
-          else setHome(scenarioHome(scenarioId) ?? DEMO_HOME);
+      <Choose
+        onPick={(f) => {
+          setFlow(f);
+          go("intro");
         }}
       />
     );
 
-  if (step === "locate")
+  if (step === "intro")
+    return (
+      <Intro
+        flow={flow}
+        coverage={coverage}
+        best={best}
+        floor={floor}
+        onFloor={setFloor}
+        maxFloor={scenario.maxFloor}
+        current={flow === "fix" ? predictSpot(scenario, { id: "now", name: ROUTER_ROOM, floor, walls: 1, window: "none", grille: false, height: "floor", socketNearby: true }) : null}
+        onBack={initialFlow ? undefined : () => go("choose")}
+        onStart={() => {
+          if (flow === "fix") return startScan();
+          go("home");
+          if (flow === "new") geo.locate(setHome);
+        }}
+      />
+    );
+
+  if (step === "home")
     return (
       <div className="pb-40">
-        <FlowHeader step={{ n: 1, of: 4 }} title="Where's your home?" subtitle="Drag the pin onto your building, then pick your floor." onBack={() => go("intro")} />
+        <FlowHeader
+          step={stepOf("Your home")}
+          title={flow === "upgrade" ? "Is this your home?" : "Where's your home?"}
+          subtitle={flow === "upgrade" ? "From your 4G broadband account. Drag the pin if it's not quite right, then pick your floor." : "Drag the pin onto your building, then pick your floor."}
+          onBack={() => go("intro")}
+        />
         <div className="space-y-4 px-4">
+          {flow === "upgrade" && (
+            <p className="flex items-center gap-2 rounded-2xl bg-brand-100 px-4 py-3 text-sm font-semibold text-brand-ink">
+              <Home size={16} className="shrink-0" /> {ACCOUNT_ADDRESS}
+            </p>
+          )}
           <MapView home={home} onHomeChange={setHome} />
-          <div className="flex items-center justify-between gap-3 px-1 text-sm">
-            <span className="text-muted">
-              {geo.state === "locating" && "Finding your location…"}
-              {geo.state === "done" && `Located to about ${geo.accuracyM} m. Adjust the pin if needed.`}
-              {geo.state === "error" && "Couldn't get your location. Drag the pin instead."}
-              {geo.state === "idle" && (scenarioId === "auto" ? "Tap the map or drag the pin." : `Demo scenario: ${scenario.name}`)}
-            </span>
-            <button
-              type="button"
-              onClick={() => geo.locate(setHome)}
-              className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold"
-            >
-              {geo.state === "locating" ? <Loader2 size={13} className="animate-spin" /> : <Crosshair size={13} />} Use my location
-            </button>
-          </div>
-          <section className="card p-4">
-            <p className="text-sm font-semibold">Which floor will the router be on?</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {Array.from({ length: scenario.maxFloor + 1 }, (_, f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setFloor(f)}
-                  aria-pressed={floor === f}
-                  className={`h-10 min-w-12 rounded-xl px-3 text-sm font-semibold transition ${floor === f ? "bg-brand-600 text-white" : "bg-surface-muted"}`}
-                >
-                  {f === 0 ? "Ground" : f}
-                </button>
-              ))}
+          {flow === "new" && (
+            <div className="flex items-center justify-between gap-3 px-1 text-sm">
+              <span className="text-muted">
+                {geo.state === "locating" && "Finding your location…"}
+                {geo.state === "done" && `Located to about ${geo.accuracyM} m. Adjust the pin if needed.`}
+                {geo.state === "error" && "Couldn't get your location. Drag the pin instead."}
+                {geo.state === "idle" && "Tap the map or drag the pin."}
+              </span>
+              <button
+                type="button"
+                onClick={() => geo.locate(setHome)}
+                className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold"
+              >
+                {geo.state === "locating" ? <Loader2 size={13} className="animate-spin" /> : <Crosshair size={13} />} Use my location
+              </button>
             </div>
-          </section>
+          )}
+          <FloorPicker floor={floor} onFloor={setFloor} maxFloor={scenario.maxFloor} />
+          <CoverageCard coverage={coverage} />
         </div>
         <BottomBar>
-          <PrimaryButton onClick={() => go("tower")}>
+          <PrimaryButton onClick={startScan}>
             <MapPin size={18} /> This is my home
           </PrimaryButton>
         </BottomBar>
       </div>
-    );
-
-  if (step === "tower" && best)
-    return (
-      <TowerStep
-        home={home}
-        links={links}
-        best={best}
-        nearestId={nearest?.id}
-        heading={compass.heading}
-        compassStatus={compass.status}
-        onEnableCompass={compass.start}
-        onBack={() => go("locate")}
-        onNext={() => {
-          if (compass.status === "idle") void compass.start();
-          go("walk");
-        }}
-        scenarioAge={best.sector.lastModifiedDaysAgo}
-      />
     );
 
   if (step === "walk" && best)
@@ -137,7 +163,9 @@ export function SpotFinder() {
         scenario={scenario}
         best={best}
         floor={floor}
-        demo={scenarioId !== "auto"}
+        demo={false}
+        step={stepOf("Scan")}
+        hint={<TowerHint best={best} nearestBlocked={!!nearest && nearest.id !== best.sector.id} flow={flow} />}
         room={room}
         onRoom={setRoom}
         manualSpots={manualSpots}
@@ -145,7 +173,7 @@ export function SpotFinder() {
         heading={compass.heading}
         compassStatus={compass.status}
         onEnableCompass={compass.start}
-        onBack={() => go("tower")}
+        onBack={() => go(flow === "fix" ? "intro" : "home")}
         onDone={(all) => {
           setSpots(all);
           go("results");
@@ -158,13 +186,17 @@ export function SpotFinder() {
       <ResultsStep
         ranked={ranked}
         best={best}
+        step={stepOf("Best spots")}
+        cta={flow === "fix" ? "I've moved it to #1" : flow === "upgrade" ? "Upgrade to 5G Air Fibre" : "Get 5G Air Fibre"}
         onBack={() => go("walk")}
         onInstall={(p) => {
           setChosen(p);
-          go("install");
+          go(flow === "fix" ? "install" : "next");
         }}
       />
     );
+
+  if (step === "next" && chosen) return <Order flow={flow} chosen={chosen} onBack={() => go("results")} onArrived={() => go("install")} />;
 
   if (step === "install" && chosen)
     return (
@@ -172,7 +204,8 @@ export function SpotFinder() {
         key={chosen.spot.id}
         chosen={chosen}
         ranked={ranked.top}
-        onBack={() => go("results")}
+        moved={flow === "fix"}
+        onBack={() => go(flow === "fix" ? "results" : "next")}
         onTry={(p) => setChosen(p)}
         onScanAgain={() => {
           clearScan();
@@ -189,177 +222,272 @@ export function SpotFinder() {
   return null;
 }
 
-// ─── Intro ──────────────────────────────────────────────────────────────────
+// ─── First screen (no flow in the link) ───────────────────────────────────────
 
-function Intro({ scenarioId, onScenario, onStart }: { scenarioId: ScenarioId; onScenario: (id: ScenarioId) => void; onStart: () => void }) {
+function Choose({ onPick }: { onPick: (f: Flow) => void }) {
+  const options: { flow: Flow; icon: typeof Radio; title: string; body: string }[] = [
+    { flow: "upgrade", icon: ArrowUpCircle, title: "Yes, upgrade me to 5G", body: "We'll use your address and current router to plan your 5G Air Fibre" },
+    { flow: "new", icon: Sparkles, title: "No, I'm new to Dialog", body: "Check 5G reaches your home and see where the router would go" },
+  ];
   return (
-    <div className="pb-40">
-      <section className="bg-brand-gradient relative overflow-hidden rounded-b-[2rem] px-6 pt-[max(env(safe-area-inset-top),40px)] pb-10 text-white">
-        <div className="pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-white/10 blur-2xl" />
-        <span className="grid size-14 place-items-center rounded-2xl bg-white/20 backdrop-blur">
-          <Radio size={26} />
-        </span>
-        <h1 className="mt-5 text-[30px] font-bold leading-tight tracking-tight">Find the best spot for your router</h1>
-        <p className="mt-2 text-white/85">Before you plug it in, we&apos;ll check which spots in your home get strong 5G from the tower.</p>
-      </section>
-
-      <ol className="mx-4 mt-6 space-y-3">
-        {[
-          { icon: MapPin, title: "Confirm your home", body: "Pin your building and floor" },
-          { icon: Compass, title: "Find your tower", body: "We pick the best one, not just the nearest" },
-          { icon: Footprints, title: "Scan your room", body: "Turn around once and we suggest the best spots" },
-          { icon: Sparkles, title: "Get your best spots", body: "Ranked, with reasons you can understand" },
-        ].map(({ icon: Icon, title, body }, i) => (
-          <li key={title} className="flex items-center gap-3 rounded-2xl bg-surface p-3.5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-ink">
-              <Icon size={18} />
+    <div className="pb-10">
+      <FlowHeader title="Find the best spot for 5G" subtitle="Do you have Dialog 4G Home Broadband today?" />
+      <div className="space-y-3 px-4">
+        {options.map(({ flow, icon: Icon, title, body }) => (
+          <button key={flow} type="button" onClick={() => onPick(flow)} className="card flex w-full items-center gap-3 p-4 text-left transition active:scale-[.98]">
+            <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-[14px] text-white">
+              <Icon size={20} />
             </span>
             <span>
-              <span className="block text-sm font-bold">
-                {i + 1}. {title}
-              </span>
+              <span className="block font-bold">{title}</span>
               <span className="text-sm text-muted">{body}</span>
             </span>
-          </li>
+          </button>
         ))}
-      </ol>
+      </div>
+    </div>
+  );
+}
 
-      <section className="mx-4 mt-6">
-        <p className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted">Scenario</p>
-        <div className="grid grid-cols-2 gap-2">
-          {SCENARIOS.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => onScenario(s.id)}
-              aria-pressed={scenarioId === s.id}
-              className={`rounded-2xl border p-3 text-left transition ${scenarioId === s.id ? "border-brand-600 bg-brand-100" : "border-border bg-surface"}`}
-            >
-              <span className="block text-sm font-bold">{s.name}</span>
-              <span className="mt-0.5 block text-xs leading-snug text-muted">{s.blurb}</span>
-            </button>
+// ─── Intro, one per flow ──────────────────────────────────────────────────────
+
+const INTRO: Record<Flow, { title: string; subtitle: string; steps: { icon: typeof Radio; title: string; body: string }[]; cta: string }> = {
+  upgrade: {
+    title: "Upgrade to 5G Air Fibre",
+    subtitle: "Keep your account and number. We'll check 5G at your home and find where your new router works best.",
+    steps: [
+      { icon: Home, title: "Confirm your home", body: "We have your address from your 4G broadband" },
+      { icon: Footprints, title: "Scan a room", body: "Turn around once with your camera" },
+      { icon: Sparkles, title: "Get your best spots", body: "Then request your upgrade" },
+    ],
+    cta: "Start",
+  },
+  new: {
+    title: "Get 5G Air Fibre at home",
+    subtitle: "Check 5G reaches your home and find where your router will work best, before you order.",
+    steps: [
+      { icon: MapPin, title: "Pin your home", body: "Your building and floor" },
+      { icon: Footprints, title: "Scan a room", body: "Turn around once with your camera" },
+      { icon: Sparkles, title: "Get your best spots", body: "Then order Air Fibre" },
+    ],
+    cta: "Start",
+  },
+  fix: {
+    title: "Find a better spot",
+    subtitle: "Where the router sits makes the biggest difference to 5G speed. Let's find a better place for it.",
+    steps: [
+      { icon: Footprints, title: "Scan a room", body: "Start with the one your router is in" },
+      { icon: Sparkles, title: "Get your best spots", body: "Ranked, with reasons" },
+      { icon: Router, title: "Move it and check", body: "We read your router's signal again" },
+    ],
+    cta: "Scan a room",
+  },
+};
+
+function Intro({
+  flow,
+  coverage,
+  best,
+  floor,
+  onFloor,
+  maxFloor,
+  current,
+  onBack,
+  onStart,
+}: {
+  flow: Flow;
+  coverage: ReturnType<typeof eligibility>;
+  best?: SectorLink;
+  floor: number;
+  onFloor: (f: number) => void;
+  maxFloor: number;
+  current: SpotPrediction | null;
+  onBack?: () => void;
+  onStart: () => void;
+}) {
+  const copy = INTRO[flow];
+  return (
+    <div className="pb-40">
+      <FlowHeader title={copy.title} subtitle={copy.subtitle} onBack={onBack} />
+      <div className="space-y-3 px-4">
+        {flow === "upgrade" && (
+          <section className="card divide-y divide-border">
+            <Row label="Today" value="4G Home Broadband" sub="Your 4G router · Good 4G signal" />
+            <Row label="5G at your home" value={<CoverageChip coverage={coverage} />} sub={coverage.reason} />
+          </section>
+        )}
+        {flow === "fix" && current && (
+          <section className="card p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your router now</p>
+            <div className="mt-1.5 flex items-center justify-between gap-3">
+              <span className="font-bold">{ROUTER_ROOM}</span>
+              <ClassChip cls={current.cls} />
+            </div>
+            <p className="mt-1 text-sm text-muted">
+              {Math.round(current.rsrp)} dBm{best ? `, from a tower to the ${compassWord(best.bearingDeg)}` : ""}. {current.reasons[0]}
+            </p>
+            <div className="mt-3">
+              <FloorPicker floor={floor} onFloor={onFloor} maxFloor={maxFloor} compact />
+            </div>
+          </section>
+        )}
+
+        <ol className="space-y-3">
+          {copy.steps.map(({ icon: Icon, title, body }, i) => (
+            <li key={title} className="flex items-center gap-3 rounded-2xl bg-surface p-3.5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-ink">
+                <Icon size={18} />
+              </span>
+              <span>
+                <span className="block text-sm font-bold">
+                  {i + 1}. {title}
+                </span>
+                <span className="text-sm text-muted">{body}</span>
+              </span>
+            </li>
           ))}
-        </div>
-        <p className="mt-3 flex gap-1.5 px-1 text-xs text-muted">
+        </ol>
+
+        <p className="flex gap-1.5 px-1 text-xs text-muted">
           <Info size={14} className="mt-px shrink-0" aria-hidden />
-          Prototype: tower positions and the surroundings are demo data. Your location stays on this device; the map loads from
-          OpenStreetMap.
+          Your location and camera stay on this device. Tower positions{flow === "fix" ? " and your router's reading" : ""} are demo data in this prototype.
         </p>
-      </section>
+      </div>
 
       <BottomBar>
-        <PrimaryButton onClick={onStart}>Start</PrimaryButton>
+        <PrimaryButton onClick={onStart}>{copy.cta}</PrimaryButton>
       </BottomBar>
     </div>
   );
 }
 
-// ─── Tower ──────────────────────────────────────────────────────────────────
+// ─── After the results: upgrade or order (upgrade and new flows) ──────────────
 
-const km = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
-
-function TowerStep({
-  home,
-  links,
-  best,
-  nearestId,
-  heading,
-  compassStatus,
-  onEnableCompass,
-  onBack,
-  onNext,
-  scenarioAge,
-}: {
-  home: LatLng;
-  links: SectorLink[];
-  best: SectorLink;
-  nearestId?: string;
-  heading: number | null;
-  compassStatus: ReturnType<typeof useCompass>["status"];
-  onEnableCompass: () => void;
-  onBack: () => void;
-  onNext: () => void;
-  scenarioAge: number;
-}) {
-  const nearest = links.find((l) => l.sector.id === nearestId);
-  const relative = heading === null ? null : angleDiff(best.bearingDeg, heading);
-  const facing = relative !== null && Math.abs(relative) < 15;
-
+function Order({ flow, chosen, onBack, onArrived }: { flow: Flow; chosen: SpotPrediction; onBack: () => void; onArrived: () => void }) {
+  const [sent, setSent] = useState(false);
+  const upgrade = flow === "upgrade";
+  const rows = [
+    upgrade ? { icon: CheckCircle2, text: "Same account, number and bill" } : { icon: CheckCircle2, text: "A 5G data pool your household can share" },
+    { icon: Truck, text: upgrade ? "Your 5G router is delivered free, and we collect the 4G one" : "Free delivery of your 5G router" },
+    { icon: MapPin, text: `Put it at your #1 spot: ${chosen.spot.name}` },
+  ];
   return (
     <div className="pb-40">
       <FlowHeader
-        step={{ n: 2, of: 4 }}
-        title="Your best tower"
-        subtitle={`${km(best.distanceM)} ${compassWord(best.bearingDeg)} · ${pathSummary(best)}`}
-        onBack={onBack}
+        title={sent ? (upgrade ? "Upgrade requested" : "Order started") : upgrade ? "Your 5G upgrade" : "Get 5G Air Fibre"}
+        subtitle={sent ? "We'll call you to confirm a delivery date. Your best spots are saved for when the router arrives." : `Your best spot predicts ${CLASS_LABEL[chosen.cls].toLowerCase()} 5G.`}
+        onBack={sent ? undefined : onBack}
       />
-      <div className="space-y-4 px-4">
-        <MapView
-          home={home}
-          height={260}
-          towers={links.map((l) => ({ id: l.sector.id, position: l.sector.position, label: l.sector.siteName, best: l === best, nearest: l.sector.id === nearestId && l !== best }))}
-        />
-
-        {nearestId && nearestId !== best.sector.id && (
-          <p className="rounded-2xl bg-brand-100 px-4 py-3 text-sm text-brand-ink">
-            The nearest tower{nearest ? ` (${km(nearest.distanceM)})` : ""} points away from your home or is blocked, so we picked a better one.
-          </p>
-        )}
-
-        {/* Live compass (F-05) */}
-        <section className="flex items-center gap-4 card p-4">
-          <TowerArrow relativeDeg={relative ?? best.bearingDeg} size={84} facing={facing} />
-          <div className="min-w-0 flex-1 text-sm">
-            {compassStatus === "active" ? (
-              <>
-                <p className="font-bold">{facing ? "You're facing the tower" : turnHint(relative!)}</p>
-                <p className="text-muted">Antenna is {Math.abs(best.elevationDeg).toFixed(1)}° {best.elevationDeg >= 0 ? "above" : "below"} the horizon</p>
-              </>
-            ) : compassStatus === "unsupported" || compassStatus === "denied" ? (
-              <>
-                <p className="font-bold">Tower is {compassWord(best.bearingDeg)} ({Math.round(best.bearingDeg)}°)</p>
-                <p className="text-muted">
-                  {compassStatus === "denied" ? "Compass access was declined." : "No compass on this device."} The arrow shows the direction with north up.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="font-bold">Point your phone at the tower</p>
-                <button type="button" onClick={onEnableCompass} className="mt-1.5 rounded-full bg-brand-600 px-3 py-1.5 text-xs font-bold text-white">
-                  Turn on compass
-                </button>
-              </>
-            )}
-          </div>
-        </section>
-
-        <section>
-          <h2 className="mb-2 px-1 text-sm font-bold text-muted">Towers we checked</h2>
-          <ul className="divide-y divide-border overflow-hidden card">
-            {links.map((l, i) => (
-              <li key={l.sector.id} className="flex items-center gap-3 px-4 py-3 text-sm">
-                <span className={`grid size-7 place-items-center rounded-lg text-xs font-bold ${i === 0 ? "bg-brand-600 text-white" : "bg-surface-muted text-muted"}`}>{i + 1}</span>
-                <span className="flex-1">
-                  <span className="block font-semibold">
-                    {l.sector.siteName}
-                    {l.sector.id === nearestId && <span className="font-normal text-muted"> · nearest</span>}
-                  </span>
-                  <span className="text-xs text-muted">
-                    {km(l.distanceM)} {compassWord(l.bearingDeg)} · {pathSummary(l)}
-                  </span>
+      <div className="space-y-3 px-4">
+        <section className="card p-4">
+          <ul className="space-y-3 text-sm">
+            {rows.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-ink">
+                  <Icon size={15} />
                 </span>
-                <span className="text-right text-xs tabular-nums text-muted">{Math.round(l.outdoorRsrp)} dBm</span>
+                {text}
               </li>
             ))}
           </ul>
-          <p className="mt-2 px-1 text-xs text-muted">Tower data updated {scenarioAge} days ago · demo data</p>
         </section>
+        {sent && (
+          <p className="flex gap-2 rounded-2xl bg-success/10 px-4 py-3 text-sm text-success">
+            <PackageCheck size={16} className="mt-0.5 shrink-0" /> When your router arrives, scan the QR code on the box to plug it in and check the signal.
+          </p>
+        )}
+        <p className="flex gap-1.5 px-1 text-xs text-muted">
+          <Info size={14} className="mt-px shrink-0" aria-hidden /> Prototype: nothing is ordered or sent.
+        </p>
       </div>
       <BottomBar>
-        <PrimaryButton onClick={onNext}>
-          <Footprints size={18} /> Scan your room
-        </PrimaryButton>
+        {sent ? (
+          <div className="grid gap-1">
+            <PrimaryButton onClick={onArrived}>
+              <Router size={18} /> My router has arrived
+            </PrimaryButton>
+            <Link href="/airfibre" data-close-mini className="flex h-11 items-center justify-center text-sm font-semibold text-brand-ink">
+              Done
+            </Link>
+          </div>
+        ) : (
+          <PrimaryButton onClick={() => setSent(true)}>{upgrade ? "Request my upgrade" : "Order Air Fibre"}</PrimaryButton>
+        )}
       </BottomBar>
+    </div>
+  );
+}
+
+// ─── Pieces ───────────────────────────────────────────────────────────────────
+
+const km = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
+
+/** On the scan screen: which way the tower is, and so which room to start in (replaces the tower screen). */
+function TowerHint({ best, nearestBlocked, flow }: { best: SectorLink; nearestBlocked: boolean; flow: Flow }) {
+  const dir = compassWord(best.bearingDeg);
+  return (
+    <p className="flex gap-2 rounded-2xl bg-brand-100 px-4 py-3 text-sm text-brand-ink">
+      <Radio size={16} className="mt-0.5 shrink-0" aria-hidden />
+      <span>
+        <b>
+          Your best tower is {km(best.distanceM)} to the {dir}
+        </b>
+        {nearestBlocked ? " (not the nearest one, which is blocked)" : ""}.{" "}
+        {flow === "fix" ? `Start in the room your router is in, then try one on the ${dir} side.` : `Start in a room on the ${dir} side of your home, ideally with a window facing ${dir}.`}
+      </span>
+    </p>
+  );
+}
+
+function FloorPicker({ floor, onFloor, maxFloor, compact }: { floor: number; onFloor: (f: number) => void; maxFloor: number; compact?: boolean }) {
+  const inner = (
+    <>
+      <p className="text-sm font-semibold">Which floor is the router on?</p>
+      <div className="mt-2.5 flex flex-wrap gap-2">
+        {Array.from({ length: maxFloor + 1 }, (_, f) => (
+          <button
+            key={f}
+            type="button"
+            onClick={() => onFloor(f)}
+            aria-pressed={floor === f}
+            className={`h-10 min-w-12 rounded-xl px-3 text-sm font-semibold transition ${floor === f ? "bg-brand-600 text-white" : "bg-surface-muted"}`}
+          >
+            {f === 0 ? "Ground" : f}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+  return compact ? inner : <section className="card p-4">{inner}</section>;
+}
+
+const VERDICT = { likely: "5G likely", possible: "5G possible", unlikely: "5G unlikely" } as const;
+
+function CoverageChip({ coverage }: { coverage: ReturnType<typeof eligibility> }) {
+  const tone = coverage.verdict === "likely" ? "bg-success/15 text-success" : coverage.verdict === "possible" ? "bg-warning/15 text-[#a06b00]" : "bg-danger/10 text-danger";
+  return <span className={`inline-flex shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${tone}`}>{VERDICT[coverage.verdict]}</span>;
+}
+
+function CoverageCard({ coverage }: { coverage: ReturnType<typeof eligibility> }) {
+  return (
+    <section className="card flex items-start justify-between gap-3 p-4">
+      <div className="min-w-0">
+        <p className="text-sm font-semibold">5G at this address</p>
+        <p className="mt-0.5 text-xs text-muted">{coverage.reason}</p>
+      </div>
+      <CoverageChip coverage={coverage} />
+    </section>
+  );
+}
+
+function Row({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
+  return (
+    <div className="p-4">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</span>
+        <span className="text-sm font-bold">{value}</span>
+      </div>
+      {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
     </div>
   );
 }

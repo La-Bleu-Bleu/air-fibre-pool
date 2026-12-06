@@ -123,7 +123,7 @@ function Verdict({ result }: { result: ReturnType<typeof eligibility> }) {
         <dd className="text-right font-semibold">{result.reason}</dd>
       </dl>
       {result.verdict !== "unlikely" ? (
-        <Link href="/spot" className="flex items-center justify-center gap-2 rounded-xl bg-brand-100 py-3 font-bold text-brand-ink">
+        <Link href="/spot?flow=new" className="flex items-center justify-center gap-2 rounded-xl bg-brand-100 py-3 font-bold text-brand-ink">
           <Radio size={16} /> Find the best spot inside
         </Link>
       ) : (

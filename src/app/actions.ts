@@ -164,13 +164,6 @@ export async function signOut() {
 
 // ─── Demo controls ───────────────────────────────────────────────────────────
 
-/** Start the demo from the login screen: fresh fake household, no sign-in. The form may carry a `next` path. */
-export async function enterDemo(form?: FormData) {
-  await resetDemoStore();
-  (await cookies()).set(DEMO_COOKIE, "1", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7 });
-  redirect(safeNext(form?.get("next")) ?? "/");
-}
-
 /** Leave the demo and go back to sign-in. */
 export async function exitDemo() {
   await resetDemoStore();

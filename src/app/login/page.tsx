@@ -1,9 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import { MapPinned, PlayCircle, Wifi } from "lucide-react";
-import { enterDemo } from "@/app/actions";
+import { PlayCircle, Wifi } from "lucide-react";
 import { DemoResetButton } from "@/components/demo-reset-button";
 import { demoForced } from "@/lib/mode";
 import { safeNext } from "@/lib/safe-path";
@@ -57,7 +55,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
         </div>
 
-        <form action={enterDemo}>
+        {/* A plain post to /demo (see its route): faster than a server action for the static home. */}
+        <form method="post" action="/demo">
           {next && <input type="hidden" name="next" value={next} />}
           <DemoResetButton className="btn-ghost h-12 w-full">
             <PlayCircle size={18} className="text-brand-ink" />
@@ -65,10 +64,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           </DemoResetButton>
         </form>
         <p className="mt-2 text-center text-xs text-muted">Sample data and a presenter panel. No sign-in needed.</p>
-
-        <Link href="/check" className="mt-6 flex items-center justify-center gap-1.5 text-sm font-semibold text-brand-ink">
-          <MapPinned size={16} /> Will Air Fibre work at my address?
-        </Link>
       </div>
     </div>
   );

@@ -118,9 +118,19 @@ export default async function HomePage() {
 
       {/* Members */}
       <section className="pt-6">
-        <div className="mb-3 flex items-baseline justify-between px-0.5">
-          <h2 className="text-[15px] font-bold">Who&apos;s using what</h2>
-          <span className="text-xs text-muted">{members.length} connections</span>
+        <div className="mb-3 px-0.5">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-[15px] font-bold">Who&apos;s using what</h2>
+            <span className="text-xs text-muted">{members.length} connections</span>
+          </div>
+          {viewer.isOwner && unallocatedGb > 0 && (
+            <p className="mt-0.5 text-[13px] text-muted">
+              <span className="font-semibold text-foreground">{formatGb(unallocatedGb)}</span> unallocated.{" "}
+              <Link href="/allocate" className="font-semibold text-magenta-500">
+                Allocate it
+              </Link>
+            </p>
+          )}
         </div>
 
         <ul className="space-y-2.5">
@@ -176,15 +186,6 @@ export default async function HomePage() {
             );
           })}
         </ul>
-
-        {viewer.isOwner && unallocatedGb > 0 && (
-          <p className="mt-3 px-1 text-sm text-muted">
-            <span className="font-bold text-foreground">{formatGb(unallocatedGb)}</span> unallocated.{" "}
-            <Link href="/allocate" className="font-semibold text-magenta-500">
-              Allocate it
-            </Link>
-          </p>
-        )}
 
         {/* Prototype-only controls */}
         {demo ? (

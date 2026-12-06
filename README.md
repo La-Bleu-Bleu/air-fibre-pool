@@ -1,6 +1,6 @@
 # MyDialog prototype: 5G Boosters, Games and Air Fibre
 
-One concept prototype of the MyDialog app. Its home opens four mini programs: **5G Boosters** (earn, buy, use and share 5G boosters with Dialog Star Points), **Games** (Daily Puzzles), **Air Fibre** (one shared monthly 5G data pool for the home router and the family's Dialog lines; the owner decides how much each connection gets) and **SpotFinder** (where to put the router).
+One concept prototype of the MyDialog app. Its home opens three mini programs: **5G Boosters** (earn, buy, use and share 5G boosters with Dialog Star Points), **Games** (Daily Puzzles), **Air Fibre** (one shared monthly 5G data pool for the home router and the family's Dialog lines; the owner decides how much each connection gets; **SpotFinder**, where to put the router, opens from Air Fibre's home).
 
 It's a mobile app at heart, built as a mobile-first web app for now.
 
@@ -26,7 +26,7 @@ Both modes start at **/**, the MyDialog home, and have every mini program. Air F
 | --- | --- | --- |
 | How | **Presentation mode** on the sign-in screen | Sign in with a mobile number |
 | Sign-in | None | Any Sri Lankan (077 123 4567) or Malaysian (012-345 6789) number, code **123456** |
-| Looks like | The phone with a presenter panel beside it (below it on a phone): the story of the mini program that's open, the timed 5G loop, Presenter mode (`P`), Preview states (incl. **View as** for Air Fibre), Reset demo, Exit presentation mode | Just the phone, full screen on a phone. Trial tab for feedback and sign-out |
+| Looks like | The phone, fixed in the middle of the window, with a side panel that scrolls (below the phone on a phone): **Exit presentation mode** as a back link at the top, the title, a tab per product (**5G Mobile**, **Air Fibre**, **Dialog Pay**, which is empty for now) with the steps to try (the tab follows the mini program that's open), Reset demo, Preview states (incl. **View as** for Air Fibre) | Just the phone, full screen on a phone. **Menu** in the bottom bar for feedback, name and phone, presentation mode and sign-out |
 | Data | Sample data: 5G Boosters and Games in the browser, the Air Fibre family-of-five household in a cookie | Your Supabase project |
 
 Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DEMO_MODE=true` (e.g. a demo-only deployment).
@@ -84,9 +84,9 @@ Signed in, MyDialog and Air Fibre share one person and one household (`supabase/
 
 ### Running the trial
 
-- **First open:** no intro sheet for now (a guided tour of Air Fibre and 5G Boosters is planned). **Trial** (the tab on the right edge) sends feedback with a mood, sets the tester's name (shown on leaderboards and gifts) and phone type (4G phones can't switch boosters on; 5G by default), and has Sign out.
+- **First open:** no intro sheet for now (a guided tour of Air Fibre and 5G Boosters is planned). **Menu** (bottom bar, right) has everything about the session, so nobody has to type a URL: **Send feedback** with a mood, **Name and phone** (the name shows on leaderboards and gifts; 4G phones can't switch boosters on; 5G by default), **Switch to presentation mode** (`/demo`), the admin page for admins, the privacy notice and **Sign out**. In presentation mode the same Menu has Reset demo and **Exit presentation mode**.
 - **Events:** the page records when someone opens MyDialog or a mini program (`app_open`, `mini_open`) in `trial_events`; gifts, activations and puzzles are counted from their own tables. Nothing goes to third parties.
-- **Privacy:** `/privacy` says what's kept and that it's deleted when the trial ends. Linked from the Trial sheet. Open without signing in.
+- **Privacy:** `/privacy` says what's kept and that it's deleted when the trial ends. Linked from the Menu. Open without signing in.
 - **Admin (`/admin`, laptop width):** testers with their activity, the last 14 days, all feedback, CSV exports, campaigns (Star Points or a booster to everyone or one tester), vouchers on the Rewards page (add, change, switch off) and Reset tester. Only numbers in `public.admins` get in; add one in the Supabase SQL editor:
   ```sql
   insert into public.admins (msisdn) values ('94771234567');  -- country code, no + or leading 0 (Malaysia: '60123456789')
@@ -121,7 +121,7 @@ Open it from the Home card **Find the best spot for your router**, or go to `/sp
 4. **Your best spots.** The top 2–3, ranked with the PRD's scoring, each with class (Excellent / Good / Marginal / Not viable), confidence %, plain reasons and a trade-off. If nothing reaches Good, it says so and lists alternatives.
 5. **Install check.** A simulated live signal reading (no real router), a "weaker than predicted → try spot #2" path, and placement feedback.
 
-**Pre-sale check** (`/check`, linked from sign-in): drop a pin and get Likely / Possible / Unlikely with a reason.
+**Pre-sale check** (`/check`, e.g. from the QR code on the box; no longer linked from sign-in): drop a pin and get Likely / Possible / Unlikely with a reason.
 
 **What's real:**
 - GPS, compass (DeviceOrientation) and camera, all needing HTTPS. iPhone asks for motion permission when you tap "Turn on compass".
@@ -142,7 +142,7 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 ```
 src/
   app/                 Routes: / (MyDialog home, static, see below), /airfibre (Air Fibre home), /build (Pool), /allocate, /household,
-                       /notifications, /spot, /check, /login, /welcome, /demo (open in demo mode, used by MyDialog), /demo/reset, /demo/viewer, /demo/exit,
+                       /notifications, /spot, /check, /login, /welcome, /demo (GET: open in demo mode, used by MyDialog's Menu; POST: the sign-in page's Presentation mode, a fresh demo household), /demo/reset, /demo/viewer, /demo/exit,
                        /admin (trial runner, admins only), /privacy, /signout
   components/          UI pieces (pool ring, headers, embed bridge to MyDialog)
   lib/
@@ -223,7 +223,7 @@ Every push to `main` then deploys automatically.
 - [x] SpotFinder room scan: on-device brightness + object recognition suggests spots automatically, with one-tap checks
 - [x] Allocate: Save bar only appears with changes; saving stays on the page with a “saved” banner
 - [x] MyDialog home: 5G Boosters and Games (static) plus Air Fibre and SpotFinder as mini programs, one reset
-- [x] One prototype: MyDialog at /, presentation mode (demo + presenter panel) and functional mode (sign-in), Air Fibre only inside MyDialog and in MyDialog's design
+- [x] One prototype: MyDialog at /, presentation mode (demo + side panel) and functional mode (sign-in), Air Fibre only inside MyDialog and in MyDialog's design
 - [x] MyDialog for signed-in testers: boosters, Star Points, puzzle chests, gifts and vouchers saved in Supabase
 - [x] Journeys between colleagues: gift to household lines, Air Fibre notices in the MyDialog bell, Star Points for Air Fibre plans, real puzzle leaderboards, daily simulated usage
 - [x] Staff trial: phone type, feedback, events, privacy notice, admin page with campaigns, vouchers, reset and CSV exports
@@ -233,7 +233,7 @@ Every push to `main` then deploys automatically.
 - [ ] Real usage feed from the network (currently simulated)
 - [ ] Sinhala and Tamil (Air Fibre is English only; MyDialog's Sinhala and Tamil need native review)
 
-In presentation mode, **Reset demo** in the presenter panel (or "Reset demo data" at the bottom of the Air Fibre home) restores the sample data.
+In presentation mode, **Reset demo** in the side panel (or "Reset demo data" at the bottom of the Air Fibre home) restores the sample data.
 
 ### Open questions (placeholders used for now)
 

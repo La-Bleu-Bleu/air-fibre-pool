@@ -23,17 +23,13 @@ body{background:var(--bg);color:var(--ink);font-family:"Poppins","Noto Sans Sinh
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .stage{display:flex;gap:56px;align-items:center;justify-content:center;min-height:100vh;padding:32px 16px}
 .side{max-width:360px}
-.side .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:99px}
 .side h1{font-size:40px;line-height:1.05;margin:16px 0 12px;letter-spacing:-.02em}
-.side p.lede{color:var(--muted);font-size:16px;line-height:1.5}
 .steps{margin-top:28px;display:grid;gap:10px}
 .step{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.3s}
 .step .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--line);color:var(--muted);flex:none;transition:.3s}
 .step.done{border-color:var(--good)}
 .step.done .n{background:var(--good);color:#fff}
 .step b{display:block;font-size:14px}.step span{font-size:13px;color:var(--muted)}
-.timer{margin-top:18px;font-size:13px;color:var(--muted)}
-.timer strong{font-variant-numeric:tabular-nums;color:var(--ink);font-size:20px;margin-left:6px}
 .reset{margin-top:14px;font-size:13px;color:var(--accent);font-weight:600}
 
 /* phone */
@@ -168,17 +164,6 @@ h2{font-size:22px;letter-spacing:-.01em;margin:6px 0 4px}
 
 
 /* Presenter mode */
-.side .presbtn{display:inline-flex;gap:8px;align-items:center;margin:14px 16px 0 0;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700}
-.side .presbtn kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(127,127,127,.35)}
-.ptimer{position:fixed;top:16px;left:16px;display:none;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:14px;z-index:20;font-size:13px;color:var(--muted)}
-.ptimer b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
-.ptimer .pdots{display:flex;gap:6px}
-.ptimer .pdots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.3s}
-.ptimer .pdots i.on{background:var(--good)}
-.ptimer button{font-size:12px;font-weight:700;color:var(--accent)}
-body.presenter .side{display:none}
-body.presenter .ptimer{display:flex}
-body.presenter .stage{padding:12px}
 
 /* ---------- v3 ---------- */
 .lang{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:2px}
@@ -484,8 +469,6 @@ body{-webkit-font-smoothing:antialiased}
 .h-nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#6b6874;font-weight:500;width:62px;min-height:48px;justify-content:center}
 .h-nav button.on{color:#7a1268;font-weight:700}
 .h-nav svg{width:24px;height:24px}
-.h-nav .qr{width:28px;height:28px;border-radius:7px;background:#ffc93c;display:grid;place-items:center;color:#5a3b00}
-.h-nav .qr svg{width:18px;height:18px}
 .h-toast{position:absolute;left:16px;right:16px;bottom:92px;background:#1c1a22;color:#fff;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:2}
 .h-toast.show{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.h-tile.boost .h-ic,.h-dia i{animation:none}}
@@ -517,7 +500,6 @@ h2{font-weight:600;letter-spacing:0}
 .prog i{background:linear-gradient(90deg,var(--plum-2),var(--crimson))}
 .chips button{border-color:var(--line)}
 .chips button.on{border-color:var(--plum);color:var(--plum)}
-.side .tag{background:var(--accent-soft);color:var(--plum)}
 .prev button.on{background:var(--plum)}
 .step.done{border-color:var(--good)}
 
@@ -608,12 +590,6 @@ h2{font-weight:600;letter-spacing:0}
 .gx>span:nth-child(2){flex:1}
 .gx b{color:#c2410c}
 .gx-go{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--crimson);white-space:nowrap}
-.wl-hero{display:flex;align-items:center;gap:12px}
-.wl-hero .coin{width:44px;height:44px}
-.wl-hero b{font-size:30px;font-weight:700;letter-spacing:-.02em;display:block;line-height:1.1}
-.wl-hero small{font-size:12px;color:var(--muted)}
-.wl-warn{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff3ea;font-size:12.5px;line-height:1.45;box-shadow:inset 0 0 0 1px #fbd3b6}
-.wl-warn b{color:#c2410c}
 .wl-h{font-size:13px;font-weight:600;margin-top:16px}
 .wl-rows{margin-top:8px}
 .wl-rows span small{display:block;font-size:11px;color:var(--muted)}
@@ -621,6 +597,38 @@ h2{font-weight:600;letter-spacing:0}
 .wl-rows .soon b,.wl-rows .soon small{color:#c2410c}
 .wl-rows b.plus{color:var(--good)}.wl-rows b.minus{color:var(--muted)}
 .wl-note{font-size:11.5px;margin-top:8px}
+.wl-card{position:relative;overflow:hidden;margin-top:2px;padding:18px 18px 16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#6d1b5f 0%,#9b1d5f 55%,#e1195b 100%);box-shadow:0 14px 30px -18px rgba(109,27,95,.8)}
+.wl-card::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.35),transparent 70%)}
+.wl-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.wl-top .coin{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.wl-top b{display:block;font-size:34px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.wl-top small{display:block;margin-top:4px;font-size:12.5px;opacity:.85}
+.wl-bar{position:relative;z-index:1;height:6px;margin-top:16px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.wl-bar i{display:block;height:100%;border-radius:inherit;background:var(--gold)}
+.wl-split{position:relative;z-index:1;display:flex;margin-top:12px}
+.wl-split div{flex:1}.wl-split div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.2)}
+.wl-split small{display:block;font-size:11.5px;opacity:.8}
+.wl-split b{font-size:18px;font-weight:700}
+.wl-split div:first-child b{color:var(--gold)}
+.wl-lock{position:relative;z-index:1;margin:12px 0 0;font-size:13px;font-weight:600}
+.wl-h{font-size:14px;font-weight:700;margin-top:20px;color:var(--ink)}
+.wl-earn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.wl-earn>div{background:#fff;border-radius:16px;padding:14px 6px 12px;text-align:center;font-size:12px;font-weight:600;line-height:1.3;color:var(--ink)}
+.wl-earn small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.wl-earn i,.wl-pz i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 8px;border-radius:12px;background:#f6eef5;color:var(--plum)}
+.wl-earn svg,.wl-pz svg{width:20px;height:20px}
+.wl-pz{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px;background:#fff;border-radius:16px}
+.wl-pz i{margin:0;flex:none;background:#fff6dc;color:#b7791f}
+.wl-pz>div{flex:1;min-width:0}
+.wl-pzt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:var(--ink)}
+.wl-pzt span{font-size:12px;font-weight:600;color:var(--muted)}
+.wl-pzbar{height:6px;margin:7px 0 6px;border-radius:99px;background:#f1ebf2;overflow:hidden}
+.wl-pzbar i{display:block;width:auto;height:100%;margin:0;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--orange))}
+.wl-pz small{font-size:11.5px;color:var(--muted)}
+.wl-act{margin-top:10px;background:#fff;border-radius:16px;padding:2px 14px}
+.wl-act>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-size:13px;color:var(--ink)}
+.wl-act>div+div{border-top:1px solid var(--line)}
+.wl-act b{font-weight:700;white-space:nowrap}.wl-act b.plus{color:var(--good)}.wl-act b.minus{color:var(--muted)}
 .pz-rank{display:inline-block;margin-top:8px;font-size:11px;white-space:nowrap;font-weight:600;color:var(--plum);background:var(--accent-soft);padding:3px 9px;border-radius:99px}
 /* DIA: keep the message bar pinned while the chat scrolls */
 #v-dia{display:flex;flex-direction:column}
@@ -635,7 +643,7 @@ h2{font-weight:600;letter-spacing:0}
 @media (max-width:860px){
   .stage{flex-direction:column;gap:24px;padding:20px 16px 32px}
   .side{max-width:420px;text-align:left}
-  .side h1{font-size:30px}
+  .side h1,.side .ptitle{font-size:30px}
   .steps{grid-template-columns:1fr}
 }
 @media (max-width:430px){
@@ -671,7 +679,7 @@ h2{font-weight:600;letter-spacing:0}
 /* one tab bar for the whole app, labels on one baseline */
 .h-nav{position:relative;z-index:6}
 .h-nav button{justify-content:flex-end;gap:5px;padding-top:6px}
-.h-nav button>svg,.h-nav .qr{width:28px;height:28px}
+.h-nav button>svg{width:28px;height:28px}
 .h-nav button>svg{padding:2px}
 .h-nav button:active{transform:scale(.94)}
 /* shortcuts on the 5G Boosters home: same tile language as MyDialog */
@@ -766,12 +774,8 @@ h2{font-weight:600;letter-spacing:0}
 /* Games: Star Points rewards panel above the puzzles */
 #v-play{padding-top:10px!important}
 /* wallet */
-.wl-ok{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--good-soft);font-size:12.5px;line-height:1.45}
-.wl-ok b{color:var(--good)}
-.wl-cap{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--muted)}
 .spz-bar{width:64px;height:6px;border-radius:99px;background:var(--line);overflow:hidden;flex:none;display:block}
 .spz-bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
-.wl-cap .spz-bar{width:90px}
 /* reward reveal */
 .cel-note{margin-top:14px;font-size:12.5px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);max-width:290px;line-height:1.4;animation:rise .4s .45s both}
 .cel-note[hidden],.cel-alt[hidden]{display:none}
@@ -1034,9 +1038,19 @@ h2{font-weight:600;letter-spacing:0}
 .phone button:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
 .nt-low{background:#fff4ec}
 .nt-acts{display:flex;gap:8px;margin-top:8px}.nt-acts .btn{margin:0;padding:9px 6px;font-size:12px}
-/* ===== Staff trial (signed in): Trial tab, intro, feedback ===== */
-.tr-tab{position:absolute;right:0;top:44%;z-index:8;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--plum);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 6px;border-radius:0 10px 10px 0;box-shadow:0 6px 16px -6px rgba(40,10,40,.5);opacity:.92}
-.tr-tab[hidden]{display:none}
+/* ===== Menu (bottom bar): account, feedback and settings; signed-in forms ===== */
+.mn-me{display:flex;align-items:center;gap:12px;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+.mn-av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--plum),var(--crimson));color:#fff;font-weight:700;font-size:18px}
+.mn-me b{display:block;font-size:16px;color:var(--ink)}.mn-me small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.mn-list{display:flex;flex-direction:column;margin-top:6px}
+.mn-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;text-align:left;color:var(--ink);font-size:14.5px;font-weight:600;border-bottom:1px solid var(--line);text-decoration:none;background:none}
+.mn-list>:last-child{border-bottom:0}
+.mn-ico{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:#f6eef5;color:var(--plum)}
+.mn-ico svg{width:19px;height:19px}
+.mn-t{flex:1;min-width:0}.mn-t small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
+.mn-chev{color:#b9adbf;font-size:20px;line-height:1}
+.mn-out{margin-top:8px;border:0;border-radius:14px;background:#fdf0f4;color:var(--crimson);padding:12px 12px}
+.mn-out .mn-ico{background:#fff;color:var(--crimson)}
 .tr-f{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12.5px;font-weight:600}
 .tr-f small{font-weight:400;color:var(--muted)}
 .tr-f input,.tr-f textarea{font:inherit;font-weight:400;font-size:14px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
@@ -1044,17 +1058,29 @@ h2{font-weight:600;letter-spacing:0}
 .tr-seg{display:flex;gap:6px}.tr-seg button{flex:1;padding:9px;border-radius:12px;background:#f7f3f8;font-weight:600;font-size:13px;color:var(--ink)}
 .tr-seg button.on{background:var(--plum);color:#fff}
 .tr-mood button{font-size:22px;padding:6px}
-.tr-more{margin-top:12px;font-size:12.5px}.tr-more summary{font-weight:600;cursor:pointer}.tr-more p{color:var(--muted);margin:6px 0 0;line-height:1.4}
-.tr-more .btn,.tr-more form .btn{margin-top:8px}
-.tr-priv{font-size:11.5px;color:var(--muted);margin-top:12px}.tr-priv a{color:var(--plum);font-weight:600}
-.tr-note{font-size:12px;background:#fff4ec;color:#8a3b12;padding:8px 10px;border-radius:10px;margin:0 0 10px}
 
-/* ===== Two modes: presentation (demo) shows the presenter panel beside the phone; signed in it's just the phone ===== */
+/* ===== Two modes: presentation (demo) shows the side panel beside the phone; signed in it's just the phone ===== */
 html.booting .side{visibility:hidden}
-html.real .side,html.real .ptimer{display:none!important}
+html.real .side{display:none!important}
+/* presentation on a wide screen: the side notes scroll, the phone stays centred in the window */
+.pwrap{display:contents}
+@media (min-width:861px){
+  html:not(.real):not(.booting) .stage{align-items:flex-start;padding-top:0;padding-bottom:0}
+  html:not(.real):not(.booting) .side{margin:auto 0;padding:40px 0}
+  html:not(.real):not(.booting) .pwrap{display:flex;align-items:center;position:sticky;top:0;height:100vh;height:100dvh;flex:none}
+}
+/* signed in there's no mock status bar: give the home's header room to breathe */
+html.real .h-top{padding-top:20px;padding-bottom:16px}
 .pitch[hidden]{display:none}
-.side form.exitf{display:block}
-.side .exitf button{margin-top:10px}
+/* presentation panel: back link, title, a tab per product */
+.pback{display:inline-flex;align-items:center;gap:4px;margin-left:-4px;padding:6px 8px 6px 4px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--plum)}
+.pback:hover{background:var(--accent-soft)}
+.side .ptitle{font-size:40px;line-height:1.05;margin:14px 0 0;letter-spacing:-.02em}
+.ptabs{display:flex;gap:4px;margin-top:22px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.ptabs button{flex:1;padding:9px 6px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.ptabs button.on{background:var(--plum);color:#fff}
+.side .steps{margin-top:16px}
+.side .reset{display:block;margin-top:16px}
 .pitch .steps.info .step .n{background:var(--accent-soft);color:var(--plum)}
 /* signed in (and while loading): no phone frame, the app fills the screen like a real app: full height,
    phone-width column on a laptop. The phone's own status bar replaces the mock one. */
@@ -1068,9 +1094,6 @@ html.real .status{display:none}
    plum #6d1b5f brand · crimson #e1195b actions · orange #f37021 warmth · gold #ffc93c highlights
    neutrals: bg #f4f1f5, ink #24182a, muted #6f6577, line #ebe4ee */
 :root{--gold:#ffc93c;--gold-ink:#7a4b00;--gold-soft:#fff6dc}
-/* nav: the Scan QR tile, without the SpotFinder QR-code grid that shares its class name */
-.h-nav .qr{padding:0;gap:0;grid-template-columns:none;aspect-ratio:auto;border-radius:8px;background:var(--gold);color:var(--plum)}
-.h-nav .qr svg{width:18px;height:18px;padding:0}
 /* home carousel: banners snap to the content edge, not the screen edge */
 .h-banners{scroll-padding:0 16px}
 .h-ban{border-radius:16px}
@@ -1108,10 +1131,13 @@ html.real .status{display:none}
 <body>
 <div class="stage">
   <aside class="side">
-    <span class="tag">Concept prototype</span>
-    <div class="pitch" data-pitch="boosters">
-    <h1>5G boosters you can earn, buy, use and share.</h1>
-    <p class="lede">Pick the 5G you need: Scroll for social, Clutch for games, Binge for streaming. Spend Dialog Star Points on them (1 point = Rs 1), claim free ones in Rewards, or buy bigger ones. Earn more Star Points from Daily Puzzles in Games. Run the loop on the phone and time it. The goal is under a minute.</p>
+    <form class="exitf" method="post" action="/demo/exit"><button class="pback" title="Leave presentation mode">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Exit presentation mode</button></form>
+    <h1 class="ptitle">Concept prototype</h1>
+    <div class="ptabs" role="tablist" aria-label="What to try">
+      <button role="tab" data-pt="boosters" aria-selected="true" class="on">5G Mobile</button><button role="tab" data-pt="airfibre" aria-selected="false">Air Fibre</button><button role="tab" data-pt="pay" aria-selected="false">Dialog Pay</button>
+    </div>
+    <div class="pitch" data-pitch="boosters" role="tabpanel">
     <div class="steps">
       <div class="step" id="s-claim"><div class="n">1</div><div><b>Claim</b><span>Collect a free booster in Rewards</span></div></div>
       <div class="step" id="s-boost"><div class="n">2</div><div><b>Boost</b><span>Activate a booster and jump to 5G</span></div></div>
@@ -1119,28 +1145,18 @@ html.real .status{display:none}
       <div class="step" id="s-share"><div class="n">4</div><div><b>Gift</b><span>Send a booster to Amma</span></div></div>
     </div>
     </div>
-    <div class="pitch" data-pitch="airfibre" hidden>
-    <h1>One data pool for the whole home.</h1>
-    <p class="lede">Air Fibre shares one 5G data pool between the home router and the family’s Dialog lines. Nadeesha owns it and decides who gets what; the family ask her for more. Switch person with <b>Air Fibre</b> under Preview states.</p>
+    <div class="pitch" data-pitch="airfibre" role="tabpanel" hidden>
     <div class="steps info">
-      <div class="step"><div class="n">1</div><div><b>Pool</b><span>Pick a pool size and add the family’s lines</span></div></div>
-      <div class="step"><div class="n">2</div><div><b>Allocate</b><span>Share the GB between Home, Amma, Malli…</span></div></div>
-      <div class="step"><div class="n">3</div><div><b>Ask</b><span>View as Malli and ask for more data</span></div></div>
-      <div class="step"><div class="n">4</div><div><b>Approve</b><span>Back as Nadeesha, approve it in Household, or ask DIA (the round button)</span></div></div>
+      <div class="step"><div class="n">1</div><div><b>Open</b><span>Tap Air Fibre on the MyDialog home to see the home’s data pool</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>Allocate</b><span>Share the pool between Home, Amma, Malli and the others</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>Ask</b><span>Switch to Malli under Preview states and ask for more data</span></div></div>
+      <div class="step"><div class="n">4</div><div><b>Approve</b><span>Back as Nadeesha, approve the request in Household</span></div></div>
+      <div class="step"><div class="n">5</div><div><b>Ask DIA</b><span>Tap the round button: “Who’s running low on data?”</span></div></div>
+      <div class="step"><div class="n">6</div><div><b>Place</b><span>Find the best spot for the router with SpotFinder</span></div></div>
     </div>
     </div>
-    <div class="pitch" data-pitch="spot" hidden>
-    <h1>Find the best spot for the router.</h1>
-    <p class="lede">SpotFinder finds the home’s best tower, then uses the phone’s camera and compass to suggest and rank spots in the room. Try it on a phone: location, camera and motion stay on the device.</p>
-    <div class="steps info">
-      <div class="step"><div class="n">1</div><div><b>Home</b><span>Drop the pin on the building and pick the floor</span></div></div>
-      <div class="step"><div class="n">2</div><div><b>Tower</b><span>See the best tower and which way it is</span></div></div>
-      <div class="step"><div class="n">3</div><div><b>Scan</b><span>Turn around the room and check the suggested spots</span></div></div>
-      <div class="step"><div class="n">4</div><div><b>Place</b><span>Put the router at the top-ranked spot</span></div></div>
-    </div>
-    </div>
-    <div class="timer">Loop time<strong id="timer">0:00</strong></div>
-    <button class="presbtn" id="presBtn">▶ Presenter mode <kbd>P</kbd></button><button class="reset" id="resetBtn">↺ Reset demo</button><form class="exitf" method="post" action="/demo/exit"><button class="reset" title="Leave presentation mode and sign in">✕ Exit presentation mode</button></form>
+    <div class="pitch" data-pitch="pay" role="tabpanel" hidden></div>
+    <button class="reset" id="resetBtn">↺ Reset demo</button>
     <p class="real-note" id="realNote" hidden>Signed in as <b></b>. Star Points here are test points, and nothing is charged.</p>
     <div class="prev" id="prev">
       <span>Preview states</span>
@@ -1153,9 +1169,8 @@ html.real .status{display:none}
       <div><b>Reward</b><button data-sd="random" class="on">Random</button><button data-sd="Lucky">Lucky</button><button data-sd="Jackpot">Jackpot</button><button data-sd="streak">Streak day 6</button></div>
     </div>
   </aside>
-  <div class="ptimer"><span class="pdots"><i data-s="claim"></i><i data-s="boost"></i><i data-s="buy"></i><i data-s="share"></i></span><b id="ptime">0:00</b><span>P exit · M sound</span><button id="pexit">✕</button></div>
 
-  <div class="phone"><div class="screen">
+  <div class="pwrap"><div class="phone"><div class="screen">
     <div class="status"><span>9:41</span><span class="net"><span class="badge" id="netBadge">4G</span>▮▮▮▯ 82%</span></div>
     <div class="toast" id="toast"></div>
     <div class="celebrate" id="celebrate" hidden><div class="confetti" id="confetti"></div><div class="cel-emoji" id="celEmoji">🏏</div><div class="cel-title" id="celTitle"></div><div class="cel-sub" id="celSub"></div><div class="cel-note" id="celNote" hidden></div><button class="btn" id="celOk">Brilliant</button><button class="btn ghost cel-alt" id="celAlt" hidden>Spend Star Points on a 5G booster</button></div>
@@ -1200,7 +1215,6 @@ html.real .status{display:none}
           <button class="h-tile" data-hx="MyOffers"><span class="h-dot"></span><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/><circle cx="9.7" cy="9.7" r=".9" fill="currentColor"/><circle cx="14.3" cy="14.3" r=".9" fill="currentColor"/></svg></span>MyOffers</button>
           <button class="h-tile boost" id="hBoost" aria-label="Open 5G Boosters"><span class="h-new" id="hBoostTag">New</span><span class="h-ic"><svg viewBox="0 0 24 24" fill="#ffc93c"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>5G Boosters</button>
           <button class="h-tile boost" id="hAirFibre" aria-label="Open Air Fibre"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.2 14.2a4 4 0 0 1 5.6 0M10.8 16.3a1.6 1.6 0 0 1 2.4 0"/></svg></span>Air Fibre</button>
-          <button class="h-tile" id="hSpot" aria-label="Open SpotFinder"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>SpotFinder</button>
           <button class="h-tile" id="hGames" aria-label="Open Games"><em class="h-earn" id="hGamesBadge" hidden></em><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 4a2.3 2.3 0 0 1-4 1.1L14.8 16H9.2l-1.6 1.6a2.3 2.3 0 0 1-4-1.1l-.6-4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></span>Games</button>
           <button class="h-tile" data-hx="Dialog Play"><span class="h-ic"><svg viewBox="0 0 24 24"><defs><linearGradient id="hpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1195b"/><stop offset="1" stop-color="#7a1268"/></linearGradient></defs><path d="M7 4.5v15l12-7.5z" fill="url(#hpg)"/></svg></span>Dialog Play</button>
           <button class="h-tile" data-hx="Other services"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg></span>Other</button>
@@ -1368,12 +1382,12 @@ html.real .status{display:none}
     </nav>
     <nav class="h-nav" id="hNav">
         <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Home</button>
-        <button data-tab="scan" data-hx="Scan QR"><span class="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg></span>Scan QR</button>
+        <button data-tab="scan" data-hx="Scan QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg>Scan QR</button>
         <button data-tab="offers" data-hx="My Offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/></svg>My Offers</button>
         <button data-tab="support" data-hx="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>Support</button>
-        <button data-tab="menu" data-hx="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+        <button data-tab="menu" aria-label="Menu: account, feedback and settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
-  </div></div>
+  </div></div></div>
 </div>
 
 <script>
@@ -1422,9 +1436,9 @@ html.real .status{display:none}
   var AF_APPS={airfibre:{title:'Air Fibre',path:'/airfibre'},spot:{title:'SpotFinder',path:'/spot'}};
   const TITLES={home:'5G Boosters',boost:'My Boosters',shop:'Buy Boosters',rewards:'Rewards',dia:'Ask DIA',community:'Community',play:'Daily Puzzles'};
   document.addEventListener('click',e=>{
-    const g=e.target.closest('[data-go]'); if(g){startClock(); if(g.dataset.go==='dia'){openDia();return} go(g.dataset.go)}
+    const g=e.target.closest('[data-go]'); if(g){ if(g.dataset.go==='dia'){openDia();return} go(g.dataset.go)}
     if(e.target.closest('[data-wallet]')){openWallet();return}
-    const bb=e.target.closest('[data-boost]'); if(bb){startClock(); openBoost(bb.dataset.boost, bb.dataset.to)}
+    const bb=e.target.closest('[data-boost]'); if(bb){ openBoost(bb.dataset.boost, bb.dataset.to)}
   });
 
   // ---- Dialog Star Points (1 point = Rs 1), shown as a chip top-right on MyDialog home and in every mini program bar.
@@ -1482,30 +1496,40 @@ html.real .status{display:none}
   const spForLkr=a=>Math.floor(a/CFG.earnPerLkr);
   // spending can never dip into the 100 points that stay in the account
   function spend(amt,label){if(redeemable()<amt)return false;feed(label,-amt);setBal(S.bal-amt);return true}
+  // Star Points wallet: one balance card (what you can redeem, what stays), ways to earn as tiles, the month's
+  // puzzle points as a bar, and the last few entries. Few words: the numbers carry it.
+  const WL_ICO={
+    reload:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 15V8M9 11l3-3 3 3"/>',
+    pay:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/>',
+    boost:'<path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
+    puzzle:'<path d="M7 8h10a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/>'};
+  const wlIco=k=>`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WL_ICO[k]}</svg></i>`;
   function openWallet(){
-    const mb=minBalLine(),r=redeemable(),m=monthPts(monthOf(puzzleDay())),cap=CFG.monthlyCapPerNic;
-    sheet(`<div class="wl-hero"><span class="coin"></span><div><b>${fmt(S.bal)}</b><small>Star Points · worth ${spRs(S.bal)}</small></div></div>
-      ${mb?`<div class="wl-warn">🔒 ${mb}. ${CFG.starPointsMinimumBalance} points always stay in your account.</div>`
-          :`<div class="wl-ok"><b>${fmt(r)} Star Points</b> ready to redeem (${spRs(r)}). ${CFG.starPointsMinimumBalance} always stay in your account.</div>`}
-      <div class="wl-h">Daily Puzzles this month</div>
-      <div class="wl-cap"><div class="spz-bar"><i style="width:${Math.min(100,m/cap*100)}%"></i></div><span>${m>=cap?'Monthly Star Points limit reached — resets on the 1st':`You've earned ${m} of ${cap} puzzle Star Points this month`}</span></div>
-      <div class="wl-h">How you earn</div>
-      <div class="sh-rows wl-rows">
-        <div><span>Reloads and bills<small>1 point per Rs ${CFG.earnPerLkr}</small></span><b>1%</b></div>
-        <div><span>5G boosters bought with cash<small>added to your bill · 1 point per Rs ${CFG.earnPerLkr}</small></span><b>1%</b></div>
-        <div><span>Dialog Pay at shops<small>on payments over Rs ${CFG.partnerMinLkr}</small></span><b>1%</b></div>
-        <div><span>Daily Puzzles in Games<small>finish 2 a day · up to ${cap} a month</small></span><b>1–10</b></div>
+    const keep=CFG.starPointsMinimumBalance,r=redeemable(),m=monthPts(monthOf(puzzleDay())),cap=CFG.monthlyCapPerNic;
+    const need=keep-S.bal;
+    sheet(`<div class="wl-card">
+        <div class="wl-top"><span class="coin"></span><div><b>${fmt(S.bal)}</b><small>Star Points · worth ${spRs(S.bal)}</small></div></div>
+        <div class="wl-bar"><i style="width:${S.bal?Math.min(100,r/S.bal*100):0}%"></i></div>
+        ${need>0?`<p class="wl-lock">🔒 ${fmt(need)} more to start redeeming</p>`
+          :`<div class="wl-split"><div><small>Ready to redeem</small><b>${fmt(r)}</b></div><div><small>Always kept</small><b>${fmt(keep)}</b></div></div>`}
       </div>
-      <div class="wl-h">Recent activity</div>
-      <div class="sh-rows wl-rows">${S.ledger.slice(0,5).map(([l,a])=>`<div><span>${l}</span><b class="${a>0?'plus':'minus'}">${a>0?'+':'−'}${fmt(Math.abs(a))}</b></div>`).join('')}</div>`,
+      <div class="wl-h">Earn 1 point per Rs ${CFG.earnPerLkr}</div>
+      <div class="wl-earn">
+        <div>${wlIco('reload')}Reloads<br>and bills</div>
+        <div>${wlIco('pay')}Dialog Pay<small>over Rs ${CFG.partnerMinLkr}</small></div>
+        <div>${wlIco('boost')}5G boosters<small>with cash</small></div>
+      </div>
+      <div class="wl-pz">${wlIco('puzzle')}<div><div class="wl-pzt"><b>Daily Puzzles</b><span>${m>=cap?'Limit reached':`${m} / ${cap} this month`}</span></div>
+        <div class="wl-pzbar"><i style="width:${Math.min(100,m/cap*100)}%"></i></div>
+        <small>${m>=cap?'Resets on the 1st':'Finish 2 a day for 1–10 points'}</small></div></div>
+      ${S.ledger.length?`<div class="wl-h">Recent activity</div>
+      <div class="wl-act">${S.ledger.slice(0,5).map(([l,a])=>`<div><span>${l}</span><b class="${a>0?'plus':'minus'}">${a>0?'+':'−'}${fmt(Math.abs(a))}</b></div>`).join('')}</div>`:''}`,
       [['Spend on a 5G booster',()=>openBoost(S.bt,'points')],['Earn more in Games',openGames,'ghost']]);
   }
   let toastT; function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 
-  // ---- demo clock & steps
-  let clockI;
-  function startClock(){ if(S.t0) return; S.t0=Date.now(); clockI=setInterval(()=>{const s=Math.floor((Date.now()-S.t0)/1000);const t=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#timer').textContent=t;$('#ptime').textContent=t},250) }
-  function done(id){ $('#s-'+id).classList.add('done'); document.querySelector(`.pdots i[data-s="${id}"]`).classList.add('on'); if(['claim','boost','buy','share'].every(k=>$('#s-'+k).classList.contains('done'))){clearInterval(clockI);$('#timer').style.color='var(--good)';$('#ptime').style.color='var(--good)'} }
+  // ---- demo steps (the 5G Mobile tab ticks them off)
+  function done(id){const e=$('#s-'+id);if(e)e.classList.add('done')}
 
   // ---- sound
   let AC; S.muted=false;
@@ -1638,7 +1662,7 @@ html.real .status{display:none}
       <div class="shop-row">${['h3','h6','h12'].map(tier=>{const T=TIERS[tier],pts=spForLkr(T.price);return `<button class="sc${tier==='h6'?' hot':''}" data-sbt="${k}" data-sbuy="${tier}">${T.tag?`<span class="sc-tag">${T.tag}</span>`:''}<b class="sc-h">${T.label}</b><span class="sc-d">${T.data} 5G data</span><span class="sc-p">Rs ${T.price}</span><span class="sc-x">${T.save||'&nbsp;'}</span><span class="sc-v">Valid 30 days</span><span class="sc-e"><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</span><span class="sc-cta">Buy</span></button>`}).join('')}
         <button class="sc pts" data-sbt="${k}" data-sbuy="m30"><span class="sc-tag">Star Points</span><b class="sc-h">30 min</b><span class="sc-d">500 MB 5G data</span><span class="sc-p"><span class="coin"></span>${c}</span><span class="sc-x">${fmt(r)} you can use</span><span class="sc-v">Valid 7 days</span><span class="sc-e">&nbsp;</span><span class="sc-cta">Use Star Points</span></button></div></div>`}).join('');
   }
-  $('#v-shop').addEventListener('click',e=>{const b=e.target.closest('[data-sbuy]');if(!b)return;S.bt=b.dataset.sbt;startClock();buy(b.dataset.sbuy)});
+  $('#v-shop').addEventListener('click',e=>{const b=e.target.closest('[data-sbuy]');if(!b)return;S.bt=b.dataset.sbt;buy(b.dataset.sbuy)});
 
   // ---- desktop: drag any carousel with the mouse (touch keeps its native swipe)
   const DRAG='.promos,.shop-row,.h-tiles,.h-banners,.ppl,.composer .chips,.rw-chips';
@@ -1684,7 +1708,7 @@ html.real .status{display:none}
     S.inv=S.inv.filter(x=>x!==i);
     if(a){a.end+=T.min*60e3;a.mbTotal+=T.mb;a.mbLeft+=T.mb;a.preview=false;toast(`${b.ic} ${b.name} extended · +${T.label} and ${T.data}`)}
     else{S.act[i.type]={type:i.type,end:Date.now()+T.min*60e3,mbTotal:T.mb,mbLeft:T.mb,rate:T.mb/(T.min*60)*.7};const n=running().length;toast(`⚡ ${b.name} is on · ${T.label} of 5G for ${b.cat.toLowerCase()} apps${n>1?` · ${n} boosters running`:''}`)}
-    setNet(true);startClock();done('boost');renderAll();
+    setNet(true);done('boost');renderAll();
   }
   // 4G-only phone: boosters can be claimed, bought and gifted, but not switched on
   function need5G(i){
@@ -1708,7 +1732,7 @@ html.real .status{display:none}
     const t=S.bt,T=TIERS[tier],coin=!T.price;
     if(coin&&!spend(T.coin,`${BT[t].name} · 30 min`)){const need=T.coin-redeemable();toast(`You need ${need} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
     const it=mk(t,tier,coin?'coins':'paid',coin?7:30);S.inv.push(it);
-    const pts=coin?0:spForLkr(T.price),got=pts?` · you earned ${spTxt(pts)}`:'';startClock();done('buy');
+    const pts=coin?0:spForLkr(T.price),got=pts?` · you earned ${spTxt(pts)}`:'';done('buy');
     if(now)activate(it.id);else renderAll();
     toast(now?`⚡ ${BT[t].name} is on${got}`:`🛍️ ${BT[t].name} · ${T.label} added${got}`);
     if(pts)setTimeout(()=>earn(pts,`${BT[t].name} · ${T.label} (Rs ${T.price})`),250);
@@ -1739,7 +1763,7 @@ html.real .status{display:none}
   function send(id,who){
     const i=S.inv.find(x=>x.id===id);if(!i)return;
     S.inv=S.inv.filter(x=>x!==i);S.sent.unshift([who,i]);
-    toast(`🎁 ${BT[i.type].name} · ${TIERS[i.tier].label} sent to ${who}`);startClock();done('share');renderAll();
+    toast(`🎁 ${BT[i.type].name} · ${TIERS[i.tier].label} sent to ${who}`);done('share');renderAll();
   }
   // ---- Gift a friend: search, contacts, ask a friend, history
   const agoTxt=n=>n===0?'Just now':n===1?'Yesterday':`${n} days ago`;
@@ -1791,7 +1815,7 @@ html.real .status{display:none}
   [['#promos','#promoDots'],['#shopPromos','#shopDots']].forEach(([r,d])=>{
     const row=$(r),dots=$(d);row.innerHTML=promoHTML;dots.innerHTML=PROMOS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
     row.addEventListener('scroll',()=>{const w=row.querySelector('.promo').offsetWidth+10,i=Math.round(row.scrollLeft/w);dots.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j===i))},{passive:true});
-    row.addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;e.stopPropagation();const p=PROMOS[+b.dataset.promo];S.bt=p.t;startClock();buy(p.tier)});
+    row.addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;e.stopPropagation();const p=PROMOS[+b.dataset.promo];S.bt=p.t;buy(p.tier)});
   });
 
   // ---- Rewards: free boosters from Dialog and campaigns, claimed like vouchers
@@ -1837,11 +1861,11 @@ html.real .status{display:none}
     list.forEach(r=>S.seen[r.id]=1);setTimeout(renderNotes,400);
   }
   $('#hBell').onclick=e=>{e.stopPropagation();openNotes()};
-  $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(!b)return;closeSheet();startClock();openMini('home');go('rewards')});
+  $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(!b)return;closeSheet();openMini('home');go('rewards')});
   function claim(id){
     const r=RW.find(x=>x.id===id);if(!r||S.claimed[id])return;
     const it=mk(r.t,r.tier,r.src==='dialog'?'gift':'campaign',7,r.title);S.inv.push(it);S.claimed[id]=it.id;
-    startClock();done('claim');renderAll();renderNotes();
+    done('claim');renderAll();renderNotes();
     celebrate(BT[r.t].ic,'Claimed!',`Free ${BT[r.t].name} · ${TIERS[r.tier].label} + ${TIERS[r.tier].data}. It's in My Boosters.`,
       {note:S.has5G?`Use it within 7 days`:`Your phone is 4G only. The booster waits in My Boosters for a 5G phone (use within 7 days).`});
   }
@@ -1912,8 +1936,8 @@ html.real .status{display:none}
       }
     },500);
   }
-  $('#diaChips').onclick=e=>{const b=e.target.closest('button');if(b){startClock();handle(b.textContent)}};
-  $('#diaForm').onsubmit=e=>{e.preventDefault();const v=$('#diaIn').value.trim();if(!v)return;startClock();$('#diaIn').value='';handle(v)};
+  $('#diaChips').onclick=e=>{const b=e.target.closest('button');if(b){handle(b.textContent)}};
+  $('#diaForm').onsubmit=e=>{e.preventDefault();const v=$('#diaIn').value.trim();if(!v)return;$('#diaIn').value='';handle(v)};
 
   // ---- One DIA for MyDialog, 5G Boosters and Air Fibre: the round button on every screen opens this chat.
   // Booster requests are handled above. Air Fibre questions go to /api/dia (a script in presentation mode,
@@ -2001,7 +2025,7 @@ html.real .status{display:none}
       [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;joinMatch();setTimeout(()=>earn(spForLkr(149),'Binge Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
   };
   function joinMatch(){
-    if(S.joinedMatch)return;S.joinedMatch=true;startClock();
+    if(S.joinedMatch)return;S.joinedMatch=true;
     $('#faces').insertAdjacentHTML('afterbegin','<span style="background:var(--crimson)">You</span>');$('#faces em').textContent='You, Kasun, Amaya and 2 friends';
     renderMatch();toast('🏏 You’re in. Every fan watching with a Binge Booster counts.');
     S.matchTimer=setInterval(()=>{S.fans+=Math.round(900+Math.random()*900);drawFans()},350);
@@ -2017,20 +2041,15 @@ html.real .status{display:none}
   }
 
   // ---- voice
-  $('#micBtn').onclick=()=>{startClock();const f=$('#diaForm');if(f.classList.contains('listening'))return;f.classList.add('listening');tone(880,0,.12,.05);setTimeout(()=>{f.classList.remove('listening');handle('අම්මාට 20GB දෙන්න',true)},1900)};
+  $('#micBtn').onclick=()=>{const f=$('#diaForm');if(f.classList.contains('listening'))return;f.classList.add('listening');tone(880,0,.12,.05);setTimeout(()=>{f.classList.remove('listening');handle('අම්මාට 20GB දෙන්න',true)},1900)};
 
-  // ---- fit to screen + presenter mode
+  // ---- fit to screen
   function fit(){const ph=$('.phone'),c=document.documentElement.classList;if(innerWidth<=430||c.contains('real')||c.contains('booting')){ph.style.zoom='';return}
-    const pres=document.body.classList.contains('presenter');
-    let s=Math.min((innerHeight-(pres?24:40))/800,pres?1.6:1);
-    if(innerWidth<=860||pres)s=Math.min(s,(innerWidth-32)/390);
+    let s=Math.min((innerHeight-40)/800,1);
+    if(innerWidth<=860)s=Math.min(s,(innerWidth-32)/390);
     ph.style.zoom=Math.max(.5,s).toFixed(3)}
-  function setPresenter(on){document.body.classList.toggle('presenter',on);fit()}
   addEventListener('resize',fit);fit();
-  $('#presBtn').onclick=()=>setPresenter(true);
-  $('#pexit').onclick=()=>setPresenter(false);
   document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
-    if(k==='p')setPresenter(!document.body.classList.contains('presenter'));
     if(k==='m'){S.muted=!S.muted;toast(S.muted?'🔇 Sound off':'🔊 Sound on')}});
 
   // ---- language: Sinhala / Tamil / English
@@ -2264,7 +2283,7 @@ html.real .status{display:none}
   function syncTabs(){
     document.querySelectorAll('#hNav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==='home'));
   }
-  $('#hBoost').onclick=()=>{startClock();openMini('home')};
+  $('#hBoost').onclick=()=>{openMini('home')};
   function openGames(){openMini('play',false,'games');loadPlay()}
   // Air Fibre mini programs: the Next.js app on this same site, opened through /demo so it starts in demo mode.
   // Each open starts from its first page, like opening a mini program afresh.
@@ -2297,7 +2316,7 @@ html.real .status{display:none}
 
   // ---- the DIA button: opens DIA over whatever is showing; Back returns there
   const diaFab=$('#diaFab');
-  function openDia(){startClock();
+  function openDia(){
     if(mini.classList.contains('on')){if(S.app==='dia')return;
       S.diaFrom={app:S.app,title:$('#mpTitle').textContent};S.app='dia';mini.dataset.app='dia';go('dia','push')}
     else openMini('dia',false,'dia');
@@ -2310,18 +2329,21 @@ html.real .status{display:none}
     diaFab.classList.toggle('off',on&&(S.app==='dia'||S.app==='games'||S.app==='spot'||(S.app==='airfibre'&&AF_NOFAB.test(S.afPath||''))))}
   diaFab.onclick=openDia;
   // presentation mode: the side panel tells the story of the mini program that's open
-  function setPitch(k){document.querySelectorAll('.pitch').forEach(p=>p.hidden=p.dataset.pitch!==k)}
+  function setPitch(k){if(k==='spot')k='airfibre';
+    document.querySelectorAll('.pitch').forEach(p=>p.hidden=p.dataset.pitch!==k);
+    document.querySelectorAll('.ptabs [data-pt]').forEach(b=>{const on=b.dataset.pt===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
+  $('.ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b)setPitch(b.dataset.pt)});
   const _openMini=openMini,_closeMini=closeMini;
   openMini=function(start,instant,app){_openMini(start,instant,app);setPitch(AF_APPS[S.app]?S.app:'boosters');syncFab()};
-  closeMini=function(){_closeMini();setPitch('boosters');syncFab()};
-  $('#hAirFibre').onclick=()=>{startClock();openAF('airfibre')};
-  $('#hSpot').onclick=()=>{startClock();openAF('spot')};
+  closeMini=function(){_closeMini();syncFab()};
+  $('#hAirFibre').onclick=()=>{openAF('airfibre')};
   $('#hGames').onclick=openGames;
   let hT;function hToast(m){const t=$('#hToast');t.textContent=m;t.classList.add('show');clearTimeout(hT);hT=setTimeout(()=>t.classList.remove('show'),2000)}
   const hxNote=x=>{if(mini.classList.contains('on'))toast(`${x} · not part of this demo`);else hToast(`${x} · not part of this demo. Try 5G Boosters ✨`)};
-  host.addEventListener('click',e=>{const x=e.target.closest('[data-hx]');if(x)hxNote(x.dataset.hx);const o=e.target.closest('[data-open]');if(o){startClock();openMini(o.dataset.open)}});
+  host.addEventListener('click',e=>{const x=e.target.closest('[data-hx]');if(x)hxNote(x.dataset.hx);const o=e.target.closest('[data-open]');if(o){openMini(o.dataset.open)}});
   $('#hNav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
     if(t==='home'){if(mini.classList.contains('on'))closeMini();else $('.h-body').scrollTo({top:0,behavior:'smooth'})}
+    else if(t==='menu')openMenu();
     else hxNote(b.dataset.hx)});
   const HCARD={money:['Prepaid Balance','Rs. 113.88','Valid till 23 Dec 2026'],data:['Anytime Data','8.6 GB','Valid till 12 Dec 2026'],voice:['Any Network Minutes','142 min','Valid till 12 Dec 2026'],sms:['SMS','380 SMS','Valid till 12 Dec 2026']};
   $('#hTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const c=HCARD[b.dataset.t];$('#hcL').textContent=c[0];$('#hcV').textContent=c[1];$('#hcS').textContent=c[2]};
@@ -2438,13 +2460,13 @@ html.real .status{display:none}
     const b=BT[i.type],T=TIERS[i.tier];
     api('activate',{id:i.sid}).then(res=>{if(!res)return;applyState(res.state);const n=running().length;
       toast((res.extended?`${b.ic} ${b.name} extended · +${T.label} and ${T.data}`:`⚡ ${b.name} is on · ${T.label} of 5G for ${b.cat.toLowerCase()} apps${n>1?` · ${n} boosters running`:''}`)+' · simulated for the trial');
-      startClock();done('boost')});
+      done('boost')});
   };
   doBuy=function(tier,now){
     if(!REAL)return demo.doBuy(tier,now);
     const t=S.bt,T=TIERS[tier],coin=!T.price;
     if(coin&&redeemable()<T.coin){toast(`You need ${T.coin-redeemable()} more Star Points. ${CFG.starPointsMinimumBalance} always stay in your account. Earn more with Daily Puzzles in Games.`);return}
-    api('buy',{type:t,tier}).then(res=>{if(!res)return;applyState(res.state);startClock();done('buy');
+    api('buy',{type:t,tier}).then(res=>{if(!res)return;applyState(res.state);done('buy');
       const got=res.earned?` · you earned ${spTxt(res.earned)}`:'';
       if(res.earned)spFloat(res.earned);
       if(now)activate(lid(res.boosterId));
@@ -2456,12 +2478,12 @@ html.real .status{display:none}
     if(!i.sid)return demo.send(id,who);
     const msisdn=key&&key.startsWith('member:')?key:toMsisdn(key||who);
     api('gift',{id:i.sid,msisdn,name:String(who)}).then(res=>{if(!res)return;applyState(res.state);
-      toast(`🎁 ${BT[i.type].name} · ${TIERS[i.tier].label} sent to ${who}${msisdn&&!res.delivered?' · they get it when they join':''}`);startClock();done('share')});
+      toast(`🎁 ${BT[i.type].name} · ${TIERS[i.tier].label} sent to ${who}${msisdn&&!res.delivered?' · they get it when they join':''}`);done('share')});
   };
   claim=function(id){
     if(!REAL)return demo.claim(id);
     const r=RW.find(x=>x.id===id);if(!r||S.claimed[id])return;
-    api('claim',{id}).then(res=>{if(!res)return;applyState(res.state);startClock();done('claim');
+    api('claim',{id}).then(res=>{if(!res)return;applyState(res.state);done('claim');
       celebrate(BT[r.t].ic,'Claimed!',`Free ${BT[r.t].name} · ${TIERS[r.tier].label} + ${TIERS[r.tier].data}. It's in My Boosters.`,
         {note:S.has5G?`Use it within 7 days`:`Your phone is 4G only. The booster waits in My Boosters for a 5G phone (use within 7 days).`})});
   };
@@ -2535,39 +2557,76 @@ html.real .status{display:none}
     if(!REAL||!REAL.st||!playLoaded||!frame.contentWindow)return;
     try{frame.contentWindow.postMessage(JSON.stringify({source:'mydialog',event:'players',payload:{day:puzzleDay(),players:REAL.st.players||[]}}),'*')}catch(_){}};
 
-  // ---- Running the trial: intro, the Trial tab (feedback and settings), labels, events ----
+  // ---- Running the trial: the Menu (feedback and settings), labels, events ----
   const evt=(name,props)=>{if(REAL)fetch('/api/mydialog/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,props:props||{}})}).catch(()=>{})};
   const demoOpenMini=openMini;
   openMini=function(start,instant,app){demoOpenMini(start,instant,app);evt('mini_open',{app:app||'boosters',start:start||'home'})};
-  const demoWallet=openWallet;
-  openWallet=function(){demoWallet();if(!REAL)return;const n=document.createElement('p');n.className='tr-note';
-    n.textContent='Trial: these are test Star Points, not your real Dialog Star Points. Nothing you buy here is charged.';$('#shBody').prepend(n)};
-
-  const trTab=document.createElement('button');trTab.className='tr-tab';trTab.id='trTab';trTab.hidden=true;trTab.textContent='Trial';
-  trTab.setAttribute('aria-label','Trial: feedback and settings');$('.screen').appendChild(trTab);
-  trTab.onclick=()=>openTrial();
 
   const phoneSeg=on5g=>`<div class="tr-seg" data-seg="ph"><button type="button" data-v="5g"${on5g?' class="on"':''}>5G phone</button><button type="button" data-v="4g"${on5g?'':' class="on"'}>4G only</button></div>`;
   $('#shBody').addEventListener('click',e=>{const b=e.target.closest('.tr-seg button');if(!b)return;
     b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
   const segVal=k=>{const b=document.querySelector(`#shBody [data-seg="${k}"] .on`);return b&&b.dataset.v};
 
-  function openTrial(tab){
-    const st=REAL.st,p=st.profile;
-    sheet(`<h3>Trial</h3><p class="sub" style="margin-top:2px">Signed in as ${escH(fmtMsisdn(p.msisdn))}${p.name?` · ${escH(p.name)}`:''}</p>
+  // ---- Menu (the bottom bar's Menu): everything about the session, so nobody has to change the URL ----
+  // Signed in: who you are, feedback, name and phone type, presentation mode, admin, privacy, sign out.
+  // Presentation mode: reset the story, privacy, and exit to sign-in.
+  const MN_ICO={
+    feedback:'<path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.3-4.6A7.5 7.5 0 1 1 20 11.5z"/>',
+    profile:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    present:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8.5v4l3.5-2z"/>',
+    admin:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z"/>',
+    privacy:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/>',
+    out:'<path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/>'};
+  const mnIco=k=>`<span class="mn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MN_ICO[k]}</svg></span>`;
+  const mnInner=(ico,label,sub,chev)=>`${mnIco(ico)}<span class="mn-t">${label}${sub?`<small>${sub}</small>`:''}</span>${chev?'<span class="mn-chev">›</span>':''}`;
+  const mnRow=(id,ico,label,sub)=>`<button type="button" class="mn-row" data-mn="${id}">${mnInner(ico,label,sub,true)}</button>`;
+  const mnLink=(href,ico,label,sub,blank)=>`<a class="mn-row" href="${href}"${blank?' target="_blank" rel="noopener"':''}>${mnInner(ico,label,sub,true)}</a>`;
+  const mnPost=(action,ico,label,sub)=>`<form method="post" action="${action}"><button class="mn-row mn-out">${mnInner(ico,label,sub,false)}</button></form>`;
+  const MN_PRIV=mnLink('/privacy','privacy','Privacy notice','What the trial keeps and when it’s deleted',true);
+
+  function openMenu(){
+    if(!document.documentElement.classList.contains('real')){
+      sheet(`<div class="mn-me"><span class="mn-av">▶</span><div><b>Presentation mode</b><small>Sample data in this browser · nothing is saved</small></div></div>
+        <div class="mn-list">${mnRow('reset','reset','Reset demo','Start the story again from the beginning')}${MN_PRIV}</div>
+        ${mnPost('/demo/exit','out','Exit presentation mode','Sign in to try it with your own number')}`,[['Close',null,'ghost']]);
+      return;
+    }
+    const p=REAL&&REAL.st&&REAL.st.profile;
+    if(!p){sheet(`<div class="mn-list">${MN_PRIV}</div>${mnPost('/signout','out','Sign out')}`,[['Close',null,'ghost']]);return}
+    const who=p.name||'Your account',num=fmtMsisdn(p.msisdn);
+    sheet(`<div class="mn-me"><span class="mn-av">${p.name?escH(p.name.trim().charAt(0).toUpperCase()):`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${MN_ICO.profile}</svg>`}</span><div><b>${escH(who)}</b><small>${escH(num)} · Staff trial</small></div></div>
+      <div class="mn-list">
+        ${mnRow('feedback','feedback','Send feedback','Tell the trial team what works and what broke')}
+        ${mnRow('profile','profile','Name and phone',`${p.name?escH(p.name):'No name yet'} · ${p.phone5g!==false?'5G phone':'4G-only phone'}`)}
+        ${mnLink('/demo','present','Switch to presentation mode','The demo with sample data, for showing others')}
+        ${p.isAdmin?mnLink('/admin','admin','Admin page','Testers, feedback and resets',true):''}
+        ${MN_PRIV}
+      </div>
+      ${mnPost('/signout','out','Sign out')}`,[['Close',null,'ghost']]);
+  }
+  $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(!b)return;
+    const k=b.dataset.mn;
+    if(k==='feedback')openFeedback();
+    else if(k==='profile')openProfile();
+    else if(k==='reset'){closeSheet();$('#resetBtn').click()}});
+
+  function openFeedback(){
+    sheet(`<h3>Send feedback</h3>
       <div class="tr-f">How’s it going?<div class="tr-seg tr-mood" data-seg="mood"><button type="button" data-v="good">😀</button><button type="button" data-v="ok">😐</button><button type="button" data-v="bad">😞</button></div></div>
-      <label class="tr-f">Tell us what you liked, what confused you or what broke<textarea id="trMsg" rows="4" maxlength="2000" placeholder="We read every message. Mention the screen you were on."></textarea></label>
-      <details class="tr-more"${tab==='settings'?' open':''}><summary>Settings</summary>
-        <label class="tr-f">Your name on the leaderboard and on gifts<input id="trName" maxlength="40" autocomplete="given-name" value="${escH(p.name)}" placeholder="e.g. Nadeesha"></label>
-        <div class="tr-f">Your phone${phoneSeg(p.phone5g!==false)}</div>
-        <button type="button" class="btn ghost" id="trSave">Save settings</button>
-        ${p.isAdmin?'<a class="btn ghost" href="/admin" target="_blank" rel="noopener">Open the admin page</a>':''}
-        <form method="post" action="/signout"><button class="btn ghost">Sign out</button></form>
-      </details>
-      <p class="tr-priv"><a href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>`,
-      [['Send feedback',sendFeedback],['Close',null,'ghost']]);
-    $('#trSave').onclick=()=>{const name=$('#trName').value.trim();closeSheet();
-      api('prefs',{name:name||undefined,phone5g:segVal('ph')!=='4g'}).then(s=>{if(!s)return;applyState(s);toast(S.has5G?'📱 Saved · 5G phone':'📵 Saved · 4G-only phone')})};
+      <label class="tr-f">Tell us what you liked, what confused you or what broke<textarea id="trMsg" rows="4" maxlength="2000" placeholder="We read every message. Mention the screen you were on."></textarea></label>`,
+      [['Send feedback',sendFeedback],['Back',openMenu,'ghost']]);
+  }
+  function openProfile(){
+    const p=REAL.st.profile;
+    sheet(`<h3>Name and phone</h3>
+      <label class="tr-f">Your name on the leaderboard and on gifts<input id="trName" maxlength="40" autocomplete="given-name" value="${escH(p.name)}" placeholder="e.g. Nadeesha"></label>
+      <div class="tr-f">Your phone<small>On a 4G-only phone, boosters are kept for when you have a 5G phone.</small>${phoneSeg(p.phone5g!==false)}</div>`,
+      [['Save',saveProfile],['Back',openMenu,'ghost']]);
+  }
+  function saveProfile(){
+    const name=$('#trName').value.trim();
+    api('prefs',{name:name||undefined,phone5g:segVal('ph')!=='4g'}).then(s=>{if(!s)return;applyState(s);toast(S.has5G?'📱 Saved · 5G phone':'📵 Saved · 4G-only phone')});
   }
   function sendFeedback(){
     const message=($('#trMsg').value||'').trim(),mood=segVal('mood')||null;
@@ -2578,10 +2637,10 @@ html.real .status{display:none}
   }
 
   // first screen for a signed-in tester: boosters colleagues sent since last time. No intro sheet: a guided
-  // tour will come later (profile.onboarded stays false until then; name and phone type are in Trial > Settings)
+  // tour will come later (profile.onboarded stays false until then; name and phone type are under Menu)
   function trialStart(st){
     if(!('onboarded' in st.profile))return; // the database doesn't have the trial migration yet
-    trTab.hidden=false;evt('app_open',{standalone:matchMedia('(display-mode: standalone)').matches});
+    evt('app_open',{standalone:matchMedia('(display-mode: standalone)').matches});
     const fresh=st.giftsReceived.filter(g=>!S.seen['g:'+g.id]&&daysAgo(g.at)<=7);
     if(fresh.length)setTimeout(()=>toast(fresh.length===1?`🎁 ${escH(fresh[0].name)} sent you a ${BT[fresh[0].type].name}`:`🎁 ${fresh.length} boosters from colleagues are waiting in My Boosters`),900);
   }

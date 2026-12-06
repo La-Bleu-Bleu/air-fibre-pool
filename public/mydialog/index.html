@@ -1248,15 +1248,20 @@ html.real .status{display:none}
 .pw-sched .hd{display:flex;justify-content:space-between;align-items:flex-end}
 .pw-sched .hd small{display:block;font-size:12px;color:var(--muted)}.pw-sched .hd b{font-size:18px}
 .pw-sched .hd>span{font-size:12px;font-weight:600;color:var(--good)}
-.pw-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0}
-.pw-seg i{height:6px;border-radius:99px;background:var(--line)}.pw-seg i.paid{background:var(--good)}
-.pw-mon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pw-mon>div{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.pw-mon small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.pw-mon b{display:block;font-size:14px;margin:4px 0 2px}
-.pw-mon span{font-size:11px;color:var(--muted)}
-.pw-mon .paid{background:var(--good-soft);border-color:transparent}.pw-mon .paid span{color:var(--good);font-weight:600}
-.pw-mon .next{border-color:var(--crimson)}.pw-mon .next span{color:var(--crimson);font-weight:600}
+.pw-tl{margin:14px 0 2px}
+.pw-tl>div{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0}
+.pw-tl>div+div::before{content:"";position:absolute;left:11px;top:-13px;height:26px;width:2px;background:var(--line)}
+.pw-tl>div.paid+div::before{background:var(--good)}
+.pw-tl i{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid #d6cddb;background:var(--card);position:relative;z-index:1}
+.pw-tl .paid i{background:var(--good);border-color:var(--good);color:#fff}.pw-tl i svg{width:13px;height:13px}
+.pw-tl .next i{border-color:var(--crimson);box-shadow:0 0 0 5px rgba(225,25,91,.12)}
+.pw-tl .next i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--crimson)}
+.pw-tl>div>div{flex:1}.pw-tl b{display:block;font-size:14px;font-weight:600}
+.pw-tl small{font-size:12px;color:var(--muted)}
+.pw-tl .paid small{color:var(--good);font-weight:600}.pw-tl .next small{color:var(--crimson);font-weight:600}
+.pw-tl em{font-style:normal;font-weight:700;font-size:15px}
+.pw-tl .paid em{color:var(--muted);text-decoration:line-through;font-weight:500}
+.pw-tl>div:not(.paid):not(.next){opacity:.7}
 .pw-paybtn{width:100%;margin-top:12px;height:44px;border-radius:12px;background:var(--crimson);color:#fff;font-weight:700;font-size:14px}
 .pw-due{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 0 var(--line,#eee)}
 .pw-due>div:first-child{flex:1}.pw-due small{display:block;font-size:12px;color:var(--muted)}.pw-due b{font-size:17px}
@@ -2651,11 +2656,11 @@ html.real .status{display:none}
       <button data-pay="${P.on?'scan':'act'}"><span>${sv('scan')}</span>Scan &amp; pay</button>
       <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
     let due='';
-    if(p){const mon=['Dec','Jan','Feb'],left=p.total-p.paid*p.each;
+    if(p){const mon=['December','January','February'],left=p.total-p.paid*p.each;
       due=`<div class="pw-sched"><div class="hd"><div><small>${p.store} · Pay in 3</small><b>${rs(left)} left</b></div><span>${p.paid} of 3 paid</span></div>
-      <div class="pw-seg">${[0,1,2].map(i=>`<i class="${i<p.paid?'paid':''}"></i>`).join('')}</div>
-      <div class="pw-mon">${[0,1,2].map(i=>{const st=i<p.paid?'paid':i===p.paid?'next':'';
-        return `<div class="${st}"><small>${mon[i]}</small><b>${rs(p.each)}</b><span>${st==='paid'?'✓ Paid':st==='next'?'Due '+PAY_DUE[i]:PAY_DUE[i]}</span></div>`}).join('')}</div>
+      <div class="pw-tl">${[0,1,2].map(i=>{const st=i<p.paid?'paid':i===p.paid?'next':'';
+        return `<div class="${st}"><i>${st==='paid'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>
+          <div><b>${mon[i]}</b><small>${st==='paid'?'Paid':st==='next'?'Due '+PAY_DUE[i]:PAY_DUE[i]}</small></div><em>${rs(p.each)}</em></div>`}).join('')}</div>
       <button class="pw-paybtn" data-pay="next">Pay ${rs(p.each)} now</button></div>`}
     const rows=[];
     if(p){for(let i=p.paid-1;i>=0;i--)rows.push(['✓',`Payment ${i+1} of 3`,PAY_DUE[i]==='Today'?'Today':PAY_DUE[i],'−'+rs(p.each),'ok']);

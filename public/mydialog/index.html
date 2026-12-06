@@ -1244,6 +1244,20 @@ html.real .status{display:none}
 .pw-acts button span{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--card,#fff);color:var(--crimson);box-shadow:0 1px 0 var(--line,#eee),0 6px 14px -10px rgba(0,0,0,.3)}
 .pw-acts button span svg{width:22px;height:22px}
 .pw-acts button.dim{opacity:.55}
+.pw-sched{margin-top:14px;padding:14px;border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.pw-sched .hd{display:flex;justify-content:space-between;align-items:flex-end}
+.pw-sched .hd small{display:block;font-size:12px;color:var(--muted)}.pw-sched .hd b{font-size:18px}
+.pw-sched .hd>span{font-size:12px;font-weight:600;color:var(--good)}
+.pw-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0}
+.pw-seg i{height:6px;border-radius:99px;background:var(--line)}.pw-seg i.paid{background:var(--good)}
+.pw-mon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pw-mon>div{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.pw-mon small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pw-mon b{display:block;font-size:14px;margin:4px 0 2px}
+.pw-mon span{font-size:11px;color:var(--muted)}
+.pw-mon .paid{background:var(--good-soft);border-color:transparent}.pw-mon .paid span{color:var(--good);font-weight:600}
+.pw-mon .next{border-color:var(--crimson)}.pw-mon .next span{color:var(--crimson);font-weight:600}
+.pw-paybtn{width:100%;margin-top:12px;height:44px;border-radius:12px;background:var(--crimson);color:#fff;font-weight:700;font-size:14px}
 .pw-due{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 0 var(--line,#eee)}
 .pw-due>div:first-child{flex:1}.pw-due small{display:block;font-size:12px;color:var(--muted)}.pw-due b{font-size:17px}
 .pw-dots{display:flex;gap:4px}.pw-dots i{width:8px;height:8px;border-radius:50%;background:var(--line,#ddd)}.pw-dots i.paid{background:var(--good)}.pw-dots i.next{background:var(--crimson)}
@@ -2637,9 +2651,12 @@ html.real .status{display:none}
       <button data-pay="${P.on?'scan':'act'}"><span>${sv('scan')}</span>Scan &amp; pay</button>
       <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button></div>`;
     let due='';
-    if(p)due=`<div class="pw-due"><div><small>Next payment · ${PAY_DUE[p.paid]}</small><b>${rs(p.each)}</b></div>
-      <div class="pw-dots">${[0,1,2].map(i=>`<i class="${i<p.paid?'paid':i===p.paid?'next':''}"></i>`).join('')}</div>
-      <button data-pay="next">Pay</button></div>`;
+    if(p){const mon=['Dec','Jan','Feb'],left=p.total-p.paid*p.each;
+      due=`<div class="pw-sched"><div class="hd"><div><small>${p.store} · Pay in 3</small><b>${rs(left)} left</b></div><span>${p.paid} of 3 paid</span></div>
+      <div class="pw-seg">${[0,1,2].map(i=>`<i class="${i<p.paid?'paid':''}"></i>`).join('')}</div>
+      <div class="pw-mon">${[0,1,2].map(i=>{const st=i<p.paid?'paid':i===p.paid?'next':'';
+        return `<div class="${st}"><small>${mon[i]}</small><b>${rs(p.each)}</b><span>${st==='paid'?'✓ Paid':st==='next'?'Due '+PAY_DUE[i]:PAY_DUE[i]}</span></div>`}).join('')}</div>
+      <button class="pw-paybtn" data-pay="next">Pay ${rs(p.each)} now</button></div>`}
     const rows=[];
     if(p){for(let i=p.paid-1;i>=0;i--)rows.push(['✓',`Payment ${i+1} of 3`,PAY_DUE[i]==='Today'?'Today':PAY_DUE[i],'−'+rs(p.each),'ok']);
       rows.push(['🛒',p.store,'Pay in 3 · Today',rs(p.total),'']);}

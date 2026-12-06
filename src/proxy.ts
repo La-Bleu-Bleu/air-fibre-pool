@@ -5,8 +5,9 @@ import { safeNext } from "@/lib/safe-path";
 import { supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 
 /**
- * Keeps the Supabase session fresh on every page request, and sends signed-out
- * people to /login (and signed-in people away from it). Does nothing in demo mode.
+ * Keeps the Supabase session fresh on every page request. Signed-out visitors land in demo mode (sample
+ * data, no sign-in), on the page they asked for; /login is still there for testers with their own number,
+ * and sends signed-in people away from it. Does nothing in demo mode.
  */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -33,16 +34,24 @@ export async function proxy(request: NextRequest) {
   const onLogin = path === "/login";
   // SpotFinder and the pre-sale check work before sign-in (e.g. from the QR code on the box)
   // /demo is how the MyDialog host opens this app inside it, already in demo mode.
+  // /explore, /present and /guide are the shareable links to MyDialog's three views (lib/views.ts).
   // /api/mydialog answers signed-out callers itself (the MyDialog page then sends them to sign in).
   // /privacy is linked from the MyDialog Menu; anyone can open it.
   const isPublic =
     path.startsWith("/spot") ||
     path.startsWith("/check") ||
     path.startsWith("/demo") ||
+    path === "/explore" ||
+    path === "/present" ||
+    path === "/guide" ||
     path.startsWith("/api/mydialog") ||
     path === "/privacy";
 
-  if (!signedIn && !onLogin && !isPublic) return redirectKeepingCookies(request, response, "/login");
+  if (!signedIn && !onLogin && !isPublic) {
+    // e.g. a fresh phone opening the site: into demo mode, on the same page (MyDialog picks a view for the screen)
+    const to = path + request.nextUrl.search;
+    return redirectKeepingCookies(request, response, `/demo?to=${encodeURIComponent(to)}`);
+  }
   if (signedIn && onLogin)
     return redirectKeepingCookies(request, response, safeNext(request.nextUrl.searchParams.get("next")) ?? "/");
   return response;

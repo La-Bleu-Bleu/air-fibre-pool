@@ -1,15 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowUpCircle, CheckCircle2, Crosshair, Footprints, Home, Info, Loader2, MapPin, PackageCheck, Radio, Router, Sparkles, Truck } from "lucide-react";
+import { ArrowUpCircle, CheckCircle2, Crosshair, Footprints, Home, Info, Loader2, LocateFixed, MapPin, PackageCheck, Radio, Router, Sparkles, Truck } from "lucide-react";
 import { compassWord, type LatLng } from "@/lib/spotfinder/geo";
 import { CLASS_LABEL, eligibility, nearestSector, predictSpot, rankSectors, rankSpots, rxHeight } from "@/lib/spotfinder/predict";
 import { buildScenario, DEMO_HOME } from "@/lib/spotfinder/scenarios";
 import type { RoomModel } from "@/lib/spotfinder/suggest";
 import type { SectorLink, SpotInput, SpotPrediction } from "@/lib/spotfinder/types";
 import { InstallStep } from "./install-step";
+import type { MapTower } from "./map-view";
 import { ResultsStep } from "./results-step";
 import { useCompass, useGeolocation } from "./sensors";
 import { BottomBar, ClassChip, FlowHeader, PrimaryButton } from "./ui";
@@ -103,6 +104,11 @@ export function SpotFinder({ flow: initialFlow }: { flow?: Flow }) {
         floor={floor}
         onFloor={setFloor}
         maxFloor={scenario.maxFloor}
+        nearby={
+          flow === "fix" ? (
+            <NearbyTowers geo={geo} home={home} links={links} nearestId={nearest?.id} onLocate={() => geo.locate(setHome)} />
+          ) : null
+        }
         current={flow === "fix" ? predictSpot(scenario, { id: "now", name: ROUTER_ROOM, floor, walls: 1, window: "none", grille: false, height: "floor", socketNearby: true }) : null}
         onBack={initialFlow ? undefined : () => go("choose")}
         onStart={() => {
@@ -292,6 +298,7 @@ function Intro({
   onFloor,
   maxFloor,
   current,
+  nearby,
   onBack,
   onStart,
 }: {
@@ -302,6 +309,7 @@ function Intro({
   onFloor: (f: number) => void;
   maxFloor: number;
   current: SpotPrediction | null;
+  nearby?: React.ReactNode;
   onBack?: () => void;
   onStart: () => void;
 }) {
@@ -331,6 +339,7 @@ function Intro({
             </div>
           </section>
         )}
+        {nearby}
 
         <ol className="space-y-3">
           {copy.steps.map(({ icon: Icon, title, body }, i) => (
@@ -419,6 +428,100 @@ function Order({ flow, chosen, onBack, onArrived }: { flow: Flow; chosen: SpotPr
 }
 
 // ─── Pieces ───────────────────────────────────────────────────────────────────
+
+/**
+ * Slow-speeds intro: the 5G towers around you on a map. Asks for location first (in the app's words, then the
+ * browser's prompt); if it's already allowed, it just finds you. Without it, the map shows the registered address.
+ */
+function NearbyTowers({
+  geo,
+  home,
+  links,
+  nearestId,
+  onLocate,
+}: {
+  geo: ReturnType<typeof useGeolocation>;
+  home: LatLng;
+  links: SectorLink[];
+  nearestId?: string;
+  onLocate: () => void;
+}) {
+  const [skipped, setSkipped] = useState(false);
+  // already allowed (e.g. a second visit): no need to ask again
+  useEffect(() => {
+    let live = true;
+    navigator.permissions
+      ?.query({ name: "geolocation" })
+      .then((p) => live && p.state === "granted" && geo.state === "idle" && onLocate())
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
+  }, []);
+
+  if (geo.state === "idle" && !skipped)
+    return (
+      <section className="card p-4" data-guide="towers-ask">
+        <div className="flex items-start gap-3">
+          <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-[14px] text-white">
+            <LocateFixed size={20} />
+          </span>
+          <div>
+            <p className="font-bold">See the 5G towers near you</p>
+            <p className="mt-0.5 text-sm text-muted">Allow location to see where you are on the map, the towers around you and which one serves your home best.</p>
+          </div>
+        </div>
+        <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+          <button type="button" onClick={onLocate} className="btn-primary h-11 gap-1.5" data-guide="towers-allow">
+            <MapPin size={16} /> Allow location
+          </button>
+          <button type="button" onClick={() => setSkipped(true)} className="h-11 rounded-xl px-3 text-sm font-semibold text-muted">
+            Not now
+          </button>
+        </div>
+      </section>
+    );
+
+  if (geo.state === "locating")
+    return (
+      <section className="card flex items-center gap-3 p-4 text-sm font-semibold">
+        <Loader2 size={18} className="animate-spin text-brand-ink" /> Finding your location…
+      </section>
+    );
+
+  const located = geo.state === "done";
+  const best = links[0];
+  const towers: MapTower[] = links.map((l) => ({
+    id: l.sector.id,
+    position: l.sector.position,
+    label: `5G tower · ${km(l.distanceM)}`,
+    best: l === best,
+    nearest: l.sector.id === nearestId,
+  }));
+  return (
+    <section className="card p-3" data-guide="towers-map">
+      <div className="flex items-center justify-between gap-3 px-1 pb-2.5">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">5G towers near {located ? "you" : "your home"}</p>
+        {!located && (
+          <button type="button" onClick={onLocate} className="flex items-center gap-1 text-xs font-semibold text-brand-ink">
+            <Crosshair size={13} /> Use my location
+          </button>
+        )}
+      </div>
+      <MapView home={home} towers={towers} me={located} height={240} />
+      <p className="px-1 pt-2.5 text-sm text-muted">
+        {located ? `You're located to about ${geo.accuracyM} m. ` : geo.state === "error" ? "Location is off, so this is your registered address. " : "Showing your registered address. "}
+        {best && (
+          <>
+            Your best tower is <b className="text-foreground">{km(best.distanceM)} to the {compassWord(best.bearingDeg)}</b>
+            {nearestId && nearestId !== best.sector.id ? ", not the nearest one." : "."}
+          </>
+        )}
+      </p>
+    </section>
+  );
+}
 
 const km = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
 

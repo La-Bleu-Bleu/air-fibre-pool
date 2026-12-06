@@ -22,12 +22,22 @@ Open <http://localhost:3000>. Signed out, it goes to the sign-in page.
 
 Both modes start at **/**, the MyDialog home, and have every mini program. Air Fibre only opens from its tile.
 
+**Three links to share (or print as QR codes).** Each one switches on presentation mode (sample data, no sign-in), so it works on any phone, and each view links to the other two:
+
+| Link | View | Switch from it |
+| --- | --- | --- |
+| **/explore** | **Free exploration**: just the app, full screen | **Menu** → Guided flow or Presentation view |
+| **/present** | **Presentation view**: the phone beside the presenter's notes, for a laptop | **Switch to** at the top of the side panel → Guided flow or Free exploration (and the same rows in **Menu**) |
+| **/guide** | **Guided flow**: a fresh household, then the step-by-step tutorial | **Exit guided flow** on every card → free exploration |
+
+Opening the site (or any page) signed out now lands in presentation mode instead of the sign-in page: on **/** the last view used in that browser, or free exploration on a phone and presentation view on a wider screen. Switching view changes the address (`/?view=explore`, `/?view=present`), so a reload or a copied link keeps it. The sign-in page is still at **/login** for testers with their own number (**Menu → Sign in with your number**). The links are `src/lib/views.ts` and `src/app/{explore,present,guide}/route.ts`.
+
 | | Presentation mode (demo) | Functional mode |
 | --- | --- | --- |
-| How | **Presentation mode** on the sign-in screen, or **Guided flow** ("Judges click here!") for a step-by-step tutorial | Sign in with a mobile number |
+| How | **/explore**, **/present** or **/guide** (above); also the buttons on the sign-in screen | Sign in with a mobile number at **/login** |
 | Sign-in | None | Any Sri Lankan (077 123 4567) or Malaysian (012-345 6789) number, code **123456** |
-| Looks like | The phone, fixed in the middle of the window, with a side panel that scrolls (below the phone on a phone): **Exit presentation mode** as a back link at the top, the title, a tab per product (**5G Mobile**, **Air Fibre**, **Dialog Pay**, which is empty for now) with the steps to try (the tab follows the mini program that's open), Reset demo, Preview states (incl. **View as** for Air Fibre) | Just the phone, full screen on a phone. **Menu** in the bottom bar for feedback, name and phone, presentation mode and sign-out |
-| Guided flow | `POST /demo` with next `/?guide=1`: a fresh demo household, the browser's demo data cleared, then a pillar chooser (5G Mobile, Air Fibre, Dialog Pay). Just the app, full screen like functional mode (no side panel or phone frame). **Exit guided flow** shrinks the card into the Menu tab to explore freely; **Menu → Guided flow** brings it back. Each tutorial dims the screen except the one thing to tap and holds other taps back; info steps have Next. Works on a phone (the card sits above or below the highlight) and beside the phone on a laptop. Search "GUIDED FLOW" in `public/mydialog/index.html` | Not offered |
+| Looks like | The phone, fixed in the middle of the window, with a side panel that scrolls (below the phone on a phone): **Switch to** Guided flow / Free exploration at the top, the title, a tab per product (**5G Mobile**, **Air Fibre**, **Dialog Pay**, which is empty for now) with the steps to try (the tab follows the mini program that's open), Reset demo, Preview states (incl. **View as** for Air Fibre) | Just the phone, full screen on a phone. **Menu** in the bottom bar for feedback, name and phone, presentation mode and sign-out |
+| Guided flow | **/guide** (or `POST /demo` with next `/?guide=1`): a fresh demo household, the browser's demo data cleared, then a pillar chooser (5G Mobile, Air Fibre, Dialog Pay). Just the app, full screen like functional mode (no side panel or phone frame). **Exit guided flow** shrinks the card into the Menu tab to explore freely; **Menu → Guided flow** brings it back. Each tutorial dims the screen except the one thing to tap and holds other taps back; info steps have Next. Works on a phone (the card sits above or below the highlight) and beside the phone on a laptop. Search "GUIDED FLOW" in `public/mydialog/index.html` | Not offered |
 | Data | Sample data: 5G Boosters and Games in the browser, the Air Fibre family-of-five household in a cookie | Your Supabase project |
 
 Demo mode is also forced when Supabase isn't configured, or with `NEXT_PUBLIC_DEMO_MODE=true` (e.g. a demo-only deployment).
@@ -113,7 +123,7 @@ A working prototype of the *AirFiber SpotFinder* PRD: find the best place for th
 |---|---|---|
 | **Upgrade** (`upgrade`): Dialog 4G Home Broadband customers moving to 5G | The **Upgrade to 5G Air Fibre** banner on the MyDialog home | Intro with today's 4G service and 5G at their address → confirm the home (address from the account) and floor → scan → best spots → **Request my upgrade** (same account and number, router delivered, 4G router collected) → when it arrives, plug in and check |
 | **New** (`new`): new to Dialog | The coverage check (`/check`), or the first screen | Pin the home and floor, with 5G at that address → scan → best spots → **Order Air Fibre** → when it arrives, plug in and check |
-| **Slow speeds** (`fix`): Air Fibre customers | The Air Fibre home card **Slow speeds? Find the best spot for your router** | Their router's signal now (demo: Marginal, on the floor behind a wall) and floor → scan → best spots → **I've moved it to #1** → signal after the move |
+| **Slow speeds** (`fix`): Air Fibre customers | The Air Fibre home card **Slow speeds? Find the best spot for your router** | Their router's signal now (demo: Marginal, on the floor behind a wall) and floor, plus **5G towers near you**: it asks for location (in the app first, then the browser's prompt; straight away if already allowed) and shows a map with you as a blue dot and the demo towers around you, the best one marked and joined by a dashed line. Without location it shows the registered address → scan → best spots → **I've moved it to #1** → signal after the move |
 
 `/spot` with no flow asks "Do you have Dialog 4G Home Broadband today?" and branches to Upgrade or New. The demo account address and router room are constants at the top of `src/app/spot/spot-finder.tsx`; nothing is ordered.
 
@@ -152,6 +162,7 @@ Put the official Dialog logo at `public/brand/dialog-logo.svg` (or `.png`) and t
 src/
   app/                 Routes: / (MyDialog home, static, see below), /airfibre (Air Fibre home), /build (Pool), /allocate, /household,
                        /spot, /check, /login, /welcome, /demo (GET: open in demo mode, used by MyDialog's Menu; POST: the sign-in page's Presentation mode, a fresh demo household), /demo/reset, /demo/viewer, /demo/exit,
+                       /explore, /present, /guide (the shareable links to MyDialog's three views),
                        /admin (trial runner, admins only), /privacy, /signout
   components/          UI pieces (pool ring, headers, embed bridge to MyDialog)
   lib/
@@ -160,7 +171,7 @@ src/
     demo-data.ts       Demo household, price tiers, packages
     supabase/          Browser + server Supabase clients
   app/api/mydialog/    MyDialog data for signed-in testers (state + one POST per action)
-  proxy.ts             Refreshes the Supabase session; sends signed-out people to /login
+  proxy.ts             Refreshes the Supabase session; signed-out people land in demo mode (/demo?to=<page>)
 public/mydialog/       MyDialog home, 5G Boosters and Games (static HTML/JS, see docs/mydialog.md)
 docs/                  mydialog.md, puzzle-star-points-economics.md
 supabase/

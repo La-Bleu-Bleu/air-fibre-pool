@@ -1046,22 +1046,27 @@ h2{font-weight:600;letter-spacing:0}
 
 /* ===== Two modes: presentation (demo) shows the side panel beside the phone; signed in it's just the phone ===== */
 html.booting .side{visibility:hidden}
-html.real .side,html.guided .side{display:none!important}
+html.real .side,html.solo .side{display:none!important}
 /* presentation on a wide screen: the side notes scroll, the phone stays centred in the window */
 .pwrap{display:contents}
 @media (min-width:861px){
-  html:not(.real):not(.booting):not(.guided) .stage{align-items:flex-start;padding-top:0;padding-bottom:0}
-  html:not(.real):not(.booting):not(.guided) .side{margin:auto 0;padding:40px 0}
-  html:not(.real):not(.booting):not(.guided) .pwrap{display:flex;align-items:center;position:sticky;top:0;height:100vh;height:100dvh;flex:none}
+  html:not(.real):not(.booting):not(.solo) .stage{align-items:flex-start;padding-top:0;padding-bottom:0}
+  html:not(.real):not(.booting):not(.solo) .side{margin:auto 0;padding:40px 0}
+  html:not(.real):not(.booting):not(.solo) .pwrap{display:flex;align-items:center;position:sticky;top:0;height:100vh;height:100dvh;flex:none}
 }
 /* signed in there's no mock status bar: give the home's header room to breathe */
-html.real .h-top,html.guided .h-top{padding-top:20px;padding-bottom:16px}
+html.real .h-top,html.solo .h-top{padding-top:20px;padding-bottom:16px}
 /* the same room above every inner page's bar (5G Boosters, Games, Air Fibre, DIA): its chips line up with the home's */
-html.real .mp-bar,html.guided .mp-bar{height:67px;padding-top:15px}
+html.real .mp-bar,html.solo .mp-bar{height:67px;padding-top:15px}
 .pitch[hidden]{display:none}
 /* presentation panel: back link, title, a tab per product */
 .pback{display:inline-flex;align-items:center;gap:4px;margin-left:-4px;padding:6px 8px 6px 4px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--plum)}
 .pback:hover{background:var(--accent-soft)}
+/* presentation panel: switch to the other two views */
+.pviews{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pviews span{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.pviews button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600;color:var(--plum)}
+.pviews button:hover{background:var(--accent-soft);border-color:transparent}
 .side .ptitle{font-size:40px;line-height:1.05;margin:14px 0 0;letter-spacing:-.02em}
 .ptabs{display:flex;gap:4px;margin-top:22px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
 .ptabs button{flex:1;padding:9px 6px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -1072,11 +1077,11 @@ html.real .mp-bar,html.guided .mp-bar{height:67px;padding-top:15px}
 .pitch .steps.info .step.done .n{background:var(--good);color:#fff}
 /* signed in (and while loading): no phone frame, the app fills the screen like a real app: full height,
    phone-width column on a laptop. The phone's own status bar replaces the mock one. */
-html.real body,html.booting body,html.guided body{background:var(--screen)}
-html.real .stage,html.booting .stage,html.guided .stage{padding:0;gap:0;min-height:100dvh;align-items:stretch}
-html.real .phone,html.booting .phone,html.guided .phone{width:100%;max-width:440px;height:100dvh;border-radius:0;padding:0;background:var(--screen);box-shadow:0 0 0 1px var(--line)}
-html.real .screen,html.booting .screen,html.guided .screen{border-radius:0}
-html.real .status,html.guided .status{display:none}
+html.real body,html.booting body,html.solo body{background:var(--screen)}
+html.real .stage,html.booting .stage,html.solo .stage{padding:0;gap:0;min-height:100dvh;align-items:stretch}
+html.real .phone,html.booting .phone,html.solo .phone{width:100%;max-width:440px;height:100dvh;border-radius:0;padding:0;background:var(--screen);box-shadow:0 0 0 1px var(--line)}
+html.real .screen,html.booting .screen,html.solo .screen{border-radius:0}
+html.real .status,html.solo .status{display:none}
 
 /* ===== Harmony pass: one palette and rhythm for MyDialog, 5G Boosters and Air Fibre =====
    plum #6d1b5f brand · crimson #e1195b actions · orange #f37021 warmth · gold #ffc93c highlights
@@ -1410,8 +1415,9 @@ html.real .status,html.guided .status{display:none}
 <body>
 <div class="stage">
   <aside class="side">
-    <form class="exitf" method="post" action="/demo/exit"><button class="pback" title="Leave presentation mode">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Exit presentation mode</button></form>
+    <nav class="pviews" aria-label="Switch view"><span>Switch to</span>
+      <button type="button" data-view="guide"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Guided flow</button>
+      <button type="button" data-view="explore"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Free exploration</button></nav>
     <h1 class="ptitle">Concept prototype</h1>
     <div class="ptabs" role="tablist" aria-label="What to try">
       <button role="tab" data-pt="boosters" aria-selected="true" class="on">5G Mobile</button><button role="tab" data-pt="airfibre" aria-selected="false">Air Fibre</button><button role="tab" data-pt="pay" aria-selected="false">Dialog Pay</button>
@@ -1705,7 +1711,14 @@ html.real .status,html.guided .status{display:none}
 (() => {
   // the guided flow starts clean: ?guide=1 clears this browser's demo data, then reloads as ?guide=2 to begin
   if(new URLSearchParams(location.search).get('guide')==='1'){try{Object.keys(localStorage).filter(k=>k.startsWith('dp:')&&k!=='dp:lang').forEach(k=>localStorage.removeItem(k))}catch(_){}location.replace('/?guide=2');return}
-  if(new URLSearchParams(location.search).get('guide')==='2')document.documentElement.classList.add('guided');
+  // Three views, each a shareable link (/explore, /present, /guide: see src/lib/views.ts), picked by ?view=
+  // (?guide=2 for the guided flow). Without one: the last view used in this browser, else what suits the screen.
+  // explore and guide fill the screen like a real app (html.solo); present puts the phone beside the notes.
+  const VIEWS=['explore','present'],QV=new URLSearchParams(location.search);
+  let VIEW=QV.get('guide')==='2'?'guide':QV.get('view');
+  if(VIEW!=='guide'&&!VIEWS.includes(VIEW)){try{VIEW=localStorage.getItem('afp:view')}catch(_){}if(!VIEWS.includes(VIEW))VIEW=innerWidth<=860?'explore':'present'}
+  try{localStorage.setItem('afp:view',VIEW==='guide'?'explore':VIEW)}catch(_){}
+  document.documentElement.classList.toggle('solo',VIEW!=='present');
   const $ = s => document.querySelector(s);
   const fmt = n => n.toLocaleString('en-US');
   let REAL=null; // signed in: the server's data (see "Signed-in testers" at the end); null in demo mode
@@ -2418,11 +2431,25 @@ html.real .status,html.guided .status{display:none}
   $('#micBtn').onclick=()=>{const f=$('#diaForm');if(f.classList.contains('listening'))return;f.classList.add('listening');tone(880,0,.12,.05);setTimeout(()=>{f.classList.remove('listening');handle('අම්මාට 20GB දෙන්න',true)},1900)};
 
   // ---- fit to screen
-  function fit(){const ph=$('.phone'),c=document.documentElement.classList;if(innerWidth<=430||c.contains('real')||c.contains('booting')||c.contains('guided')){ph.style.zoom='';return}
+  function fit(){const ph=$('.phone'),c=document.documentElement.classList;if(innerWidth<=430||c.contains('real')||c.contains('booting')||c.contains('solo')){ph.style.zoom='';return}
     let s=Math.min((innerHeight-40)/800,1);
     if(innerWidth<=860)s=Math.min(s,(innerWidth-32)/390);
     ph.style.zoom=Math.max(.5,s).toFixed(3)}
   addEventListener('resize',fit);fit();
+  // switch view in place (the shareable links land on the same page): the URL follows, so a reload or a copied
+  // link keeps it, and this browser remembers it for next time
+  function setView(v){
+    VIEW=v;try{localStorage.setItem('afp:view',v)}catch(_){}
+    history.replaceState(null,'',location.pathname+'?view='+v);
+    document.documentElement.classList.toggle('solo',v!=='present');fit();
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+    scrollTo(0,0);
+  }
+  function openView(v){
+    if(v==='guide'){if(VIEW==='present')setView('explore');setTimeout(guideOpen,320);return}
+    if(v!==VIEW){setView(v);toast(v==='present'?'Presentation view · switch back from the panel':'Free exploration · other views are in Menu')}
+  }
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>openView(b.dataset.view));
   document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
     if(k==='m'){S.muted=!S.muted;toast(S.muted?'🔇 Sound off':'🔊 Sound on')}});
 
@@ -2955,7 +2982,7 @@ html.real .status,html.guided .status{display:none}
   // Air Fibre pages opened on their own come here as ?open=airfibre&path=/household (see the Next.js layout)
   const OPATH=new URLSearchParams(location.search).get('path');
   if(OPEN==='airfibre'||OPEN==='spot')openAF(OPEN,true,OPATH&&/^\/(?![\/\\])/.test(OPATH)?OPATH:null);
-  if(OPEN)history.replaceState(null,'',location.pathname);
+  if(OPEN)history.replaceState(null,'',location.pathname+(VIEW==='guide'?'?guide=2':'?view='+VIEW));
 
   // Back: one page at a time, then out to MyDialog home
   $('#mpBack').onclick=()=>{if(S.app==='dia'&&S.diaFrom){diaBack();return}if(AF_APPS[S.app]){afBack();return}if(S.stack.length>1){S.stack.pop();go(S.stack[S.stack.length-1],'pop')}else closeMini()};
@@ -3191,6 +3218,7 @@ html.real .status,html.guided .status{display:none}
     admin:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z"/>',
     privacy:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
     reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/>',
+    phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
     guide:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     out:'<path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/>'};
   const mnIco=k=>`<span class="mn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MN_ICO[k]}</svg></span>`;
@@ -3202,9 +3230,10 @@ html.real .status,html.guided .status{display:none}
 
   function openMenu(){
     if(!document.documentElement.classList.contains('real')){
-      sheet(`<div class="mn-me"><span class="mn-av">▶</span><div><b>Presentation mode</b><small>Sample data in this browser · nothing is saved</small></div></div>
-        <div class="mn-list">${mnRow('guide','guide','Guided flow','A step-by-step walkthrough of each pillar')}${mnRow('reset','reset','Reset demo','Start the story again from the beginning')}${MN_PRIV}</div>
-        ${mnPost('/demo/exit','out','Exit presentation mode','Sign in to try it with your own number')}`,[['Close',null,'ghost']]);
+      const pres=VIEW==='present';
+      sheet(`<div class="mn-me"><span class="mn-av">▶</span><div><b>${pres?'Presentation view':'Free exploration'}</b><small>Sample data in this browser · nothing is saved</small></div></div>
+        <div class="mn-list">${mnRow('guide','guide','Guided flow','A step-by-step walkthrough of each pillar')}${pres?mnRow('explore','phone','Free exploration','Just the app, full screen'):mnRow('present','present','Presentation view','The phone beside the presenter’s notes · best on a laptop')}${mnRow('reset','reset','Reset demo','Start the story again from the beginning')}${MN_PRIV}</div>
+        ${mnPost('/demo/exit','out','Sign in with your number','Leave the demo and try it with your own line')}`,[['Close',null,'ghost']]);
       return;
     }
     const p=REAL&&REAL.st&&REAL.st.profile;
@@ -3225,7 +3254,8 @@ html.real .status,html.guided .status{display:none}
     if(k==='feedback')openFeedback();
     else if(k==='profile')openProfile();
     else if(k==='reset'){closeSheet();$('#resetBtn').click()}
-    else if(k==='guide'){closeSheet();setTimeout(guideOpen,320)}});
+    else if(k==='guide'){closeSheet();openView('guide')}
+    else if(k==='present'||k==='explore'){closeSheet();setTimeout(()=>openView(k),250)}});
 
   function openFeedback(){
     sheet(`<h3>Send feedback</h3>
@@ -3310,7 +3340,8 @@ html.real .status,html.guided .status{display:none}
         {t:()=>{const m=$('#chat .msg.dia:last-child');return m&&!m.querySelector('.typing')?m:null},info:true,delay:900,title:'DIA answers',text:'It reads the pool and answers, and can offer to give Malli more data in one tap.',
           onNext(){closeMini();setTimeout(()=>openAF('airfibre'),380)}},
         {f:'a[href^="/spot"]',delay:1200,title:'Slow speeds?',text:'When speeds disappoint, SpotFinder finds the best place for the router. Tap it.'},
-        {none:true,info:true,delay:1400,title:'SpotFinder',text:'It reads the router’s signal where it is now, then you scan rooms with the camera and it ranks the best spots. Try it after the guide.'}]},
+        {f:'[data-guide="towers-ask"],[data-guide="towers-map"]',info:true,delay:1400,title:'Towers near you',text:'Allow location and a map shows where you are and the 5G towers around you, including which one serves your home best.'},
+        {none:true,info:true,title:'SpotFinder',text:'It reads the router’s signal where it is now, then you scan rooms with the camera and it ranks the best spots. Try it after the guide.'}]},
     pay:{name:'Dialog Pay',ic:'Pay',sub:'Unlock Buy Now Pay Later, pay in 3, grow the limit',end:'You unlocked a Rs 25,000 limit, agreed once, paid in 3 at 0% with Face ID, and grew the limit to Rs 40,000.',
       start(){Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,PAY0);paySave();payTile();renderPay();document.querySelectorAll('#payPitch .step').forEach(x=>x.classList.remove('done'))},
       steps:[
@@ -3457,6 +3488,7 @@ html.real .status,html.guided .status{display:none}
     gd.on=false;gd.step=null;gHole.hidden=true;gCap.hidden=true;gAr.hidden=true;
     const done=()=>{gEl.hidden=true;gBs.forEach(b=>{b.style.transition='';b.style.opacity=''});gTip.style.opacity='';
       if(btn){btn.classList.remove('gd-ping');void btn.offsetWidth;btn.classList.add('gd-ping');setTimeout(()=>btn.classList.remove('gd-ping'),1600)}
+      if(VIEW!=='explore')setView('explore');
       toast('Explore freely · the guided flow is in Menu')};
     gBs.forEach(b=>{b.style.transition='opacity .5s ease .1s';b.style.opacity='0'});
     if(!btn||!gTip.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}

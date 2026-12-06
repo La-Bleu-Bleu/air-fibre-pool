@@ -1,8 +1,7 @@
-import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { resetDemoStore } from "@/lib/demo-store";
-import { DEMO_COOKIE } from "@/lib/mode";
 import { safeNext } from "@/lib/safe-path";
+import { setDemoCookie } from "@/lib/views";
 
 /**
  * How the MyDialog host opens this app inside it: /demo?to=/spot switches on demo mode
@@ -29,8 +28,4 @@ export async function POST(request: NextRequest) {
 function target(to: FormDataEntryValue | string | null | undefined) {
   const safe = safeNext(to);
   return safe && !safe.startsWith("/demo") ? safe : "/";
-}
-
-async function setDemoCookie() {
-  (await cookies()).set(DEMO_COOKIE, "1", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7 });
 }

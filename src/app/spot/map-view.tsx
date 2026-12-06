@@ -26,6 +26,14 @@ const homeIcon = L.divIcon({
   iconAnchor: [17, 34],
 });
 
+// "You are here": the phone's own location, a blue dot with a soft halo (like a maps app)
+const meIcon = L.divIcon({
+  className: "",
+  html: `<div style="width:44px;height:44px;border-radius:50%;background:rgb(37 99 235/.18);display:grid;place-items:center"><div style="width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.3)"></div></div>`,
+  iconSize: [44, 44],
+  iconAnchor: [22, 22],
+});
+
 const towerIcon = (best: boolean) =>
   L.divIcon({
     className: "",
@@ -53,11 +61,14 @@ export default function MapView({
   onHomeChange,
   towers = [],
   height = 300,
+  me = false,
 }: {
   home: LatLng;
   onHomeChange?: (p: LatLng) => void;
   towers?: MapTower[];
   height?: number;
+  /** Show the pin as "you are here" (the phone's location) rather than a home. */
+  me?: boolean;
 }) {
   const best = towers.find((t) => t.best);
   return (
@@ -66,7 +77,7 @@ export default function MapView({
         <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
         <Marker
           position={[home.lat, home.lng]}
-          icon={homeIcon}
+          icon={me ? meIcon : homeIcon}
           draggable={Boolean(onHomeChange)}
           eventHandlers={{
             dragend: (e) => {
@@ -74,7 +85,13 @@ export default function MapView({
               onHomeChange?.({ lat: p.lat, lng: p.lng });
             },
           }}
-        />
+        >
+          {me && (
+            <Tooltip direction="bottom" offset={[0, 18]} permanent>
+              You
+            </Tooltip>
+          )}
+        </Marker>
         {towers.map((t) => (
           <Marker key={t.id} position={[t.position.lat, t.position.lng]} icon={towerIcon(Boolean(t.best))}>
             <Tooltip direction="top" offset={[0, -12]} permanent={Boolean(t.best || t.nearest)}>

@@ -797,7 +797,7 @@ h2{font-weight:600;letter-spacing:0}
 .promo-h{display:block!important}
 /* Rewards in the 5G Boosters bar, next to Star Points */
 .mp-rw{position:relative;width:38px;height:38px;display:grid;place-items:center;color:var(--plum);flex:none}
-.mp-rw-n{position:absolute;top:1px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--crimson);color:#fff;font:700 10px/17px inherit;font-style:normal;text-align:center;border:2px solid #fff}
+.mp-rw-n{position:absolute;top:1px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--crimson);color:#fff;box-sizing:border-box;font-size:10px;font-weight:700;line-height:13px;font-style:normal;text-align:center;border:2px solid #fff}
 .mp-rw-n[hidden]{display:none}
 #mini:not([data-app=boosters]) .mp-rw{display:none}
 /* one booster: a line under the banner instead of app icons; the upsell's two options */
@@ -991,6 +991,9 @@ h2{font-weight:600;letter-spacing:0}
 .gift-ask{flex-wrap:wrap;row-gap:12px;margin-top:14px}
 /* ================= 4G phones, notifications, free-booster prompts ================= */
 .inv-go.locked{background:#d9d3dc!important;color:#6f6577!important}
+#shopList.no5g .sc-cta{background:#d9d3dc!important;color:#6f6577}
+#shopList.no5g .sc-cta::before{content:'🔒 '}
+#shopList.no5g .no5g-note{margin:0 0 14px!important}
 .no5g-note{display:flex;gap:10px;align-items:flex-start;margin-top:10px!important;padding:10px 12px;border-radius:14px;background:#fff6e8;box-shadow:inset 0 0 0 1px #f8d9a8;font-size:12.5px;color:var(--muted);line-height:1.4}
 .no5g-note[hidden]{display:none}
 .no5g-note b{display:block;color:var(--ink);font-size:13px}
@@ -1306,8 +1309,8 @@ html.real .status{display:none}
 .pay-tl .st.now span{color:var(--ink);font-weight:600}
 .pay-merch .ic{background:var(--gold-soft)}
 .pay-push span{font-weight:600}
-.pitch .steps.pay .step{cursor:pointer}
-.pitch .steps.pay .step:hover{border-color:var(--crimson)}
+.pitch .steps.tap .step{cursor:pointer}
+.pitch .steps.tap .step:hover{border-color:var(--crimson)}
 /* ================= STAR POINTS: redeem catalogue ================= */
 .rd-card{margin-top:4px}
 .rd-card .wl-split b{font-size:20px}
@@ -1364,25 +1367,25 @@ html.real .status{display:none}
       <button role="tab" data-pt="boosters" aria-selected="true" class="on">5G Mobile</button><button role="tab" data-pt="airfibre" aria-selected="false">Air Fibre</button><button role="tab" data-pt="pay" aria-selected="false">Dialog Pay</button>
     </div>
     <div class="pitch" data-pitch="boosters" role="tabpanel">
-    <div class="steps">
-      <div class="step" id="s-claim"><div class="n">1</div><div><b>Claim</b><span>Collect a free booster in Rewards</span></div></div>
-      <div class="step" id="s-boost"><div class="n">2</div><div><b>Boost</b><span>Activate a booster and jump to 5G</span></div></div>
-      <div class="step" id="s-buy"><div class="n">3</div><div><b>Buy</b><span>Buy a booster deal and earn Star Points</span></div></div>
-      <div class="step" id="s-share"><div class="n">4</div><div><b>Gift</b><span>Send a booster to Amma</span></div></div>
+    <div class="steps tap" id="bzPitch">
+      <div class="step" id="s-claim" data-bstep="1"><div class="n">1</div><div><b>Claim</b><span>Collect a free booster in Rewards</span></div></div>
+      <div class="step" id="s-boost" data-bstep="2"><div class="n">2</div><div><b>Boost</b><span>Activate a booster and jump to 5G</span></div></div>
+      <div class="step" id="s-buy" data-bstep="3"><div class="n">3</div><div><b>Buy</b><span>Buy a booster deal and earn Star Points</span></div></div>
+      <div class="step" id="s-share" data-bstep="4"><div class="n">4</div><div><b>Gift</b><span>Send a booster to Amma</span></div></div>
     </div>
     </div>
     <div class="pitch" data-pitch="airfibre" role="tabpanel" hidden>
-    <div class="steps info">
-      <div class="step"><div class="n">1</div><div><b>Open</b><span>Tap Air Fibre on the MyDialog home to see the home’s data pool</span></div></div>
-      <div class="step"><div class="n">2</div><div><b>Allocate</b><span>Share the pool between Home, Amma, Malli and the others</span></div></div>
-      <div class="step"><div class="n">3</div><div><b>Ask</b><span>Switch to Malli under Preview states and ask for more data</span></div></div>
-      <div class="step"><div class="n">4</div><div><b>Approve</b><span>Back as Nadeesha, approve the request in Household</span></div></div>
-      <div class="step"><div class="n">5</div><div><b>Ask DIA</b><span>Tap the round button: “Who’s running low on data?”</span></div></div>
-      <div class="step"><div class="n">6</div><div><b>Place</b><span>Find the best spot for the router with SpotFinder</span></div></div>
+    <div class="steps info tap" id="afPitch">
+      <div class="step" data-astep="1"><div class="n">1</div><div><b>Open</b><span>Tap Air Fibre on the MyDialog home to see the home’s data pool</span></div></div>
+      <div class="step" data-astep="2"><div class="n">2</div><div><b>Allocate</b><span>Share the pool between Home, Amma, Malli and the others</span></div></div>
+      <div class="step" data-astep="3"><div class="n">3</div><div><b>Ask</b><span>As Malli, ask Nadeesha for more data</span></div></div>
+      <div class="step" data-astep="4"><div class="n">4</div><div><b>Approve</b><span>Back as Nadeesha, approve the request in Household</span></div></div>
+      <div class="step" data-astep="5"><div class="n">5</div><div><b>Ask DIA</b><span>“Who’s running low on data?”</span></div></div>
+      <div class="step" data-astep="6"><div class="n">6</div><div><b>Place</b><span>Find the best spot for the router with SpotFinder</span></div></div>
     </div>
     </div>
     <div class="pitch" data-pitch="pay" role="tabpanel" hidden>
-    <div class="steps pay" id="payPitch">
+    <div class="steps pay tap" id="payPitch">
       <div class="step" data-pstep="1"><div class="n">1</div><div><b>Proactive credit hook</b><span>Rs. 25,000 limit unlocked</span></div></div>
       <div class="step" data-pstep="2"><div class="n">2</div><div><b>One-tap master consent</b><span>Agree once</span></div></div>
       <div class="step" data-pstep="3"><div class="n">3</div><div><b>1-tap Quick Scan</b><span>Scan the shop’s QR</span></div></div>
@@ -1405,7 +1408,7 @@ html.real .status{display:none}
   </aside>
 
   <div class="pwrap"><div class="phone"><div class="screen">
-    <div class="status"><span>9:41</span><span class="net"><span class="badge" id="netBadge">4G</span>▮▮▮▯ 82%</span></div>
+    <div class="status"><span>9:41</span><span class="net"><span class="badge" id="netBadge">5G</span>▮▮▮▯ 82%</span></div>
     <div class="toast" id="toast"></div>
     <button class="pay-push" id="bstPush" aria-label="Extend your 5G Booster"><span class="ic">⚡</span><span><small>5G BOOSTERS · NOW</small><span id="bstPushTxt"></span></span></button>
     <button class="pay-push" id="payPush" aria-label="Open Dialog Pay offer"><span class="ic">Pay</span><span><small>MYDIALOG · NOW</small><span><b>Rs. 25,000</b> Buy Now Pay Later unlocked</span></span></button>
@@ -1479,7 +1482,7 @@ html.real .status{display:none}
         <!-- home: booster status + activate → shortcuts → booster deals -->
 
         <button class="claim-bnr" id="claimBnr" data-go="rewards" hidden></button>
-        <div class="no5g-note" id="no5gNote" hidden><span>📵</span><span><b>Your phone is 4G only</b>You can still claim, buy and gift boosters. They switch on with a 5G phone.</span></div>
+        <div class="no5g-note" id="no5gNote" hidden><span>📵</span><span><b>Your phone is 4G only</b>You can still claim and gift boosters. Buying and switching on need a 5G phone.</span></div>
 
         <!-- booster status, full width, with Activate (into My Boosters; its tabs pick the type) and Buy boosters inside -->
         <div class="bz">
@@ -1837,13 +1840,13 @@ html.real .status{display:none}
   const expTxt=ms=>{const d=Math.floor(ms/DAY);return d>=1?`${d} day${d>1?'s':''}`:`${Math.max(1,Math.floor(ms/HR))} hr`};
   const appDots=t=>BT[t].apps.map(a=>`<i title="${a[0]}" style="background:${a[1]}">${a[2]}</i>`).join('');
   const banner=t=>`<div class="bnr" style="${tc(t)}"><div class="bnr-t"><span>5G</span><em>${BT[t].word}</em><span>BOOST</span></div><div class="bnr-s">Full 5G speed on every app</div></div>`;
-  const tile=(t,tier)=>`<div class="inv-tile" style="${tc(t)}"><b>${TIERS[tier].label}</b><small>uncapped</small></div>`;
+  const tile=(t,tier)=>`<div class="inv-tile" style="${tc(t)}"><b>${TIERS[tier].label}</b></div>`;
   const count=t=>S.inv.filter(i=>!t||i.type===t).length;
   // identical boosters (same type, size, source, expiry) stack as ×N, soonest expiry first
   function groups(t){const g={};S.inv.filter(i=>!t||i.type===t).forEach(i=>{const k=[i.type,i.tier,i.src,i.note||'',Math.round(i.exp/HR)].join('|');(g[k]=g[k]||{...i,ids:[]}).ids.push(i.id)});return Object.values(g).sort((a,b)=>a.exp-b.exp)}
   const soonest=()=>S.inv.slice().sort((a,b)=>a.exp-b.exp)[0];
 
-  function setNet(five){S.five=five;$('#netBadge').textContent=five?'5G ⚡':'4G';$('#netBadge').classList.toggle('on',five)}
+  function setNet(five){S.five=five;$('#netBadge').textContent=five?'5G ⚡':S.has5G?'5G':'4G';$('#netBadge').classList.toggle('on',five)}
 
   // ---- home: status card with its buttons. One booster runs at a time; activating another adds its time.
   const running=()=>Object.keys(BT).filter(k=>S.act[k]);
@@ -1851,7 +1854,7 @@ html.real .status{display:none}
     const el=$('#bind'),on=running();
     if(!on.length){
       el.className='bind none';el.style.cssText='';delete el.dataset.lane;
-      el.innerHTML=S.has5G?`<div class="bi-lbl">No booster active</div><div class="bi-4g">4G<small>standard</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">Busy cells may buffer</div>`:`<div class="bi-lbl">4G phone</div><div class="bi-4g">4G<small>only</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">5G boosters need a 5G phone</div>`;
+      el.innerHTML=S.has5G?`<div class="bi-lbl">No booster active</div><div class="bi-4g">5G<small>standard</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">Busy cells may buffer</div>`:`<div class="bi-lbl">4G phone</div><div class="bi-4g">4G<small>only</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">5G boosters need a 5G phone</div>`;
       renderActs();return;
     }
     const k=on[0],b=BT[k];
@@ -1909,7 +1912,7 @@ html.real .status{display:none}
     const t='boost',b=BT[t],a=S.act[t];
     $('#v-boost').style.cssText=tc(t);
     const stat=a?`<div class="bh-stat on"><b data-k="time" data-t="${t}"></b><span>left</span><div class="bi-bar"><i data-k="bar" data-t="${t}"></i></div></div>`
-      :S.has5G?`<div class="bh-stat">⚪&nbsp;Not active. You're on standard 4G.</div>`:`<div class="bh-stat">📵&nbsp;Your phone is 4G only. Boosters stay in your inventory and switch on with a 5G phone.</div>`;
+      :S.has5G?`<div class="bh-stat">⚪&nbsp;Not active. You're on standard 5G.</div>`:`<div class="bh-stat">📵&nbsp;Your phone is 4G only. Boosters stay in your inventory and switch on with a 5G phone.</div>`;
     $('#bhero').innerHTML=banner(t)+`<div class="bh-b"><div class="bh-apps"><b>${b.name}</b> · full 5G speed on every app, with no data cap, for the time on the booster.${a?' Activating another adds its time.':''}</div>${stat}</div>`;
     const gs=groups();
     $('#invCount').textContent=`${count()} booster${count()===1?'':'s'}`;
@@ -1924,7 +1927,8 @@ html.real .status{display:none}
   // ---- Buy Boosters: every size side by side, then bulk packs
   function renderShop(){
     const r=redeemable(),c=TIERS.m30.coin,k='boost',b=BT[k];
-    $('#shopList').innerHTML=`<div class="shop-sec" id="shop-${k}" style="${tc(k)}">
+    $('#shopList').classList.toggle('no5g',!S.has5G);
+    $('#shopList').innerHTML=(S.has5G?'':`<div class="no5g-note"><span>📵</span><span><b>Your phone is 4G only</b>Boosters need a 5G phone, so buying is off for now.</span></div>`)+`<div class="shop-sec" id="shop-${k}" style="${tc(k)}">
       <div class="shop-h"><span class="run-ic">${b.ic}</span><div><b>${b.name}</b><small>${b.tag}, no data cap</small></div></div>
       <div class="shop-row">${['h3','h6','h12'].map(tier=>{const T=TIERS[tier],pts=spForLkr(T.price);return `<button class="sc${tier==='h6'?' hot':''}" data-sbuy="${tier}">${T.tag?`<span class="sc-tag">${T.tag}</span>`:''}<b class="sc-h">${T.label}</b><span class="sc-d">Uncapped 5G</span><span class="sc-p">Rs ${T.price}</span><span class="sc-x">${T.save||'&nbsp;'}</span><span class="sc-v">Valid 30 days</span><span class="sc-e"><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</span><span class="sc-cta">Buy</span></button>`}).join('')}
         <button class="sc pts" data-sbuy="m30"><span class="sc-tag">Star Points</span><b class="sc-h">30 min</b><span class="sc-d">Uncapped 5G</span><span class="sc-p"><span class="coin"></span>${c}</span><span class="sc-x">${fmt(r)} you can use</span><span class="sc-v">Valid 7 days</span><span class="sc-e">&nbsp;</span><span class="sc-cta">Use Star Points</span></button></div></div>
@@ -1983,9 +1987,17 @@ html.real .status{display:none}
     setNet(true);done('boost');renderAll();
   }
   // 4G-only phone: boosters can be claimed, bought and gifted, but not switched on
+  const N5ART=`<div class="n5"><span class="n5-ph">📱<b>4G</b></span><span class="n5-ar">→</span><span class="n5-ph on">📱<b>5G</b></span></div>`;
+  // buying on a 4G-only phone: blocked with the same message as activating (claiming and gifting still work)
+  function needBuy5G(){
+    if(S.has5G)return false;
+    sheet(`${N5ART}<h3>Boosters need a 5G phone</h3><p class="sub" style="margin-top:4px">Your phone connects to 4G only, so a booster can't switch on. Buy boosters once you're on a 5G phone. You can still claim free ones and gift the ones you have.</p>`,
+      [['See 5G phones',()=>toast('5G phones · not part of this demo')],['Got it',null,'ghost']],'boost');
+    return true;
+  }
   function need5G(i){
     const b=BT[i.type],T=TIERS[i.tier];
-    sheet(`<div class="n5"><span class="n5-ph">📱<b>4G</b></span><span class="n5-ar">→</span><span class="n5-ph on">📱<b>5G</b></span></div>
+    sheet(`${N5ART}
       <h3>This booster needs a 5G phone</h3><p class="sub" style="margin-top:4px">Your phone connects to 4G only, so your ${b.name} (${T.label}) can't switch on. It stays in My Boosters until it expires (${expTxt(i.exp-Date.now())}). Use it on a 5G phone, or gift it to someone who has one.</p>`,
       [['Gift it instead',()=>{go('community');setCt('gift')}],['See 5G phones',()=>toast('5G phones · not part of this demo')],['Got it',null,'ghost']],i.type);
   }
@@ -1993,12 +2005,13 @@ html.real .status{display:none}
 
   // ---- buy
   function buy(tier){
+    if(needBuy5G())return;
     const t=S.bt,b=BT[t],T=TIERS[tier],coin=!T.price;
     const rows=coin
       ?`<div><span>Price</span><b>${T.coin} Star Points (${spRs(T.coin)})</b></div><div><span>Your balance</span><b>${redeemable()>=T.coin?`${fmt(S.bal)} → ${fmt(S.bal-T.coin)}`:`${fmt(S.bal)} · need ${T.coin-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
       :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
-    sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">Full 5G speed on every app for ${T.label}, with no data cap.</p>${S.has5G?'':'<p class=\"n5-warn\">📵 Needs a 5G phone to switch on. Your phone is 4G only.</p>'}<div class="sh-rows">${rows}</div>`,
-      [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat(S.has5G?[['Buy and activate now',()=>doBuy(tier,true),'ghost']]:[]),t);
+    sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">Full 5G speed on every app for ${T.label}, with no data cap.</p><div class="sh-rows">${rows}</div>`,
+      [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat([['Buy and activate now',()=>doBuy(tier,true),'ghost']]),t);
   }
   function doBuy(tier,now){
     const t=S.bt,T=TIERS[tier],coin=!T.price;
@@ -2012,6 +2025,7 @@ html.real .status{display:none}
 
   // ---- bulk packs: several 3-hour boosters for less
   function buyPack(i){
+    if(needBuy5G())return;
     const x=PACKS[i],T=TIERS[x.tier],pts=spForLkr(x.price);
     sheet(`${banner('boost')}<h3>${x.n} boosters · ${T.label} each</h3><p class="sub" style="margin-top:2px">${x.n} × ${T.label} of uncapped 5G for Rs ${fmt(x.price)} instead of Rs ${fmt(T.price*x.n)}. Use them whenever you like within 90 days, or gift some.</p>
       <div class="sh-rows"><div><span>Price</span><b>Rs ${fmt(x.price)} + tax · ${x.save}</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(pts)}</b></div><div><span>Use within</span><b>90 days</b></div></div>`,
@@ -2160,7 +2174,7 @@ html.real .status{display:none}
       else if(r.soon){cls=' soon';foot=`Starts in ${r.soon} days`;btn=`<button class="rw-btn ghost" disabled>Soon</button>`}
       else if(r.lock){cls=' locked';foot='Reload Rs 500 to unlock';btn=`<button class="rw-btn ghost" data-lock="${r.id}">${r.lock}</button>`}
       else{foot=`Claim within ${r.days} day${r.days>1?'s':''}`;btn=`<button class="rw-btn" data-claim="${r.id}">Claim</button>`}
-      return `<div class="rw${cls}" style="${tc(r.t)}"><div class="rw-stub"><span>${b.ic}</span><b>${T.label}</b><small>uncapped</small></div>
+      return `<div class="rw${cls}" style="${tc(r.t)}"><div class="rw-stub"><span>${b.ic}</span><b>${T.label}</b></div>
         <div class="rw-m"><span class="rw-src">${r.src==='dialog'?'From Dialog':'Campaign'}</span><b>Free ${b.name}</b><small class="rw-why">${r.title} · ${r.sub}</small>
         ${r.pct&&!got?`<div class="rw-pct"><i style="width:${r.pct}%"></i></div><small class="rw-pt">${r.pct}% claimed</small>`:''}
         <div class="rw-f"><span>${foot}</span>${btn}</div></div></div>`}).join('')||'<p class="sub">Nothing here right now.</p>';
@@ -2337,7 +2351,7 @@ html.real .status{display:none}
     const b=e.target.closest('[data-mj]');if(!b)return;const m=b.dataset.mj;
     if(m==='on'){joinMatch();return}
     if(m==='use'){const g=soonest();if(g&&activate(g.id,true)!==false)joinMatch();return}
-    S.bt='boost';
+    S.bt='boost';if(needBuy5G())return;
     sheet(`${banner('boost')}<h3>Join the match with a 5G Booster</h3><p class="sub" style="margin-top:2px">3 hours of uncapped 5G for the stream. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>${payWith()}</b></div><div><span>Match bonus</span><b>+1 hour when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
       [['Pay Rs 149 and join',()=>{const it=mk('boost','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;joinMatch();setTimeout(()=>earn(spForLkr(149),'5G Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'boost');
   };
@@ -2782,6 +2796,35 @@ html.real .status{display:none}
     if(n===5){if(!P.plan){if(!P.on){P.on=true;payTile()}P.plan={total:12000,each:4000,paid:2};paySave()}else P.plan.paid=Math.max(P.plan.paid,2);
       openPay();setTimeout(payNext,380)}};
   payTile();payStep(P.step);
+  // 5G Mobile steps: open 5G Boosters at that step's screen and start its action
+  function inBoosters(view,then){
+    if(!mini.classList.contains('on')||S.app!=='boosters'){if(AF_APPS[S.app])afFrame.src='about:blank';openMini('home')}
+    if(view!=='home'&&S.view!==view)go(view);
+    if(then)setTimeout(then,420);
+  }
+  $('#bzPitch').onclick=e=>{const s=e.target.closest('[data-bstep]');if(!s)return;const n=+s.dataset.bstep;
+    if(n===1)inBoosters('rewards');
+    if(n===2)inBoosters('boost',()=>{const g=soonest();if(g)activate(g.id);else toast('No boosters left · claim one in Rewards, or Reset demo')});
+    if(n===3)inBoosters('shop',()=>{S.bt='boost';buy('h6')});
+    if(n===4)inBoosters('community',()=>{setCt('gift');shareTo(0)})}; // PPL[0] is Amma
+  // Air Fibre steps: open Air Fibre at that step's page, seen as the right person (demo household only)
+  async function afAs(av,path){
+    if(!REAL){
+      const post=()=>fetch('/demo/viewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:av})});
+      let r=await post().catch(()=>null);
+      if(r&&r.status===403){await fetch('/demo?to=/').catch(()=>null);r=await post().catch(()=>null)} // demo mode starts on the first Air Fibre open
+      if(r&&r.ok){const b=document.querySelector(`#prev [data-av="${av}"]`);if(b)b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+        toast(`👀 Air Fibre: viewing as ${b?b.textContent:av}`)}
+    }
+    openAF('airfibre',false,path);
+  }
+  $('#afPitch').onclick=e=>{const s=e.target.closest('[data-astep]');if(!s)return;const n=+s.dataset.astep;
+    if(n===1)openAF('airfibre');
+    if(n===2)afAs('me','/allocate');
+    if(n===3)afAs('kid1','/household');
+    if(n===4)afAs('me','/household');
+    if(n===5){openDia();setTimeout(()=>handle('Who’s running low on data?'),420)}
+    if(n===6)openAF('spot',false,'/spot?flow=fix')};
   // ---- STAR POINTS: redeem. A catalogue (data, reload, bills, Dialog Pay, partners, giving) that spends only the
   // points above the 100 that stay. Demo: redemptions live in dp:redeem and come off the balance on load.
   const RDK='dp:redeem';
@@ -2888,7 +2931,7 @@ html.real .status{display:none}
     b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
     if(b.dataset.pz){S.pzOverride=b.dataset.pz==='live'?null:+b.dataset.pz;renderPz()}
     if(b.dataset.sp)pvPoints(b.dataset.sp);
-    if(b.dataset.ph){S.has5G=b.dataset.ph==='5g';if(!S.has5G){S.act={};setNet(false)}$('#no5gNote').hidden=S.has5G;renderAll();renderNotes();toast(S.has5G?'📱 Now on a 5G phone':'📵 Now on a 4G-only phone')}
+    if(b.dataset.ph){S.has5G=b.dataset.ph==='5g';if(!S.has5G)S.act={};setNet(running().length>0);$('#no5gNote').hidden=S.has5G;renderAll();renderNotes();toast(S.has5G?'📱 Now on a 5G phone':'📵 Now on a 4G-only phone')}
     if(b.dataset.ps){S.sponsor=b.dataset.ps==='sponsored';reloadPlay();toast(S.sponsor?'🛍️ Sponsored puzzles on':'Classic puzzles on')}
     if(b.dataset.sd)pvDraw(b.dataset.sd);
     // Air Fibre: who the demo household is seen as (the owner sees every tab, members see their own allowance)
@@ -3039,7 +3082,7 @@ html.real .status{display:none}
   S.seen=lsJ('dp:seen',{});
 
   function applyTrial(st){
-    S.has5G=st.profile.phone5g!==false;$('#no5gNote').hidden=S.has5G;
+    S.has5G=st.profile.phone5g!==false;$('#no5gNote').hidden=S.has5G;setNet(S.five);
     PPL.splice(0,PPL.length,...(st.contacts||[]).map(c=>[c.name,colorFor(c.name),c.number||c.hint,c.number?c.hint:'',c.key]));
     renderPpl();
   }

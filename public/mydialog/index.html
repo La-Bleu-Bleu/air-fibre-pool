@@ -1225,6 +1225,36 @@ html.real .status{display:none}
 .pay-push span{display:block;font-size:13px;line-height:1.4;color:var(--ink);margin-top:2px}
 .pay-push span b{color:var(--crimson)}
 
+/* Buy Now Pay Later · wallet */
+.pw-card{position:relative;overflow:hidden;border-radius:20px;padding:18px 20px 16px;color:#fff;aspect-ratio:1.62;display:flex;flex-direction:column;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(135deg,#3b0f35,#8f2a7d 55%,#e1195b);box-shadow:0 18px 30px -18px #8f2a7d,inset 0 1px 0 rgba(255,255,255,.25)}
+.pw-card::after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(255,255,255,.07)}
+.pw-card.off{filter:saturate(.75)}
+.pw-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.pw-brand{font-weight:800;font-size:15px;letter-spacing:-.01em}.pw-brand i{font-style:normal;font-weight:500;opacity:.85}
+.pw-chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#f6d77a,#c79a2c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.pw-card small{font-size:12px;opacity:.8}
+.pw-card h2{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pw-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}
+.pw-bar i{display:block;height:100%;border-radius:inherit;background:#fff;transition:width .8s cubic-bezier(.3,.8,.2,1)}
+.pw-bot{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:10px;letter-spacing:.04em}
+.pw-on{position:absolute;right:16px;top:50%;transform:translateY(-10%);padding:10px 16px;border-radius:10px;background:#fff;color:var(--crimson);font-weight:700;font-size:14px;z-index:1}
+.pw-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+.pw-acts button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink)}
+.pw-acts button span{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--card,#fff);color:var(--crimson);box-shadow:0 1px 0 var(--line,#eee),0 6px 14px -10px rgba(0,0,0,.3)}
+.pw-acts button span svg{width:22px;height:22px}
+.pw-acts button.dim{opacity:.55}
+.pw-due{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 0 var(--line,#eee)}
+.pw-due>div:first-child{flex:1}.pw-due small{display:block;font-size:12px;color:var(--muted)}.pw-due b{font-size:17px}
+.pw-dots{display:flex;gap:4px}.pw-dots i{width:8px;height:8px;border-radius:50%;background:var(--line,#ddd)}.pw-dots i.paid{background:var(--good)}.pw-dots i.next{background:var(--crimson)}
+.pw-due button{padding:8px 14px;border-radius:10px;background:var(--crimson);color:#fff;font-weight:700;font-size:13px}
+.pw-list{background:var(--card,#fff);border-radius:14px;box-shadow:0 1px 0 var(--line,#eee);overflow:hidden}
+.pw-tx{display:flex;align-items:center;gap:12px;padding:12px 14px}.pw-tx+.pw-tx{border-top:1px solid var(--line,#eee)}
+.pw-tx .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--screen,#f3f3f3);font-size:15px;font-weight:700}
+.pw-tx .ic.ok{background:var(--good-soft);color:var(--good)}
+.pw-tx>div{flex:1;min-width:0}.pw-tx>div b{display:block;font-size:14px}.pw-tx small{font-size:12px;color:var(--muted)}
+.pw-tx .amt{font-size:14px}
+.pw-empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;background:var(--card,#fff);border-radius:14px}
 /* Buy Now Pay Later · polish */
 .pay-limhero{margin-top:8px;padding:20px 18px 16px;border-radius:20px;color:#fff;text-align:center;background:var(--tri) right -20px bottom -40px/150px no-repeat,linear-gradient(140deg,#4a1240,#8f2a7d 55%,#e1195b);box-shadow:0 14px 28px -16px #8f2a7d}
 .pay-limhero small{font-size:12.5px;opacity:.85}
@@ -2593,24 +2623,34 @@ html.real .status{display:none}
   function payUsed(){return P.plan?P.plan.total-P.plan.paid*P.plan.each:0}
   function renderPay(){
     const h=$('#payHome');if(!h)return;
-    const used=payUsed(),avail=P.limit-used;
-    const hero=!P.on
-      ?`<div class="pay-hero"><div class="k">Buy Now Pay Later</div><h2>${rs(P.limit)} limit</h2>
-         <p>Pay in 3 · 0% at partner stores</p>
-         <button class="pbtn" data-pay="act">Turn on ›</button></div>`
-      :`<div class="pay-hero"><div class="row"><div class="k">Available to spend</div></div>
-         <h2>${rs(avail)}</h2><div class="pbar"><i style="width:${avail/P.limit*100}%"></i></div>
-         <div class="prow"><span>${used?rs(used)+' used':'Nothing owed'}</span><span>Limit ${rs(P.limit)}</span></div>
-         <button class="pbtn" data-pay="scan">Scan &amp; pay ›</button></div>`;
-    let plan='';
-    if(P.plan){const p=P.plan;
-      plan=`<div class="sec-h"><b>Your plan</b><span class="sub">${p.paid}/3 paid</span></div>
-      <div class="card pay-plan"><div class="row"><b>${p.store}</b><b>${rs(p.total)}</b></div>
-        <div class="pay-inst">${[0,1,2].map(i=>`<div class="${i<p.paid?'paid':i===p.paid?'next':''}"><b>${rs(p.each)}</b>${i<p.paid?'Paid ✓':PAY_DUE[i]}</div>`).join('')}</div>
-        <button class="btn" data-pay="next">Pay ${rs(p.each)} now</button></div>`}
-    h.innerHTML=hero+`
-      ${plan}
-      <div class="sec-h"><b>Partner stores</b><span class="sub">0%</span></div>
+    const used=payUsed(),avail=P.limit-used,p=P.plan;
+    const card=`<div class="pw-card${P.on?'':' off'}">
+        <div class="pw-top"><span class="pw-brand">dialog <i>Pay Later</i></span><span class="pw-chip"></span></div>
+        <small>${P.on?'Available':'Your limit'}</small><h2>${rs(P.on?avail:P.limit)}</h2>
+        ${P.on?`<div class="pw-bar"><i style="width:${avail/P.limit*100}%"></i></div>`:''}
+        <div class="pw-bot"><span>•••• 2041</span><span>${P.on?'Limit '+rs(P.limit):'Not active'}</span></div>
+        ${P.on?'':`<button class="pw-on" data-pay="act">Turn on ›</button>`}</div>`;
+    const ic={scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',
+      pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
+      store:'<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5V20h16V9.5M9.5 20v-5h5v5"/>'};
+    const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+    const acts=`<div class="pw-acts">
+      <button data-pay="${P.on?'scan':'act'}"><span>${sv('scan')}</span>Scan &amp; pay</button>
+      <button data-pay="${p?'next':P.on?'scan':'act'}"${p?'':' class="dim"'}><span>${sv('pay')}</span>${p?'Pay '+rs(p.each):'Repay'}</button>
+      <button data-pay="stores"><span>${sv('store')}</span>Stores</button></div>`;
+    let due='';
+    if(p)due=`<div class="pw-due"><div><small>Next payment · ${PAY_DUE[p.paid]}</small><b>${rs(p.each)}</b></div>
+      <div class="pw-dots">${[0,1,2].map(i=>`<i class="${i<p.paid?'paid':i===p.paid?'next':''}"></i>`).join('')}</div>
+      <button data-pay="next">Pay</button></div>`;
+    const rows=[];
+    if(p){for(let i=p.paid-1;i>=0;i--)rows.push(['✓',`Payment ${i+1} of 3`,PAY_DUE[i]==='Today'?'Today':PAY_DUE[i],'−'+rs(p.each),'ok']);
+      rows.push(['🛒',p.store,'Pay in 3 · Today',rs(p.total),'']);}
+    if(P.grown)rows.push(['↑','Limit raised','Paid on time',rs(P.limit),'ok']);
+    const act=`<div class="sec-h"><b>Activity</b></div>`+(rows.length
+      ?`<div class="pw-list">${rows.map(r=>`<div class="pw-tx"><span class="ic ${r[4]}">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><b class="amt">${r[3]}</b></div>`).join('')}</div>`
+      :`<div class="pw-empty">No purchases yet</div>`);
+    h.innerHTML=card+acts+due+act+`
+      <div class="sec-h" id="payStoresH"><b>Partner stores</b><span class="sub">0% interest</span></div>
       <div class="pay-stores">${PAY_STORES.map(s=>`<button class="pay-store" data-pay="scan"><span class="ic">${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('')}</div>`;
   }
   Object.assign(TITLES,{pay:'Buy Now Pay Later',payact:'Buy Now Pay Later',payscan:'Scan & pay',paysplit:'Pay',payok:'Buy Now Pay Later',paydone:'Buy Now Pay Later'});
@@ -2678,7 +2718,7 @@ html.real .status{display:none}
     const bar=$('#payGrowBar');bar.classList.remove('grown');go('paydone');S.stack=['pay','paydone'];renderPay();setTimeout(()=>bar.classList.add('grown'),100)}
   $('#payShopAgain').onclick=()=>{go('pay','reset');renderPay();go('payscan');payScan()};
   document.addEventListener('click',e=>{const x=e.target.closest('#mini [data-hx]');if(x){hxNote(x.dataset.hx);return}const b=e.target.closest('[data-pay]');if(!b)return;const a=b.dataset.pay;
-    if(a==='act')payAct();else if(a==='scan'){go('payscan');payScan()}else if(a==='next')payNext();else if(a==='home'){renderPay();go('pay','pop')}});
+    if(a==='act')payAct();else if(a==='scan'){go('payscan');payScan()}else if(a==='next')payNext();else if(a==='stores'){const t=$('#payStoresH');t&&t.scrollIntoView({behavior:'smooth',block:'start'})}else if(a==='home'){renderPay();go('pay','pop')}});
   // side panel: each step jumps to its touchpoint
   $('#payPitch').onclick=e=>{const s=e.target.closest('[data-pstep]');if(!s)return;const n=+s.dataset.pstep;
     if(n===1){if(mini.classList.contains('on'))closeMini();setTimeout(payPush,mini.classList.contains('on')?0:50);return}

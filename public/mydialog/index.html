@@ -1464,6 +1464,7 @@ html.real .status,html.solo .status{display:none}
       <div class="step" id="s-boost" data-bstep="2"><div class="n">2</div><div><b>Boost</b><span>Activate a booster and jump to 5G</span></div></div>
       <div class="step" id="s-buy" data-bstep="3"><div class="n">3</div><div><b>Buy</b><span>Buy a booster deal and earn Star Points</span></div></div>
       <div class="step" id="s-share" data-bstep="4"><div class="n">4</div><div><b>Gift</b><span>Send a booster to Amma</span></div></div>
+      <div class="step" id="s-summary" data-bstep="5"><div class="n">5</div><div><b>Summary</b><span>End a booster and see what it did</span></div></div>
     </div>
     </div>
     <div class="pitch" data-pitch="airfibre" role="tabpanel" hidden>
@@ -2193,7 +2194,7 @@ html.real .status,html.solo .status{display:none}
   function openSummary(x){
     x=x||S.lastBoost;if(!x)return;$('#bstPush').classList.remove('show');
     const pop=$('#bdPop'),c=$('#bdBody');c.style.cssText=tc(x.t);c.innerHTML=boostSummaryHTML(x);c.scrollTop=0;
-    pop.hidden=false;pop.offsetHeight;pop.classList.add('show');setTimeout(()=>c.querySelector('[data-bd="done"]').focus({preventScroll:true}),50);
+    pop.hidden=false;pop.offsetHeight;pop.classList.add('show');done('summary');setTimeout(()=>c.querySelector('[data-bd="done"]').focus({preventScroll:true}),50);
   }
   function closeSummary(){const pop=$('#bdPop');pop.classList.remove('show');setTimeout(()=>{if(!pop.classList.contains('show'))pop.hidden=true},260)}
   // a booster ran out: its summary pops up wherever you are; during the guided flow, a push that opens it instead
@@ -2989,7 +2990,14 @@ html.real .status,html.solo .status{display:none}
     if(n===1)inBoosters('rewards');
     if(n===2)inBoosters('boost',()=>{const g=soonest();if(g)activate(g.id);else toast('No boosters left · claim one in Rewards, or Reset demo')});
     if(n===3)inBoosters('shop',()=>{S.bt='binge';buy('h6')});
-    if(n===4)inBoosters('community',()=>{setCt('gift');shareTo(0)})}; // PPL[0] is Amma
+    if(n===4)inBoosters('community',()=>{setCt('gift');shareTo(0)}); // PPL[0] is Amma
+    if(n===5)inBoosters('boost',endNow)};
+  // the Summary step: end the running booster now (or show a 3-hour Stream Booster's) to bring up its summary
+  function endNow(){
+    const k=running()[0];
+    if(!k){S.lastBoost=boostStats({type:'binge',end:Date.now(),dur:3*HR});openSummary();return}
+    const a=S.act[k];delete S.act[k];a.end=Date.now();setNet(running().length>0);renderAll();boostEnded(a);
+  }
   // Air Fibre steps: open Air Fibre at that step's page, seen as the right person (demo household only)
   async function afView(av,quiet){
     if(REAL)return;

@@ -81,12 +81,14 @@ export function FlowHeader({
   );
 }
 
-export function PrimaryButton({ children, onClick, disabled }: { children: React.ReactNode; onClick: () => void; disabled?: boolean }) {
+/** `guide`: a hook for MyDialog's guided flow to point at (data-guide). */
+export function PrimaryButton({ children, onClick, disabled, guide }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; guide?: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
+      data-guide={guide}
       className="btn-primary h-12 w-full gap-2"
     >
       {children}

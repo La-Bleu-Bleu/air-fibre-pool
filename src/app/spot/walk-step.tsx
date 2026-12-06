@@ -180,7 +180,7 @@ function Scan({ best, demo, step, hint, onRoom, heading, compassStatus, onEnable
         {!scanning && (
           <div className="flex justify-center gap-4 pt-1">
             {!demo && (
-              <button type="button" onClick={runSample} className="font-semibold text-brand-ink">
+              <button type="button" onClick={runSample} className="font-semibold text-brand-ink" data-guide="sample">
                 Use a sample scan
               </button>
             )}
@@ -306,11 +306,15 @@ function Review({ scenario, best, floor, step, room, onRoom, manualSpots, onManu
           </p>
         ))}
 
-        {items.map(({ s, include, answered }) => {
+        {items.map(({ s, include, answered }, i) => {
           const p = predictSpot(scenario, s.spot);
           const Icon = KIND_ICON[s.kind];
           return (
-            <article key={s.id} className={`card border p-4 transition ${include ? "border-brand-500/50" : "border-transparent opacity-60"}`}>
+            <article
+              key={s.id}
+              data-guide={i === 0 ? "spot" : undefined}
+              className={`card border p-4 transition ${include ? "border-brand-500/50" : "border-transparent opacity-60"}`}
+            >
               <div className="flex items-start gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-ink">
                   <Icon size={18} />
@@ -387,7 +391,7 @@ function Review({ scenario, best, floor, step, room, onRoom, manualSpots, onManu
       </div>
 
       <BottomBar>
-        <PrimaryButton onClick={() => onDone(chosen)} disabled={chosen.length === 0}>
+        <PrimaryButton onClick={() => onDone(chosen)} disabled={chosen.length === 0} guide="see-best">
           See my best spots <ChevronRight size={18} />
         </PrimaryButton>
       </BottomBar>

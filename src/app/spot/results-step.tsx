@@ -43,7 +43,9 @@ export function ResultsStep({
         )}
 
         {ranked.top.map((p, i) => (
-          <SpotCard key={p.spot.id} p={p} rank={i + 1} highlight={i === 0 && ranked.viable} />
+          <div key={p.spot.id} data-guide={i === 0 ? "best" : undefined}>
+            <SpotCard p={p} rank={i + 1} highlight={i === 0 && ranked.viable} />
+          </div>
         ))}
 
         {!ranked.viable && (
@@ -74,7 +76,7 @@ export function ResultsStep({
 
       {top && (
         <BottomBar>
-          <PrimaryButton onClick={() => onInstall(top)}>
+          <PrimaryButton onClick={() => onInstall(top)} guide="install">
             <PlugZap size={18} /> {ranked.viable ? cta : "Try the best one anyway"}
           </PrimaryButton>
         </BottomBar>

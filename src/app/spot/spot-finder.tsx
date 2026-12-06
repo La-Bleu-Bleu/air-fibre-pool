@@ -325,7 +325,7 @@ function Intro({
           </section>
         )}
         {flow === "fix" && current && (
-          <section className="card p-4">
+          <section className="card p-4" data-guide="router-now">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your router now</p>
             <div className="mt-1.5 flex items-center justify-between gap-3">
               <span className="font-bold">{ROUTER_ROOM}</span>
@@ -364,7 +364,9 @@ function Intro({
       </div>
 
       <BottomBar>
-        <PrimaryButton onClick={onStart}>{copy.cta}</PrimaryButton>
+        <PrimaryButton onClick={onStart} guide="start">
+          {copy.cta}
+        </PrimaryButton>
       </BottomBar>
     </div>
   );
@@ -485,7 +487,7 @@ function NearbyTowers({
 
   if (geo.state === "locating")
     return (
-      <section className="card flex items-center gap-3 p-4 text-sm font-semibold">
+      <section className="card flex items-center gap-3 p-4 text-sm font-semibold" data-guide="towers-locating">
         <Loader2 size={18} className="animate-spin text-brand-ink" /> Finding your location…
       </section>
     );

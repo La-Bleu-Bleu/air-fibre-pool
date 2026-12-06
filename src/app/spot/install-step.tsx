@@ -60,7 +60,7 @@ export function InstallStep({
     <div className="pb-40">
       <FlowHeader title={measured ? (moved ? "Signal after the move" : "Your router is online") : moved ? "Checking your router" : "Plug in your router"} subtitle={`At “${chosen.spot.name}”`} onBack={onBack} />
       <div className="space-y-4 px-4">
-        <section className="card p-5">
+        <section className="card p-5" data-guide={measured ? "after" : "checking"}>
           {!measured ? (
             <>
               <p className="flex items-center gap-2 font-semibold">

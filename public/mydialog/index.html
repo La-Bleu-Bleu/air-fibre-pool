@@ -1290,8 +1290,6 @@ html.real .status,html.guided .status{display:none}
 .pw-grow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:16px 18px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#3b0f35,#8f2a7d 55%,#e1195b);animation:payPop .5s cubic-bezier(.2,1.6,.4,1)}
 .pw-grow small{display:block;font-size:12px;opacity:.8}.pw-grow b{font-size:22px}
 .pw-grow span{font-size:12px;opacity:.8;text-decoration:line-through}
-.dia-plan{background:var(--card);border-radius:12px;padding:2px 12px;margin-top:10px;color:var(--ink)}
-.dia-plan .pw-tl{margin:6px 0}
 /* Buy Now Pay Later · polish */
 .pay-limhero{margin-top:8px;padding:20px 18px 16px;border-radius:20px;color:#fff;text-align:center;background:var(--tri) right -20px bottom -40px/150px no-repeat,linear-gradient(140deg,#4a1240,#8f2a7d 55%,#e1195b);box-shadow:0 14px 28px -16px #8f2a7d}
 .pay-limhero small{font-size:12.5px;opacity:.85}
@@ -1575,7 +1573,6 @@ html.real .status,html.guided .status{display:none}
         <div class="composer">
           <div class="chips" id="diaChips">
             <button>Who’s running low on data?</button>
-            <button data-chip="pay">When’s my next payment?</button>
             <button>send Amma a booster</button>
             <button>How much data is left?</button>
             <button>Will Netflix buffer tonight?</button>
@@ -2287,7 +2284,6 @@ html.real .status,html.guided .status{display:none}
        ['Cancel',()=>say('dia','Cancelled. Nothing was sent.'),true]]);
   }
   function handle(text,voice){
-    if(PAY_Q.test(text)){say('me',esc(text));setTimeout(diaPay,500);return}
     if(isAF(text)){askAF(text,voice);return}
     say('me',(voice?'🎙 ':'')+text.replace(/</g,'&lt;'));
     const lang=/[඀-෿]/.test(text)?'si':/[஀-௿]/.test(text)?'ta':'en';
@@ -2309,18 +2305,6 @@ html.real .status,html.guided .status{display:none}
         say('dia','I can switch on boosters or send them to family. Try “send Amma a booster” in Sinhala, Tamil or English.');
       }
     },500);
-  }
-  function payFromDia(fn){if(S.diaFrom&&S.diaFrom.app==='pay')diaBack();else{closeMini();setTimeout(()=>openPay(),60)}setTimeout(fn,420)}
-  function diaPay(){
-    const p=P.plan,room=P.limit-payUsed();
-    if(!P.on){say('dia',`You have a <b>${rs(P.limit)}</b> Buy Now Pay Later limit waiting. Pay in 3 at 0% interest, no documents.`,
-      [['Turn it on',()=>payFromDia(payAct)],['Not now',()=>say('dia','Okay. It’s in Dialog Pay whenever you want it.'),true]]);return}
-    if(!p){say('dia',`Nothing to pay 🎉 You can spend <b>${rs(room)}</b> with Pay in 3 at 0%.`,
-      [['Scan & pay',()=>payFromDia(()=>{go('payscan');payScan()})],['Thanks',()=>say('dia','Anytime.'),true]]);return}
-    const left=p.total-p.paid*p.each;
-    say('dia',`Your next payment is <b>${rs(p.each)}</b>, due <b>${PAY_DUE[p.paid]}</b>. ${rs(left)} left on your plan.
-      <div class="dia-plan">${payTL(p.paid,p.each)}</div>`,
-      [[`Pay ${rs(p.each)} now`,()=>payFromDia(payNext)],['Later',()=>say('dia',`Okay. I’ll remind you before ${PAY_DUE[p.paid]}.`),true]]);
   }
   $('#diaChips').onclick=e=>{const b=e.target.closest('button');if(b){handle(b.textContent)}};
   $('#diaForm').onsubmit=e=>{e.preventDefault();const v=$('#diaIn').value.trim();if(!v)return;$('#diaIn').value='';handle(v)};
@@ -2714,12 +2698,8 @@ html.real .status,html.guided .status{display:none}
   // hidden in DIA itself, in Games and SpotFinder (full-screen play and camera), and on Air Fibre pages with a save bar
   const AF_NOFAB=/^\/(allocate|build|welcome|spot|check)(\/|\?|$)/;
   function syncFab(){const on=mini.classList.contains('on');diaFab.classList.toggle('bar',!on);
-    diaFab.classList.toggle('off',on&&(S.app==='dia'||S.app==='games'||S.app==='spot'||(S.app==='pay'&&S.view!=='pay')||S.app==='points'||(S.app==='airfibre'&&AF_NOFAB.test(S.afPath||''))))}
-  diaFab.onclick=()=>openDia();
-  {const g0=go;go=function(v,m){g0(v,m);if(S.app==='pay')syncFab()}}
-  // opened from Dialog Pay, DIA puts the payment question first
-  {const o0=openDia;openDia=function(){const fromPay=mini.classList.contains('on')&&S.app==='pay';o0();
-    const c=$('#diaChips'),pc=c.querySelector('[data-chip="pay"]');const o=[...c.children].filter(x=>x!==pc);if(fromPay)c.prepend(pc);else o[0].after(pc)}}
+    diaFab.classList.toggle('off',on&&(S.app==='dia'||S.app==='games'||S.app==='spot'||S.app==='pay'||S.app==='points'||(S.app==='airfibre'&&AF_NOFAB.test(S.afPath||''))))}
+  diaFab.onclick=openDia;
   // presentation mode: the side panel tells the story of the mini program that's open
   function setPitch(k){if(k==='spot')k='airfibre';
     document.querySelectorAll('.pitch').forEach(p=>p.hidden=p.dataset.pitch!==k);
@@ -2746,7 +2726,6 @@ html.real .status,html.guided .status{display:none}
   const paySave=()=>{try{localStorage.setItem(PAYK,JSON.stringify(P))}catch(_){}};
   const rs=n=>'Rs. '+fmt(n);
   const PAY_MON=['December','January','February'];
-  const PAY_Q=/pay later|bnpl|next payment|instal|repay|pay in 3|\bowe\b|my limit|spend limit|how much can i spend/i;
   function payTL(paid,each){return `<div class="pw-tl">${[0,1,2].map(i=>{const st=i<paid?'paid':i===paid?'next':'';
     return `<div class="${st}"><i>${st==='paid'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>
       <div><b>${PAY_MON[i]}</b><small>${st==='paid'?'Paid':st==='next'?(i?'Due '+PAY_DUE[i]:'Pay today'):PAY_DUE[i]}</small></div><em>${rs(each)}</em></div>`}).join('')}</div>`}
@@ -3338,10 +3317,8 @@ html.real .status,html.guided .status{display:none}
         {t:'#paySplitBody',info:true,delay:450,title:'Pay in 3, at 0%',text:'Rs 12,000 becomes 3 × Rs 4,000 with no interest: one today, then monthly.'},
         {t:'#payAuth',title:'Pay with Face ID',text:'Approve the first payment with Face ID.'},
         {t:'#payOkBody [data-pay="home"]',delay:1900,title:'Paid',text:'Rs 4,000 today. The other two are on the timeline. Tap Done.'},
-        {t:'#diaFab',delay:600,title:'Ask DIA',text:'DIA knows your plan too. Tap DIA.'},
-        {t:'#diaChips [data-chip="pay"]',delay:500,title:'Ask a question',text:'Tap “When’s my next payment?”'},
-        {t:()=>$('#chat .msg.dia:last-child .acts button'),delay:900,title:'DIA answers',text:'It reads the plan and shows the same timeline. Pay the second one right here.'},
-        {t:'#payOkBody [data-pay="home"]',delay:2300,title:'Paid on time',text:'2 of 3 paid, straight from the chat. Tap Done.'},
+        {t:()=>$('#payHome .pw-paybtn'),delay:500,title:'Pay on time',text:'Instalments are paid from the wallet. Tap to pay the second one.'},
+        {t:'#payOkBody [data-pay="home"]',delay:2300,title:'Paid on time',text:'2 of 3 paid. Tap Done.'},
         {t:()=>$('#payHome .pw-paybtn'),delay:500,title:'And the last one',text:'Tap to pay the third.'},
         {t:'#payOkBody .pw-grow',info:true,delay:2300,title:'The limit grows',text:'Three payments on time, so the limit rises from Rs 25,000 to Rs 40,000.'}]},
   };
